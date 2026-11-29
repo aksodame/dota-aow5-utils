@@ -260,27 +260,6 @@ for (const table of ITEM_TABLES) {
     itemRows.set(id, { src: table, base: base[id], seasons: perSeason });
   }
 }
-/*
- * Rows whose `AllowedRulesets` name nothing but future rulesets are not in the
- * catalogue step 07 emits (the s4-only Muerta runes G620–G642). Drop them here
- * too, or the "every table item is in items.full.json" check below trips on
- * exactly the rows the season filter removed on purpose.
- */
-{
-  const futureOnly = (row: Row | undefined): boolean => {
-    if (row === undefined) return false;
-    const all = asArray(row['AllowedRulesets']);
-    return all.length > 0 && all.every((r) => r in futureRulesets);
-  };
-  let dropped = 0;
-  for (const [id, row] of itemRows) {
-    if (futureOnly(row.base) || Object.values(row.seasons).some(futureOnly)) {
-      itemRows.delete(id);
-      dropped++;
-    }
-  }
-  if (dropped > 0) info(`${dropped} item row(s) allowed only in future rulesets, left out`);
-}
 info(`${itemRows.size} item rows across ${ITEM_TABLES.length} tables`);
 if (shadowed.length > 0) warn(`defined in two tables, later one kept as npc_items_custom does: ${shadowed.join(', ')}`);
 

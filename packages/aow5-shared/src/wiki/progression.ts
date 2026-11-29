@@ -193,6 +193,8 @@ export interface RuneFamily {
   base: string;
   /** `AllowedRulesets` of the base item, when restricted. */
   rulesets?: RulesetId[];
+  /** The family is allowed only in a ruleset the site does not model yet (S4). */
+  future?: true;
   /** `[itemId, tier]`, plus the tier's own rulesets when they differ from the family's. */
   tiers: Array<[itemId: string, tier: number] | [itemId: string, tier: number, rulesets: RulesetId[]]>;
 }

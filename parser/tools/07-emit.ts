@@ -12,6 +12,7 @@ import {
   updateIdTable,
 } from './lib/idTable.ts';
 import { writeJson, writeJsonByEntry, writeJsonWithRows } from './lib/writeJson.ts';
+import { parseRichText } from './lib/richtext.ts';
 import { check, exitIfFailed, info, ok, step, warn } from './lib/log.ts';
 import { Vpk } from './lib/vpk.ts';
 import { readRulesetTable } from './lib/ruleset.ts';
@@ -165,7 +166,9 @@ const rows: IndexRow[] = shipped.map((i) => {
   const level = seasonNum(row, 'Level') ?? i.level;
   const cost = seasonNum(row, 'ItemCost') ?? i.cost;
   if (quality !== i.quality || level !== i.level || cost !== i.cost) seasonalRows++;
-  return [i.idx, i.id, i.type, quality, level, cost, i.icon, i.kinds];
+  const out: IndexRow = [i.idx, i.id, i.type, quality, level, cost, i.icon, i.kinds];
+  if (i.future) out.push(1);
+  return out;
 });
 info(`index rows carry ${CURRENT_RULESET}'s level, grade and price (${seasonalRows} row(s) differ from the base table)`);
 
@@ -214,6 +217,17 @@ if (!fs.existsSync(rollsCache)) {
 const iconCounts: Record<string, number> = {};
 for (const item of Object.values(items)) iconCounts[item.iconSource] = (iconCounts[item.iconSource] ?? 0) + 1;
 
+/**
+ * Hand-written wiki names and descriptions for items the pack ships in Chinese
+ * in every language (the Muerta runes, 2026-11-29). Applied after the pack's
+ * own locale, so a name or text the addon later translates can be retired here
+ * without touching the generated data.
+ */
+const itemTextOverrides: Record<string, Record<string, { name?: string; desc?: string }>> = (() => {
+  const p = path.join(DIRS.data, 'item-text-overrides.json');
+  return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')).items ?? {}) : {};
+})();
+
 const emittedLangs: string[] = [];
 for (const lang of cfg.languages) {
   const file = path.join(DIRS.cache, `locale.${lang}.json`);
@@ -230,10 +244,16 @@ for (const lang of cfg.languages) {
   const names: Record<string, string> = {};
   const details: Record<string, LocaleDetail> = {};
   for (const item of shipped) {
-    const name = parsed.names[item.id];
+    const override = itemTextOverrides[item.id]?.[lang];
+    const name = override?.name ?? parsed.names[item.id];
     if (name !== undefined) names[item.id] = name;
-    const detail = parsed.details[item.id];
-    if (detail !== undefined) details[item.id] = detail;
+    if (override?.desc !== undefined) {
+      const rt = parseRichText(override.desc);
+      details[item.id] = { ...(parsed.details[item.id] ?? {}), desc: rt.nodes, descPlain: rt.plain };
+    } else {
+      const detail = parsed.details[item.id];
+      if (detail !== undefined) details[item.id] = detail;
+    }
   }
 
   writeJson(path.join(DIRS.publicData, `locale.${lang}.names.json`), { schema: 1, lang, names });

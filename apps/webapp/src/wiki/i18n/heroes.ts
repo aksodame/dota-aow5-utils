@@ -61,7 +61,7 @@ export const HEROES: Localised<HeroesStrings> = {
     wip: 'work in progress',
     wipNote:
       'This hero is not finished: they are available on S4 only, while the site describes S1–S3. ' +
-      'Ability names and descriptions are still Chinese in the build; runes, the talent tree and cosmetics are not on the wiki yet.',
+      'Abilities and runes are translated; the talent tree and cosmetics are not on the wiki yet.',
     passive: 'passive',
     passiveTitle: 'Passive ability',
     slotTitle: (key) => `Slot ${key}`,
@@ -102,8 +102,7 @@ export const HEROES: Localised<HeroesStrings> = {
     wip: 'в разработке',
     wipNote:
       'Герой ещё не готов: он доступен только на S4, а сайт описывает S1–S3. ' +
-      'Тексты в сборке ещё не переведены — способности китайские, описание героя английское; ' +
-      'руны, дерево талантов и облики на вики ещё не заведены.',
+      'Способности и руны переведены; дерево талантов и облики ещё не добавлены.',
     passive: 'пассивно',
     passiveTitle: 'Пассивная способность',
     slotTitle: (key) => `Слот ${key}`,
@@ -141,7 +140,7 @@ export const HEROES: Localised<HeroesStrings> = {
     wip: '开发中',
     wipNote:
       '该英雄尚未完成：仅在 S4 可用，而百科描述的是 S1–S3。' +
-      '游戏内的技能名称与描述仍为中文；符印、天赋树与外观尚未收录到百科。',
+      '技能与符印已翻译；天赋树与外观尚未收录到百科。',
     passive: '被动',
     passiveTitle: '被动技能',
     slotTitle: (key) => `${key} 键位`,

@@ -388,8 +388,9 @@ for (const [id, src] of Object.entries(raw)) {
   const isSoul = soulSeasons.has(id);
   const seasons = seasonsOf(id, src['AllowedRulesets']);
   // A row whose only rulesets are future ones (the s4 Muerta runes) is not in
-  // any season the site describes — not a part of the catalogue at all.
-  if (seasons !== undefined && seasons.length === 0) continue;
+  // any season the site describes. It still ships so the preview hero page can
+  // show its runes and cards, flagged `future` so the browse lists leave it out.
+  const future = seasons !== undefined && seasons.length === 0;
   // Slot eligibility. See SLOT_KIND in aow5-shared/src/types/items.ts for the rationale;
   // the P-prefixed 'special' entries are consumables that share the potion
   // naming, and pets are typed 'equip' but belong only in the pet slot.
@@ -468,6 +469,7 @@ for (const [id, src] of Object.entries(raw)) {
     petUnitName,
     sources: sourcesByItem.get(id),
     seasons,
+    future: future || undefined,
     kinds,
 
     flags: { inGame, hidden, playable: inGame === 1 && hidden !== 1 },

@@ -645,6 +645,21 @@ for (const lang of cfg.languages) {
   builderAbilityLocale[lang] = fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')).abilities ?? {}) : {};
 }
 
+/**
+ * Hand-written wiki translations for abilities the pack ships in Chinese in
+ * every language (Muerta, 2026-11-29). Keyed ability id -> language -> text.
+ * The description is substituted against the ability's own AbilityValues, so a
+ * number the addon changes shows up translated without editing this file.
+ */
+interface AbilityTextOverride {
+  name: string;
+  desc: string;
+  values?: Record<string, string>;
+}
+const abilityTextOverrides: Record<string, Record<string, AbilityTextOverride>> = JSON.parse(
+  fs.readFileSync(path.join(DIRS.data, 'ability-text-overrides.json'), 'utf8'),
+).abilities;
+
 const unlockOf = new Map<string, { tree: string; node: string }>();
 for (const t of Object.values(trees))
   for (const n of t.nodes)
@@ -661,13 +676,15 @@ let genericRunes = 0;
   for (const s of seasons) check(same(Object.keys(gemBy[s]!).sort(), Object.keys(G).sort()), `${s} gem table has the same rows as ${PRIMARY_SEASON}`);
   /**
    * `AllowedRulesets` of a rune row: absent → every season; names only future
-   * rulesets (the s4 Muerta families) → `null`, and the family is dropped.
+   * rulesets (the s4 Muerta families) → `future: true`, and the family is still
+   * drawn (the hero page shows it under the ability, marked as a preview).
    */
-  const rulesetsOf = (row: Row): string[] | undefined | null => {
+  const rulesetsOf = (row: Row): { seasons?: string[]; future: boolean } => {
     const all = list(row['AllowedRulesets']);
-    if (all.length === 0) return undefined;
+    if (all.length === 0) return { seasons: undefined, future: false };
     const r = all.filter((s) => !(s in futureRulesets));
-    return r.length ? r : null;
+    if (r.length === 0) return { seasons: undefined, future: true };
+    return { seasons: r, future: false };
   };
   /*
    * The build's own flag for a rune it actually hands out. An unfinished family
@@ -686,15 +703,16 @@ let genericRunes = 0;
     }
     const fam: RuneFamily = { base: id, tiers: [[id, 1]] };
     const r = rulesetsOf(row);
-    if (r === null) continue; // future-ruleset-only family (the s4 Muerta runes)
-    if (r) fam.rulesets = r;
+    if (r.future) fam.future = true;
+    else if (r.seasons) fam.rulesets = r.seasons;
     for (let tier = 2; G[`${id}_${tier}`]; tier++) {
       const tid = `${id}_${tier}`;
       // A family is drawn tier by tier: a hole would be a dead chip.
       if (!inGame(G[tid]!)) throw new Error(`${tid} is off while the rest of family ${id} is in game`);
       const tr = rulesetsOf(G[tid]!);
-      if (tr === null) throw new Error(`${tid} is future-only while its family ${id} is not`);
-      fam.tiers.push(!same(tr, r) && tr ? [tid, tier, tr] : [tid, tier]);
+      if (tr.future !== r.future) throw new Error(`${tid} mixes future and current rulesets with family ${id}`);
+      if (!tr.future && tr.seasons && !same(tr.seasons, r.seasons)) fam.tiers.push([tid, tier, tr.seasons]);
+      else fam.tiers.push([tid, tier]);
       if (list(G[tid]!['target_ability'])[0] !== target) throw new Error(`${tid} targets another ability than ${id}`);
     }
     const arr = runesOf.get(target) ?? [];
@@ -815,8 +833,11 @@ for (const p of heroRoster) {
         for (const [k, v] of Object.entries((r['AbilityValues'] as Record<string, unknown>) ?? {}))
           if (typeof v === 'number' || typeof v === 'string') values[k] = v;
         const name = tok(lang, `dota_tooltip_ability_${id}`, s);
-        if (name === undefined) continue;
-        const loc: AbilityLocale = { name: substitute(name, { values, top: r }).text };
+        const override = abilityTextOverrides[id]?.[lang];
+        if (name === undefined && override === undefined) continue;
+        const loc: AbilityLocale = {
+          name: override?.name ?? substitute(name!, { values, top: r }).text,
+        };
         const desc = tok(lang, `dota_tooltip_ability_${id}_description`, s);
         if (desc !== undefined) {
           const rt = parseRichText(substitute(desc, { values, top: r }).text);
@@ -829,6 +850,17 @@ for (const p of heroRoster) {
           if (l !== undefined) labels[k] = substitute(l, { values, top: r }).text;
         }
         if (Object.keys(labels).length) loc.values = labels;
+        if (override !== undefined) {
+          const sub = substitute(override.desc, { values, top: r });
+          if (sub.unresolved.length > 0) {
+            throw new Error(`${id}/${lang}: ability text override has unresolved token(s): ${sub.unresolved.join(', ')}`);
+          }
+          const rt = parseRichText(sub.text);
+          loc.name = override.name;
+          loc.desc = rt.nodes;
+          loc.descPlain = rt.plain;
+          loc.values = { ...(loc.values ?? {}), ...(override.values ?? {}) };
+        }
         ((abilityTextBy[lang] ??= {})[s] ??= {})[id] = loc;
       }
     }

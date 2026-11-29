@@ -80,7 +80,7 @@ export function CalcPicker({
     const all = Object.values(full)
       .filter(fits)
       .map((i) => core.byId.get(i.id))
-      .filter((s): s is ItemSummary => s !== undefined)
+      .filter((s): s is ItemSummary => s !== undefined && s.future !== true)
       .filter((s) => needle === '' || s.search.includes(needle))
       .sort((a, b) => a.level - b.level || a.quality - b.quality || byName(a.name, b.name));
     return { shown: all.slice(0, CAP), total: all.length };

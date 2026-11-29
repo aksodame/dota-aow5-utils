@@ -425,6 +425,11 @@ function RuneRow({ family, t }: { family: RuneFamily; t: HeroesStrings }) {
           <Link to={{ href: itemPath(family.base) }} className={styles.runeName}>
             {name}
           </Link>
+          {family.future === true && (
+            <Badge small tone="draft">
+              S4
+            </Badge>
+          )}
           <span className={styles.tiers}>
             {tiers.map((tier) => {
               const [id, level] = tier;

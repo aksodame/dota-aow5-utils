@@ -250,6 +250,12 @@ export interface ItemFull {
    * restricted item from its catalogue outside those rulesets.
    */
   seasons?: number[];
+  /**
+   * The item exists only in a ruleset the site does not model yet (the s4-only
+   * Muerta runes). It keeps its card and links so the preview hero page can
+   * show it, but the catalogue, pickers and calculators leave it out.
+   */
+  future?: true;
   /** Bitmask of SLOT_KIND values this item may be placed into. */
   kinds: SlotKindMask;
 
@@ -274,6 +280,8 @@ export type IndexRow = [
   cost: number,
   icon: string,
   kinds: SlotKindMask,
+  /** 1 when the item is only in a future ruleset (S4 preview); absent otherwise. */
+  future?: 1,
 ];
 
 export const INDEX_IDX = 0;
