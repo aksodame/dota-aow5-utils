@@ -1,6 +1,22 @@
 {
  "notes": [
   {
+   "version": "v1.531",
+   "date": "29.11.2026",
+   "game": [
+    "S4: a new hero — Muerta. Dead Shot (跳弹, Q) deals 650% intelligence as magic damage, follows up with a basic attack and bounces three times; Gunslinger (游魂, W) fires a 350% intelligence spirit every fourth attack; Spectral Step (幽步, D) dashes 600, grants a 30% max-health shield for 6 s and +60 attack speed for 4 s. The talent tree unlocks The Calling (亡魂阵, E), Pierce the Veil (越界, R), Parting Shot (枪火风暴, R) and an alternative Q, Gravity Bomb (花开雷). The hero is available on S4 only — not in S1–S3.",
+    "Muerta: 23 rune families G620–G642 (tiers I–IV, 92 runes) for her abilities — S4 only.",
+    "Muerta: a starter kit and five cosmetic sets (set14, 15, 20, 21, 22) — 29 items, S4 only.",
+    "Local entry fixed: the shared lobby server moved to a new address.",
+    "Texts: fixed placeholders in the Meditate (P046), item 0393 and item 0665 descriptions and the Shield affix wording; boss M028 now has Russian ability descriptions. S1–S3 game data is unchanged."
+   ],
+   "wiki": [
+    "Data rebuilt for v1.531: no new items, monsters, rooms or maps for S1–S3.",
+    "The wiki now has a Muerta page marked “work in progress”: her abilities and runes are translated into Russian and English, and the runes are linked to the abilities; the talent tree and cosmetics will follow.",
+    "Patch note v1.531 added in all three languages."
+   ]
+  },
+  {
    "version": "v1.522",
    "date": "05.11.2026",
    "game": [

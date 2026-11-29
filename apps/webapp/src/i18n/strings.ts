@@ -506,6 +506,8 @@ export interface Strings {
     upgradesFrom: string;
     /** `Only in S2`, under the badges. */
     seasonOnly: (seasons: string) => string;
+    /** The item is only in a ruleset the site does not model yet (S4 preview). */
+    futureSeason: string;
     /** A guaranteed essence has no chance beside it; this labels the ones that do. */
     chance: (pct: number) => string;
     /** The id resolved to nothing in this deployment's table. */
@@ -1004,6 +1006,7 @@ const en: Strings = {
     produces: 'Makes',
     upgradesFrom: 'Upgrades from',
     seasonOnly: (seasons) => `Only in ${seasons}`,
+    futureSeason: 'S4 preview — not live yet',
     chance: (pct) => `${pct}% chance`,
     missingTitle: 'No such item',
     missingHint: 'This deployment’s item table has nothing under that id. It may have left the game, or the link may be mistyped.',
@@ -1480,6 +1483,7 @@ const ru: Strings = {
     produces: 'Создаёт',
     upgradesFrom: 'Улучшается из',
     seasonOnly: (seasons) => `Только в ${seasons}`,
+    futureSeason: 'S4 · ещё не в игре',
     chance: (pct) => `шанс ${pct}%`,
     missingTitle: 'Предмет не найден',
     missingHint: 'В таблице предметов этой сборки сайта нет ничего с таким идентификатором. Возможно, предмет убрали из игры или в ссылке опечатка.',
@@ -1951,6 +1955,7 @@ const zh: Strings = {
     produces: '可合成',
     upgradesFrom: '升级自',
     seasonOnly: (seasons) => `仅限${seasons}`,
+    futureSeason: 'S4 · 尚未上线',
     chance: (pct) => `${pct}% 概率`,
     missingTitle: '没有这个物品',
     missingHint: '本站的物品表中没有该 ID。它可能已从游戏中移除，或链接有误。',

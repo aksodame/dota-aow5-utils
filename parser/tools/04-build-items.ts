@@ -72,9 +72,10 @@ for (const [ruleset, rows] of Object.entries(lifeSoulsByRuleset)) {
  * Absent is not a restriction — most of the catalogue says nothing and exists
  * in every season. A ruleset the config does not name is a fail rather than a
  * guess: silently dropping it would turn a season-locked item into one the
- * editor offers everywhere. The exception is `futureRulesets`, which are known
- * and deliberately skipped — a row listing only one is unrestricted in the
- * seasons the site describes.
+ * editor offers everywhere. `futureRulesets` are known and skipped, but a row
+ * that names nothing *but* future rulesets belongs to no season the site
+ * describes: it returns `[]` (not `undefined`) so the caller drops it. Since
+ * the 2026-11-29 hotfix this is the 92 s4-only Muerta runes.
  */
 function seasonsOf(id: string, value: unknown): number[] | undefined {
   const rulesets = asArray(value).flatMap((v) => v.split(/[\s,]+/)).filter(Boolean);
@@ -89,7 +90,8 @@ function seasonsOf(id: string, value: unknown): number[] | undefined {
     }
     if (!seasons.includes(season)) seasons.push(season);
   }
-  return seasons.length > 0 ? seasons.sort((a, b) => a - b) : undefined;
+  if (seasons.length > 0) return seasons.sort((a, b) => a - b);
+  return []; // only future rulesets named — no season the site describes
 }
 
 /** Life Souls whose two sources disagree about the season. Reported in one line. */
@@ -385,6 +387,10 @@ for (const [id, src] of Object.entries(raw)) {
    */
   const isSoul = soulSeasons.has(id);
   const seasons = seasonsOf(id, src['AllowedRulesets']);
+  // A row whose only rulesets are future ones (the s4 Muerta runes) is not in
+  // any season the site describes. It still ships so the preview hero page can
+  // show its runes and cards, flagged `future` so the browse lists leave it out.
+  const future = seasons !== undefined && seasons.length === 0;
   // Slot eligibility. See SLOT_KIND in aow5-shared/src/types/items.ts for the rationale;
   // the P-prefixed 'special' entries are consumables that share the potion
   // naming, and pets are typed 'equip' but belong only in the pet slot.
@@ -463,6 +469,7 @@ for (const [id, src] of Object.entries(raw)) {
     petUnitName,
     sources: sourcesByItem.get(id),
     seasons,
+    future: future || undefined,
     kinds,
 
     flags: { inGame, hidden, playable: inGame === 1 && hidden !== 1 },

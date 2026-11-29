@@ -115,6 +115,8 @@ export interface Aow5Config {
     names: Record<string, Record<string, string>>;
     /** Heroes the profession table does not name, mapped to their `AllowedProfessions` id. */
     professions?: Record<string, string>;
+    /** Heroes shown as work in progress: a page and a kit, no ladder, tree or runes. */
+    wip?: Array<{ hero: string; profession: string; tree: string }>;
     [key: string]: unknown;
   };
   knownDataIssues: {
@@ -137,6 +139,8 @@ export interface Aow5Config {
     itemsPayloadLength: number;
     flash3ItemPngCount: number;
     panoramaItemVtexCount: number;
+    /** Rows in the pack's merged item payload, before the season filter. */
+    rawItemCount?: number;
     itemCount: number;
     inGameCount: number;
     /** Last accepted playable count. The drift tripwire measures against this. */

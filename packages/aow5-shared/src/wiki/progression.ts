@@ -193,6 +193,8 @@ export interface RuneFamily {
   base: string;
   /** `AllowedRulesets` of the base item, when restricted. */
   rulesets?: RulesetId[];
+  /** The family is allowed only in a ruleset the site does not model yet (S4). */
+  future?: true;
   /** `[itemId, tier]`, plus the tier's own rulesets when they differ from the family's. */
   tiers: Array<[itemId: string, tier: number] | [itemId: string, tier: number, rulesets: RulesetId[]]>;
 }
@@ -234,6 +236,12 @@ export interface WikiHero {
   tree: string;
   seasons: RulesetId[];
   abilities: WikiAbility[];
+  /**
+   * The page is a preview: the hero's profession ladder and runes exist only in
+   * a ruleset the site does not model yet (Muerta in s4), so the UI marks it as
+   * work in progress and does not link to a profession tree or stat calculator.
+   */
+  wip?: true;
 }
 
 export interface HeroesWikiFile {

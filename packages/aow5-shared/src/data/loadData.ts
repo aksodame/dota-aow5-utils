@@ -136,6 +136,8 @@ export interface ItemSummary {
   name: string;
   /** Lowercased `name id` for substring filtering in the picker. */
   search: string;
+  /** Only in a ruleset the site does not model yet (S4 preview). */
+  future?: true;
 }
 
 /** One ability, with its localized text already joined on. */
@@ -195,9 +197,21 @@ async function getJson<T>(file: string): Promise<T> {
 /** Builds the item summaries the board and picker render from. */
 export function buildSummaries(rows: IndexRow[], names: Record<string, string>): ItemSummary[] {
   return rows.map((row: IndexRow) => {
-    const [idx, id, type, quality, level, cost, icon, kinds] = row;
+    const [idx, id, type, quality, level, cost, icon, kinds, future] = row;
     const name = names[id] ?? id;
-    return { idx, id, type, quality, level, cost, icon, kinds, name, search: `${name} ${id}`.toLowerCase() };
+    return {
+      idx,
+      id,
+      type,
+      quality,
+      level,
+      cost,
+      icon,
+      kinds,
+      name,
+      search: `${name} ${id}`.toLowerCase(),
+      ...(future === 1 ? { future: true as const } : {}),
+    };
   });
 }
 

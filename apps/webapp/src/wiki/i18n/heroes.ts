@@ -16,6 +16,10 @@ export interface HeroesStrings {
   talentTreeTitle: (tree: string) => string;
   /** The partner's note over the ability list. */
   note: string;
+  /** Short badge for a hero whose ladder, tree and runes the site does not carry yet. */
+  wip: string;
+  /** The explanation shown instead of {@link note} on a work-in-progress hero. */
+  wipNote: string;
   passive: string;
   passiveTitle: string;
   slotTitle: (key: string) => string;
@@ -54,6 +58,10 @@ export const HEROES: Localised<HeroesStrings> = {
     note:
       'Runes empower one specific ability of the hero, and the numbers depend on the tier: I–IV are separate items, each with its own card. ' +
       '"Wiki translation" marks names the build left in Chinese or as a placeholder ("Ability 002").',
+    wip: 'work in progress',
+    wipNote:
+      'This hero is not finished: they are available on S4 only, while the site describes S1–S3. ' +
+      'Abilities and runes are translated; the talent tree and cosmetics are not on the wiki yet.',
     passive: 'passive',
     passiveTitle: 'Passive ability',
     slotTitle: (key) => `Slot ${key}`,
@@ -91,6 +99,10 @@ export const HEROES: Localised<HeroesStrings> = {
       'I–IV это отдельные предметы, каждый со своей карточкой. «Перевод вики» помечены ' +
       'названия, которые в русской локализации сборки остались китайскими или заглушкой ' +
       '(«Навык 002»).',
+    wip: 'в разработке',
+    wipNote:
+      'Герой ещё не готов: он доступен только на S4, а сайт описывает S1–S3. ' +
+      'Способности и руны переведены; дерево талантов и облики ещё не добавлены.',
     passive: 'пассивно',
     passiveTitle: 'Пассивная способность',
     slotTitle: (key) => `Слот ${key}`,
@@ -125,6 +137,10 @@ export const HEROES: Localised<HeroesStrings> = {
     note:
       '符印只强化英雄的某一个技能，数值取决于阶级：I–IV 是各自独立的物品，各有物品卡片。' +
       '标注「百科译名」的是游戏本地化中仍为中文或占位名（「技能002」）的名称。',
+    wip: '开发中',
+    wipNote:
+      '该英雄尚未完成：仅在 S4 可用，而百科描述的是 S1–S3。' +
+      '技能与符印已翻译；天赋树与外观尚未收录到百科。',
     passive: '被动',
     passiveTitle: '被动技能',
     slotTitle: (key) => `${key} 键位`,

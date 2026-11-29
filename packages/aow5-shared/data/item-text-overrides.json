@@ -1,0 +1,926 @@
+{
+ "schema": 1,
+ "_comment": "Hand-written wiki names and descriptions for items the pack ships in Chinese in every language. Applied by parser step 07 after the pack locale is read; the numbers are the items own gem/ability values. Muerta runes G620-G642 (2026-11-29 hotfix, client 1.531) are the first entries.",
+ "items": {
+  "item_G620": {
+   "ru": {
+    "name": "Руна: Возврат патрона Ⅰ",
+    "desc": "<h1>Возврат патрона</h1>Когда «Отскок» убивает врага, с вероятностью 30% возвращается один заряд; за одно применение — не больше одного."
+   },
+   "en": {
+    "name": "Rune: Rechamber Ⅰ",
+    "desc": "<h1>Rechamber</h1>When Dead Shot kills an enemy, it returns one charge with a 30% chance; at most one charge per cast."
+   }
+  },
+  "item_G620_2": {
+   "ru": {
+    "name": "Руна: Возврат патрона Ⅱ",
+    "desc": "<h1>Возврат патрона</h1>Когда «Отскок» убивает врага, с вероятностью 50% возвращается один заряд; за одно применение — не больше одного."
+   },
+   "en": {
+    "name": "Rune: Rechamber Ⅱ",
+    "desc": "<h1>Rechamber</h1>When Dead Shot kills an enemy, it returns one charge with a 50% chance; at most one charge per cast."
+   }
+  },
+  "item_G620_3": {
+   "ru": {
+    "name": "Руна: Возврат патрона Ⅲ",
+    "desc": "<h1>Возврат патрона</h1>Когда «Отскок» убивает врага, с вероятностью 70% возвращается один заряд; за одно применение — не больше одного."
+   },
+   "en": {
+    "name": "Rune: Rechamber Ⅲ",
+    "desc": "<h1>Rechamber</h1>When Dead Shot kills an enemy, it returns one charge with a 70% chance; at most one charge per cast."
+   }
+  },
+  "item_G620_4": {
+   "ru": {
+    "name": "Руна: Возврат патрона Ⅳ",
+    "desc": "<h1>Возврат патрона</h1>Когда «Отскок» убивает врага, возвращается один заряд; за одно применение — не больше одного."
+   },
+   "en": {
+    "name": "Rune: Rechamber Ⅳ",
+    "desc": "<h1>Rechamber</h1>When Dead Shot kills an enemy, it returns one charge; at most one charge per cast."
+   }
+  },
+  "item_G621": {
+   "ru": {
+    "name": "Руна: Самовыстрел Ⅰ",
+    "desc": "<h1>Самовыстрел</h1>При критическом ударе автоматически выпускает «Отскок» в направлении цели, нанося 100% урона способности."
+   },
+   "en": {
+    "name": "Rune: Misfire Ⅰ",
+    "desc": "<h1>Misfire</h1>On a critical strike, automatically fires Dead Shot toward the target for 100% of the ability damage."
+   }
+  },
+  "item_G621_2": {
+   "ru": {
+    "name": "Руна: Самовыстрел Ⅱ",
+    "desc": "<h1>Самовыстрел</h1>При критическом ударе автоматически выпускает «Отскок» в направлении цели, нанося 150% урона способности."
+   },
+   "en": {
+    "name": "Rune: Misfire Ⅱ",
+    "desc": "<h1>Misfire</h1>On a critical strike, automatically fires Dead Shot toward the target for 150% of the ability damage."
+   }
+  },
+  "item_G621_3": {
+   "ru": {
+    "name": "Руна: Самовыстрел Ⅲ",
+    "desc": "<h1>Самовыстрел</h1>При критическом ударе автоматически выпускает «Отскок» в направлении цели, нанося 200% урона способности."
+   },
+   "en": {
+    "name": "Rune: Misfire Ⅲ",
+    "desc": "<h1>Misfire</h1>On a critical strike, automatically fires Dead Shot toward the target for 200% of the ability damage."
+   }
+  },
+  "item_G621_4": {
+   "ru": {
+    "name": "Руна: Самовыстрел Ⅳ",
+    "desc": "<h1>Самовыстрел</h1>При критическом ударе автоматически выпускает «Отскок» в направлении цели, нанося 300% урона способности."
+   },
+   "en": {
+    "name": "Rune: Misfire Ⅳ",
+    "desc": "<h1>Misfire</h1>On a critical strike, automatically fires Dead Shot toward the target for 300% of the ability damage."
+   }
+  },
+  "item_G622": {
+   "ru": {
+    "name": "Руна: Загробное знание Ⅰ",
+    "desc": "<h1>Загробное знание</h1>За каждые 300 интеллекта «Отскок» восстанавливает заряды на 2% быстрее и наносит на 8% больше урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Knowledge Ⅰ",
+    "desc": "<h1>Nether Knowledge</h1>For every 300 intelligence, Dead Shot restores charges 2% faster and deals 8% more damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G622_2": {
+   "ru": {
+    "name": "Руна: Загробное знание Ⅱ",
+    "desc": "<h1>Загробное знание</h1>За каждые 300 интеллекта «Отскок» восстанавливает заряды на 3% быстрее и наносит на 12% больше урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Knowledge Ⅱ",
+    "desc": "<h1>Nether Knowledge</h1>For every 300 intelligence, Dead Shot restores charges 3% faster and deals 12% more damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G622_3": {
+   "ru": {
+    "name": "Руна: Загробное знание Ⅲ",
+    "desc": "<h1>Загробное знание</h1>За каждые 300 интеллекта «Отскок» восстанавливает заряды на 4% быстрее и наносит на 16% больше урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Knowledge Ⅲ",
+    "desc": "<h1>Nether Knowledge</h1>For every 300 intelligence, Dead Shot restores charges 4% faster and deals 16% more damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G622_4": {
+   "ru": {
+    "name": "Руна: Загробное знание Ⅳ",
+    "desc": "<h1>Загробное знание</h1>За каждые 300 интеллекта «Отскок» восстанавливает заряды на 5% быстрее и наносит на 20% больше урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Knowledge Ⅳ",
+    "desc": "<h1>Nether Knowledge</h1>For every 300 intelligence, Dead Shot restores charges 5% faster and deals 20% more damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G623": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅰ",
+    "desc": "<h1>Отскок: мультикаст</h1>При каждом применении с вероятностью 30% выпускает дополнительный выстрел, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅰ",
+    "desc": "<h1>Dead Shot: Multicast</h1>Each cast has a 30% chance to fire an extra shot without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G623_2": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅱ",
+    "desc": "<h1>Отскок: мультикаст</h1>При каждом применении с вероятностью 40% выпускает дополнительный выстрел, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅱ",
+    "desc": "<h1>Dead Shot: Multicast</h1>Each cast has a 40% chance to fire an extra shot without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G623_3": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅲ",
+    "desc": "<h1>Отскок: мультикаст</h1>При каждом применении с вероятностью 50% выпускает дополнительный выстрел, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅲ",
+    "desc": "<h1>Dead Shot: Multicast</h1>Each cast has a 50% chance to fire an extra shot without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G623_4": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅳ",
+    "desc": "<h1>Отскок: мультикаст</h1>При каждом применении с вероятностью 65% выпускает дополнительный выстрел, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅳ",
+    "desc": "<h1>Dead Shot: Multicast</h1>Each cast has a 65% chance to fire an extra shot without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G624": {
+   "ru": {
+    "name": "Руна: Погоня за душой Ⅰ",
+    "desc": "<h1>Погоня за душой</h1>Когда приложенная к «Отскоку» обычная атака попадает, она наносит дополнительно 40% урона способности (без повторной обычной атаки). При первом попадании за применение возвращает 0,4 с восстановления заряда."
+   },
+   "en": {
+    "name": "Rune: Soul Chase Ⅰ",
+    "desc": "<h1>Soul Chase</h1>When the basic attack attached to Dead Shot hits, it deals an extra 40% of the ability damage (no second basic attack). The first hit of each cast refunds 0.4 s of charge time."
+   }
+  },
+  "item_G624_2": {
+   "ru": {
+    "name": "Руна: Погоня за душой Ⅱ",
+    "desc": "<h1>Погоня за душой</h1>Когда приложенная к «Отскоку» обычная атака попадает, она наносит дополнительно 60% урона способности (без повторной обычной атаки). При первом попадании за применение возвращает 0,6 с восстановления заряда."
+   },
+   "en": {
+    "name": "Rune: Soul Chase Ⅱ",
+    "desc": "<h1>Soul Chase</h1>When the basic attack attached to Dead Shot hits, it deals an extra 60% of the ability damage (no second basic attack). The first hit of each cast refunds 0.6 s of charge time."
+   }
+  },
+  "item_G624_3": {
+   "ru": {
+    "name": "Руна: Погоня за душой Ⅲ",
+    "desc": "<h1>Погоня за душой</h1>Когда приложенная к «Отскоку» обычная атака попадает, она наносит дополнительно 80% урона способности (без повторной обычной атаки). При первом попадании за применение возвращает 0,8 с восстановления заряда."
+   },
+   "en": {
+    "name": "Rune: Soul Chase Ⅲ",
+    "desc": "<h1>Soul Chase</h1>When the basic attack attached to Dead Shot hits, it deals an extra 80% of the ability damage (no second basic attack). The first hit of each cast refunds 0.8 s of charge time."
+   }
+  },
+  "item_G624_4": {
+   "ru": {
+    "name": "Руна: Погоня за душой Ⅳ",
+    "desc": "<h1>Погоня за душой</h1>Когда приложенная к «Отскоку» обычная атака попадает, она наносит дополнительно 100% урона способности (без повторной обычной атаки). При первом попадании за применение возвращает 1 с восстановления заряда."
+   },
+   "en": {
+    "name": "Rune: Soul Chase Ⅳ",
+    "desc": "<h1>Soul Chase</h1>When the basic attack attached to Dead Shot hits, it deals an extra 100% of the ability damage (no second basic attack). The first hit of each cast refunds 1 s of charge time."
+   }
+  },
+  "item_G625": {
+   "ru": {
+    "name": "Руна: Быстрая душа Ⅰ",
+    "desc": "<h1>Быстрая душа</h1>Обычные атаки с вероятностью 25% засчитываются для «Блуждающей души» дважды."
+   },
+   "en": {
+    "name": "Rune: Hastened Soul Ⅰ",
+    "desc": "<h1>Hastened Soul</h1>Basic attacks count with a 25% chance twice toward Gunslinger."
+   }
+  },
+  "item_G625_2": {
+   "ru": {
+    "name": "Руна: Быстрая душа Ⅱ",
+    "desc": "<h1>Быстрая душа</h1>Обычные атаки с вероятностью 50% засчитываются для «Блуждающей души» дважды."
+   },
+   "en": {
+    "name": "Rune: Hastened Soul Ⅱ",
+    "desc": "<h1>Hastened Soul</h1>Basic attacks count with a 50% chance twice toward Gunslinger."
+   }
+  },
+  "item_G625_3": {
+   "ru": {
+    "name": "Руна: Быстрая душа Ⅲ",
+    "desc": "<h1>Быстрая душа</h1>Обычные атаки с вероятностью 75% засчитываются для «Блуждающей души» дважды."
+   },
+   "en": {
+    "name": "Rune: Hastened Soul Ⅲ",
+    "desc": "<h1>Hastened Soul</h1>Basic attacks count with a 75% chance twice toward Gunslinger."
+   }
+  },
+  "item_G625_4": {
+   "ru": {
+    "name": "Руна: Быстрая душа Ⅳ",
+    "desc": "<h1>Быстрая душа</h1>Обычные атаки всегда засчитываются для «Блуждающей души» дважды."
+   },
+   "en": {
+    "name": "Rune: Hastened Soul Ⅳ",
+    "desc": "<h1>Hastened Soul</h1>Basic attacks always count twice toward Gunslinger."
+   }
+  },
+  "item_G626": {
+   "ru": {
+    "name": "Руна: Щит души Ⅰ",
+    "desc": "<h1>Щит души</h1>Каждый враг, поражённый «Блуждающей душой», даёт щит в размере 20% интеллекта на 6 с; суммарно не больше 120% интеллекта."
+   },
+   "en": {
+    "name": "Rune: Soul Shield Ⅰ",
+    "desc": "<h1>Soul Shield</h1>Every enemy hit by the wandering spirit grants a shield equal to 20% of intelligence for 6 s, stacking up to 120% of intelligence."
+   }
+  },
+  "item_G626_2": {
+   "ru": {
+    "name": "Руна: Щит души Ⅱ",
+    "desc": "<h1>Щит души</h1>Каждый враг, поражённый «Блуждающей душой», даёт щит в размере 30% интеллекта на 6 с; суммарно не больше 180% интеллекта."
+   },
+   "en": {
+    "name": "Rune: Soul Shield Ⅱ",
+    "desc": "<h1>Soul Shield</h1>Every enemy hit by the wandering spirit grants a shield equal to 30% of intelligence for 6 s, stacking up to 180% of intelligence."
+   }
+  },
+  "item_G626_3": {
+   "ru": {
+    "name": "Руна: Щит души Ⅲ",
+    "desc": "<h1>Щит души</h1>Каждый враг, поражённый «Блуждающей душой», даёт щит в размере 40% интеллекта на 6 с; суммарно не больше 240% интеллекта."
+   },
+   "en": {
+    "name": "Rune: Soul Shield Ⅲ",
+    "desc": "<h1>Soul Shield</h1>Every enemy hit by the wandering spirit grants a shield equal to 40% of intelligence for 6 s, stacking up to 240% of intelligence."
+   }
+  },
+  "item_G626_4": {
+   "ru": {
+    "name": "Руна: Щит души Ⅳ",
+    "desc": "<h1>Щит души</h1>Каждый враг, поражённый «Блуждающей душой», даёт щит в размере 50% интеллекта на 6 с; суммарно не больше 300% интеллекта."
+   },
+   "en": {
+    "name": "Rune: Soul Shield Ⅳ",
+    "desc": "<h1>Soul Shield</h1>Every enemy hit by the wandering spirit grants a shield equal to 50% of intelligence for 6 s, stacking up to 300% of intelligence."
+   }
+  },
+  "item_G627": {
+   "ru": {
+    "name": "Руна: Пожирание души Ⅰ",
+    "desc": "<h1>Пожирание души</h1>Каждый выпуск «Блуждающей души» повышает её урон на 6% на 8 с; до 10 стаков."
+   },
+   "en": {
+    "name": "Rune: Soul Devour Ⅰ",
+    "desc": "<h1>Soul Devour</h1>Each wandering spirit increases its damage by 6% for 8 s, up to 10 stacks."
+   }
+  },
+  "item_G627_2": {
+   "ru": {
+    "name": "Руна: Пожирание души Ⅱ",
+    "desc": "<h1>Пожирание души</h1>Каждый выпуск «Блуждающей души» повышает её урон на 9% на 8 с; до 10 стаков."
+   },
+   "en": {
+    "name": "Rune: Soul Devour Ⅱ",
+    "desc": "<h1>Soul Devour</h1>Each wandering spirit increases its damage by 9% for 8 s, up to 10 stacks."
+   }
+  },
+  "item_G627_3": {
+   "ru": {
+    "name": "Руна: Пожирание души Ⅲ",
+    "desc": "<h1>Пожирание души</h1>Каждый выпуск «Блуждающей души» повышает её урон на 12% на 8 с; до 10 стаков."
+   },
+   "en": {
+    "name": "Rune: Soul Devour Ⅲ",
+    "desc": "<h1>Soul Devour</h1>Each wandering spirit increases its damage by 12% for 8 s, up to 10 stacks."
+   }
+  },
+  "item_G627_4": {
+   "ru": {
+    "name": "Руна: Пожирание души Ⅳ",
+    "desc": "<h1>Пожирание души</h1>Каждый выпуск «Блуждающей души» повышает её урон на 15% на 8 с; до 10 стаков."
+   },
+   "en": {
+    "name": "Rune: Soul Devour Ⅳ",
+    "desc": "<h1>Soul Devour</h1>Each wandering spirit increases its damage by 15% for 8 s, up to 10 stacks."
+   }
+  },
+  "item_G628": {
+   "ru": {
+    "name": "Руна: Возврат души Ⅰ",
+    "desc": "<h1>Возврат души</h1>«Блуждающая душа» долетает до конца и возвращается обратно, нанося на обратном пути 40% урона."
+   },
+   "en": {
+    "name": "Rune: Soul Return Ⅰ",
+    "desc": "<h1>Soul Return</h1>The wandering spirit flies to its end and returns, dealing 40% damage on the way back."
+   }
+  },
+  "item_G628_2": {
+   "ru": {
+    "name": "Руна: Возврат души Ⅱ",
+    "desc": "<h1>Возврат души</h1>«Блуждающая душа» долетает до конца и возвращается обратно, нанося на обратном пути 50% урона."
+   },
+   "en": {
+    "name": "Rune: Soul Return Ⅱ",
+    "desc": "<h1>Soul Return</h1>The wandering spirit flies to its end and returns, dealing 50% damage on the way back."
+   }
+  },
+  "item_G628_3": {
+   "ru": {
+    "name": "Руна: Возврат души Ⅲ",
+    "desc": "<h1>Возврат души</h1>«Блуждающая душа» долетает до конца и возвращается обратно, нанося на обратном пути 60% урона."
+   },
+   "en": {
+    "name": "Rune: Soul Return Ⅲ",
+    "desc": "<h1>Soul Return</h1>The wandering spirit flies to its end and returns, dealing 60% damage on the way back."
+   }
+  },
+  "item_G628_4": {
+   "ru": {
+    "name": "Руна: Возврат души Ⅳ",
+    "desc": "<h1>Возврат души</h1>«Блуждающая душа» долетает до конца и возвращается обратно, нанося на обратном пути 70% урона."
+   },
+   "en": {
+    "name": "Rune: Soul Return Ⅳ",
+    "desc": "<h1>Soul Return</h1>The wandering spirit flies to its end and returns, dealing 70% damage on the way back."
+   }
+  },
+  "item_G629": {
+   "ru": {
+    "name": "Руна: Три души Ⅰ",
+    "desc": "<h1>Три души</h1>При выпуске «Блуждающей души» по бокам появляются ещё две души, каждая наносит 30% урона."
+   },
+   "en": {
+    "name": "Rune: Three Souls Ⅰ",
+    "desc": "<h1>Three Souls</h1>Releasing the wandering spirit also releases one to each side, each dealing 30% damage."
+   }
+  },
+  "item_G629_2": {
+   "ru": {
+    "name": "Руна: Три души Ⅱ",
+    "desc": "<h1>Три души</h1>При выпуске «Блуждающей души» по бокам появляются ещё две души, каждая наносит 40% урона."
+   },
+   "en": {
+    "name": "Rune: Three Souls Ⅱ",
+    "desc": "<h1>Three Souls</h1>Releasing the wandering spirit also releases one to each side, each dealing 40% damage."
+   }
+  },
+  "item_G629_3": {
+   "ru": {
+    "name": "Руна: Три души Ⅲ",
+    "desc": "<h1>Три души</h1>При выпуске «Блуждающей души» по бокам появляются ещё две души, каждая наносит 50% урона."
+   },
+   "en": {
+    "name": "Rune: Three Souls Ⅲ",
+    "desc": "<h1>Three Souls</h1>Releasing the wandering spirit also releases one to each side, each dealing 50% damage."
+   }
+  },
+  "item_G629_4": {
+   "ru": {
+    "name": "Руна: Три души Ⅳ",
+    "desc": "<h1>Три души</h1>При выпуске «Блуждающей души» по бокам появляются ещё две души, каждая наносит 60% урона."
+   },
+   "en": {
+    "name": "Rune: Three Souls Ⅳ",
+    "desc": "<h1>Three Souls</h1>Releasing the wandering spirit also releases one to each side, each dealing 60% damage."
+   }
+  },
+  "item_G630": {
+   "ru": {
+    "name": "Руна: Походный круг Ⅰ",
+    "desc": "<h1>Походный круг</h1>«Круг мёртвых душ» больше не стоит на месте, а следует за героем; радиус — 60% от обычного."
+   },
+   "en": {
+    "name": "Rune: Mobile Ring Ⅰ",
+    "desc": "<h1>Mobile Ring</h1>The Calling no longer stays on the ground but follows the hero; its radius is 60% of normal."
+   }
+  },
+  "item_G630_2": {
+   "ru": {
+    "name": "Руна: Походный круг Ⅱ",
+    "desc": "<h1>Походный круг</h1>«Круг мёртвых душ» больше не стоит на месте, а следует за героем; радиус — 70% от обычного."
+   },
+   "en": {
+    "name": "Rune: Mobile Ring Ⅱ",
+    "desc": "<h1>Mobile Ring</h1>The Calling no longer stays on the ground but follows the hero; its radius is 70% of normal."
+   }
+  },
+  "item_G630_3": {
+   "ru": {
+    "name": "Руна: Походный круг Ⅲ",
+    "desc": "<h1>Походный круг</h1>«Круг мёртвых душ» больше не стоит на месте, а следует за героем; радиус — 80% от обычного."
+   },
+   "en": {
+    "name": "Rune: Mobile Ring Ⅲ",
+    "desc": "<h1>Mobile Ring</h1>The Calling no longer stays on the ground but follows the hero; its radius is 80% of normal."
+   }
+  },
+  "item_G630_4": {
+   "ru": {
+    "name": "Руна: Походный круг Ⅳ",
+    "desc": "<h1>Походный круг</h1>«Круг мёртвых душ» больше не стоит на месте, а следует за героем; радиус не уменьшается."
+   },
+   "en": {
+    "name": "Rune: Mobile Ring Ⅳ",
+    "desc": "<h1>Mobile Ring</h1>The Calling no longer stays on the ground but follows the hero; its radius is unchanged."
+   }
+  },
+  "item_G631": {
+   "ru": {
+    "name": "Руна: Взрыв души Ⅰ",
+    "desc": "<h1>Взрыв души</h1>Когда «Круг мёртвых душ» заканчивается или заменяется новым, он взрывается: каждый враг в круге получает урон за каждую метку «Душа», по 40% урона одного тика круга за метку."
+   },
+   "en": {
+    "name": "Rune: Soul Burst Ⅰ",
+    "desc": "<h1>Soul Burst</h1>When The Calling ends or is replaced, it explodes: every enemy inside takes damage per Soul stack, 40% of one ring tick per stack."
+   }
+  },
+  "item_G631_2": {
+   "ru": {
+    "name": "Руна: Взрыв души Ⅱ",
+    "desc": "<h1>Взрыв души</h1>Когда «Круг мёртвых душ» заканчивается или заменяется новым, он взрывается: каждый враг в круге получает урон за каждую метку «Душа», по 60% урона одного тика круга за метку."
+   },
+   "en": {
+    "name": "Rune: Soul Burst Ⅱ",
+    "desc": "<h1>Soul Burst</h1>When The Calling ends or is replaced, it explodes: every enemy inside takes damage per Soul stack, 60% of one ring tick per stack."
+   }
+  },
+  "item_G631_3": {
+   "ru": {
+    "name": "Руна: Взрыв души Ⅲ",
+    "desc": "<h1>Взрыв души</h1>Когда «Круг мёртвых душ» заканчивается или заменяется новым, он взрывается: каждый враг в круге получает урон за каждую метку «Душа», по 80% урона одного тика круга за метку."
+   },
+   "en": {
+    "name": "Rune: Soul Burst Ⅲ",
+    "desc": "<h1>Soul Burst</h1>When The Calling ends or is replaced, it explodes: every enemy inside takes damage per Soul stack, 80% of one ring tick per stack."
+   }
+  },
+  "item_G631_4": {
+   "ru": {
+    "name": "Руна: Взрыв души Ⅳ",
+    "desc": "<h1>Взрыв души</h1>Когда «Круг мёртвых душ» заканчивается или заменяется новым, он взрывается: каждый враг в круге получает урон за каждую метку «Душа», по 100% урона одного тика круга за метку."
+   },
+   "en": {
+    "name": "Rune: Soul Burst Ⅳ",
+    "desc": "<h1>Soul Burst</h1>When The Calling ends or is replaced, it explodes: every enemy inside takes damage per Soul stack, 100% of one ring tick per stack."
+   }
+  },
+  "item_G632": {
+   "ru": {
+    "name": "Руна: Разъедание души Ⅰ",
+    "desc": "<h1>Разъедание души</h1>Предел стаков «Души» повышается на 1, а сила каждой метки повышается на 25%."
+   },
+   "en": {
+    "name": "Rune: Soul Corrosion Ⅰ",
+    "desc": "<h1>Soul Corrosion</h1>Soul stack limit increases by 1 and each stack's effect increases by 25%."
+   }
+  },
+  "item_G632_2": {
+   "ru": {
+    "name": "Руна: Разъедание души Ⅱ",
+    "desc": "<h1>Разъедание души</h1>Предел стаков «Души» повышается на 2, а сила каждой метки повышается на 50%."
+   },
+   "en": {
+    "name": "Rune: Soul Corrosion Ⅱ",
+    "desc": "<h1>Soul Corrosion</h1>Soul stack limit increases by 2 and each stack's effect increases by 50%."
+   }
+  },
+  "item_G632_3": {
+   "ru": {
+    "name": "Руна: Разъедание души Ⅲ",
+    "desc": "<h1>Разъедание души</h1>Предел стаков «Души» повышается на 3, а сила каждой метки повышается на 75%."
+   },
+   "en": {
+    "name": "Rune: Soul Corrosion Ⅲ",
+    "desc": "<h1>Soul Corrosion</h1>Soul stack limit increases by 3 and each stack's effect increases by 75%."
+   }
+  },
+  "item_G632_4": {
+   "ru": {
+    "name": "Руна: Разъедание души Ⅳ",
+    "desc": "<h1>Разъедание души</h1>Предел стаков «Души» повышается на 4, а сила каждой метки удваивается."
+   },
+   "en": {
+    "name": "Rune: Soul Corrosion Ⅳ",
+    "desc": "<h1>Soul Corrosion</h1>Soul stack limit increases by 4 and each stack's effect doubles."
+   }
+  },
+  "item_G633": {
+   "ru": {
+    "name": "Руна: Скользящий выстрел Ⅰ",
+    "desc": "<h1>Скользящий выстрел</h1>Во время рывка «Призрачного шага» герой совершает обычную атаку по ближайшему врагу, нанося 100% урона атаки."
+   },
+   "en": {
+    "name": "Rune: Grazing Shot Ⅰ",
+    "desc": "<h1>Grazing Shot</h1>While dashing with Spectral Step, the hero performs a basic attack on the nearest enemy for 100% attack damage."
+   }
+  },
+  "item_G633_2": {
+   "ru": {
+    "name": "Руна: Скользящий выстрел Ⅱ",
+    "desc": "<h1>Скользящий выстрел</h1>Во время рывка «Призрачного шага» герой совершает обычную атаку по ближайшему врагу, нанося 150% урона атаки."
+   },
+   "en": {
+    "name": "Rune: Grazing Shot Ⅱ",
+    "desc": "<h1>Grazing Shot</h1>While dashing with Spectral Step, the hero performs a basic attack on the nearest enemy for 150% attack damage."
+   }
+  },
+  "item_G633_3": {
+   "ru": {
+    "name": "Руна: Скользящий выстрел Ⅲ",
+    "desc": "<h1>Скользящий выстрел</h1>Во время рывка «Призрачного шага» герой совершает обычную атаку по ближайшему врагу, нанося 200% урона атаки."
+   },
+   "en": {
+    "name": "Rune: Grazing Shot Ⅲ",
+    "desc": "<h1>Grazing Shot</h1>While dashing with Spectral Step, the hero performs a basic attack on the nearest enemy for 200% attack damage."
+   }
+  },
+  "item_G633_4": {
+   "ru": {
+    "name": "Руна: Скользящий выстрел Ⅳ",
+    "desc": "<h1>Скользящий выстрел</h1>Во время рывка «Призрачного шага» герой совершает обычную атаку по ближайшему врагу, нанося 300% урона атаки."
+   },
+   "en": {
+    "name": "Rune: Grazing Shot Ⅳ",
+    "desc": "<h1>Grazing Shot</h1>While dashing with Spectral Step, the hero performs a basic attack on the nearest enemy for 300% attack damage."
+   }
+  },
+  "item_G634": {
+   "ru": {
+    "name": "Руна: Фантомный шаг Ⅰ",
+    "desc": "<h1>Фантомный шаг</h1>При применении «Призрачного шага» с вероятностью 20% заряд не тратится."
+   },
+   "en": {
+    "name": "Rune: Phantom Step Ⅰ",
+    "desc": "<h1>Phantom Step</h1>Casting Spectral Step has a 20% chance not to consume a charge."
+   }
+  },
+  "item_G634_2": {
+   "ru": {
+    "name": "Руна: Фантомный шаг Ⅱ",
+    "desc": "<h1>Фантомный шаг</h1>При применении «Призрачного шага» с вероятностью 40% заряд не тратится."
+   },
+   "en": {
+    "name": "Rune: Phantom Step Ⅱ",
+    "desc": "<h1>Phantom Step</h1>Casting Spectral Step has a 40% chance not to consume a charge."
+   }
+  },
+  "item_G634_3": {
+   "ru": {
+    "name": "Руна: Фантомный шаг Ⅲ",
+    "desc": "<h1>Фантомный шаг</h1>При применении «Призрачного шага» с вероятностью 60% заряд не тратится."
+   },
+   "en": {
+    "name": "Rune: Phantom Step Ⅲ",
+    "desc": "<h1>Phantom Step</h1>Casting Spectral Step has a 60% chance not to consume a charge."
+   }
+  },
+  "item_G634_4": {
+   "ru": {
+    "name": "Руна: Фантомный шаг Ⅳ",
+    "desc": "<h1>Фантомный шаг</h1>При применении «Призрачного шага» с вероятностью 80% заряд не тратится."
+   },
+   "en": {
+    "name": "Rune: Phantom Step Ⅳ",
+    "desc": "<h1>Phantom Step</h1>Casting Spectral Step has a 80% chance not to consume a charge."
+   }
+  },
+  "item_G635": {
+   "ru": {
+    "name": "Руна: Залп Ⅰ",
+    "desc": "<h1>Залп</h1>После рывка «Призрачного шага» следующие 2 обычных атак выпускают дополнительную пулю."
+   },
+   "en": {
+    "name": "Rune: Volley Ⅰ",
+    "desc": "<h1>Volley</h1>After the Spectral Step dash, the next 2 basic attacks each fire an extra bullet."
+   }
+  },
+  "item_G635_2": {
+   "ru": {
+    "name": "Руна: Залп Ⅱ",
+    "desc": "<h1>Залп</h1>После рывка «Призрачного шага» следующие 3 обычных атак выпускают дополнительную пулю."
+   },
+   "en": {
+    "name": "Rune: Volley Ⅱ",
+    "desc": "<h1>Volley</h1>After the Spectral Step dash, the next 3 basic attacks each fire an extra bullet."
+   }
+  },
+  "item_G635_3": {
+   "ru": {
+    "name": "Руна: Залп Ⅲ",
+    "desc": "<h1>Залп</h1>После рывка «Призрачного шага» следующие 4 обычных атак выпускают дополнительную пулю."
+   },
+   "en": {
+    "name": "Rune: Volley Ⅲ",
+    "desc": "<h1>Volley</h1>After the Spectral Step dash, the next 4 basic attacks each fire an extra bullet."
+   }
+  },
+  "item_G635_4": {
+   "ru": {
+    "name": "Руна: Залп Ⅳ",
+    "desc": "<h1>Залп</h1>После рывка «Призрачного шага» следующие 6 обычных атак выпускают дополнительную пулю."
+   },
+   "en": {
+    "name": "Rune: Volley Ⅳ",
+    "desc": "<h1>Volley</h1>After the Spectral Step dash, the next 6 basic attacks each fire an extra bullet."
+   }
+  },
+  "item_G636": {
+   "ru": {
+    "name": "Руна: Разрыв завесы Ⅰ",
+    "desc": "<h1>Разрыв завесы</h1>Во время «За гранью» каждая обычная атака выпускает по дополнительному пробивающему снаряду в обе стороны; каждый наносит 30% урона призрачного снаряда и считается обычной атакой."
+   },
+   "en": {
+    "name": "Rune: Veil Split Ⅰ",
+    "desc": "<h1>Veil Split</h1>During Pierce the Veil, every basic attack fires an extra piercing projectile to each side; each deals 30% of the spectral projectile's damage and counts as a basic attack."
+   }
+  },
+  "item_G636_2": {
+   "ru": {
+    "name": "Руна: Разрыв завесы Ⅱ",
+    "desc": "<h1>Разрыв завесы</h1>Во время «За гранью» каждая обычная атака выпускает по дополнительному пробивающему снаряду в обе стороны; каждый наносит 60% урона призрачного снаряда и считается обычной атакой."
+   },
+   "en": {
+    "name": "Rune: Veil Split Ⅱ",
+    "desc": "<h1>Veil Split</h1>During Pierce the Veil, every basic attack fires an extra piercing projectile to each side; each deals 60% of the spectral projectile's damage and counts as a basic attack."
+   }
+  },
+  "item_G636_3": {
+   "ru": {
+    "name": "Руна: Разрыв завесы Ⅲ",
+    "desc": "<h1>Разрыв завесы</h1>Во время «За гранью» каждая обычная атака выпускает по дополнительному пробивающему снаряду в обе стороны; каждый наносит 100% урона призрачного снаряда и считается обычной атакой."
+   },
+   "en": {
+    "name": "Rune: Veil Split Ⅲ",
+    "desc": "<h1>Veil Split</h1>During Pierce the Veil, every basic attack fires an extra piercing projectile to each side; each deals 100% of the spectral projectile's damage and counts as a basic attack."
+   }
+  },
+  "item_G636_4": {
+   "ru": {
+    "name": "Руна: Разрыв завесы Ⅳ",
+    "desc": "<h1>Разрыв завесы</h1>Во время «За гранью» каждая обычная атака выпускает по дополнительному пробивающему снаряду в обе стороны; каждый наносит 150% урона призрачного снаряда и считается обычной атакой."
+   },
+   "en": {
+    "name": "Rune: Veil Split Ⅳ",
+    "desc": "<h1>Veil Split</h1>During Pierce the Veil, every basic attack fires an extra piercing projectile to each side; each deals 150% of the spectral projectile's damage and counts as a basic attack."
+   }
+  },
+  "item_G637": {
+   "ru": {
+    "name": "Руна: Безумная завеса Ⅰ",
+    "desc": "<h1>Безумная завеса</h1>Во время «За гранью» каждая обычная атака повышает урон призрачного снаряда на 2%; до 20 стаков, стаки перемножаются и сбрасываются в конце «За гранью»."
+   },
+   "en": {
+    "name": "Rune: Veil Frenzy Ⅰ",
+    "desc": "<h1>Veil Frenzy</h1>During Pierce the Veil, every basic attack increases the spectral projectile's damage by 2%; up to 20 stacks, multiplied together and cleared when the veil ends."
+   }
+  },
+  "item_G637_2": {
+   "ru": {
+    "name": "Руна: Безумная завеса Ⅱ",
+    "desc": "<h1>Безумная завеса</h1>Во время «За гранью» каждая обычная атака повышает урон призрачного снаряда на 3%; до 20 стаков, стаки перемножаются и сбрасываются в конце «За гранью»."
+   },
+   "en": {
+    "name": "Rune: Veil Frenzy Ⅱ",
+    "desc": "<h1>Veil Frenzy</h1>During Pierce the Veil, every basic attack increases the spectral projectile's damage by 3%; up to 20 stacks, multiplied together and cleared when the veil ends."
+   }
+  },
+  "item_G637_3": {
+   "ru": {
+    "name": "Руна: Безумная завеса Ⅲ",
+    "desc": "<h1>Безумная завеса</h1>Во время «За гранью» каждая обычная атака повышает урон призрачного снаряда на 4%; до 20 стаков, стаки перемножаются и сбрасываются в конце «За гранью»."
+   },
+   "en": {
+    "name": "Rune: Veil Frenzy Ⅲ",
+    "desc": "<h1>Veil Frenzy</h1>During Pierce the Veil, every basic attack increases the spectral projectile's damage by 4%; up to 20 stacks, multiplied together and cleared when the veil ends."
+   }
+  },
+  "item_G637_4": {
+   "ru": {
+    "name": "Руна: Безумная завеса Ⅳ",
+    "desc": "<h1>Безумная завеса</h1>Во время «За гранью» каждая обычная атака повышает урон призрачного снаряда на 5%; до 20 стаков, стаки перемножаются и сбрасываются в конце «За гранью»."
+   },
+   "en": {
+    "name": "Rune: Veil Frenzy Ⅳ",
+    "desc": "<h1>Veil Frenzy</h1>During Pierce the Veil, every basic attack increases the spectral projectile's damage by 5%; up to 20 stacks, multiplied together and cleared when the veil ends."
+   }
+  },
+  "item_G638": {
+   "ru": {
+    "name": "Руна: Преисподняя Ⅰ",
+    "desc": "<h1>Преисподняя</h1>Каждый удар призрачного снаряда накладывает на врага метку «Преисподняя». На 5 метках следующий призрачный снаряд взрывает их, нанося 150% урона этого снаряда."
+   },
+   "en": {
+    "name": "Rune: Nether Ⅰ",
+    "desc": "<h1>Nether</h1>Each spectral projectile hit applies a Nether stack. At 5 stacks, the next spectral projectile detonates them for 150% of that projectile's damage."
+   }
+  },
+  "item_G638_2": {
+   "ru": {
+    "name": "Руна: Преисподняя Ⅱ",
+    "desc": "<h1>Преисподняя</h1>Каждый удар призрачного снаряда накладывает на врага метку «Преисподняя». На 5 метках следующий призрачный снаряд взрывает их, нанося 200% урона этого снаряда."
+   },
+   "en": {
+    "name": "Rune: Nether Ⅱ",
+    "desc": "<h1>Nether</h1>Each spectral projectile hit applies a Nether stack. At 5 stacks, the next spectral projectile detonates them for 200% of that projectile's damage."
+   }
+  },
+  "item_G638_3": {
+   "ru": {
+    "name": "Руна: Преисподняя Ⅲ",
+    "desc": "<h1>Преисподняя</h1>Каждый удар призрачного снаряда накладывает на врага метку «Преисподняя». На 5 метках следующий призрачный снаряд взрывает их, нанося 300% урона этого снаряда."
+   },
+   "en": {
+    "name": "Rune: Nether Ⅲ",
+    "desc": "<h1>Nether</h1>Each spectral projectile hit applies a Nether stack. At 5 stacks, the next spectral projectile detonates them for 300% of that projectile's damage."
+   }
+  },
+  "item_G638_4": {
+   "ru": {
+    "name": "Руна: Преисподняя Ⅳ",
+    "desc": "<h1>Преисподняя</h1>Каждый удар призрачного снаряда накладывает на врага метку «Преисподняя». На 5 метках следующий призрачный снаряд взрывает их, нанося 400% урона этого снаряда."
+   },
+   "en": {
+    "name": "Rune: Nether Ⅳ",
+    "desc": "<h1>Nether</h1>Each spectral projectile hit applies a Nether stack. At 5 stacks, the next spectral projectile detonates them for 400% of that projectile's damage."
+   }
+  },
+  "item_G639": {
+   "ru": {
+    "name": "Руна: Чёрная дыра Ⅰ",
+    "desc": "<h1>Чёрная дыра</h1>После взрыва «Гравитационной бомбы» на месте остаётся гравитационное поле того же радиуса на 4 с; каждую секунду оно наносит магический урон, равный 60% урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Black Hole Ⅰ",
+    "desc": "<h1>Black Hole</h1>After Gravity Bomb explodes, it leaves a gravity field of the same radius for 4 s; each second it deals magic damage equal to 60% of the explosion's damage."
+   }
+  },
+  "item_G639_2": {
+   "ru": {
+    "name": "Руна: Чёрная дыра Ⅱ",
+    "desc": "<h1>Чёрная дыра</h1>После взрыва «Гравитационной бомбы» на месте остаётся гравитационное поле того же радиуса на 4 с; каждую секунду оно наносит магический урон, равный 90% урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Black Hole Ⅱ",
+    "desc": "<h1>Black Hole</h1>After Gravity Bomb explodes, it leaves a gravity field of the same radius for 4 s; each second it deals magic damage equal to 90% of the explosion's damage."
+   }
+  },
+  "item_G639_3": {
+   "ru": {
+    "name": "Руна: Чёрная дыра Ⅲ",
+    "desc": "<h1>Чёрная дыра</h1>После взрыва «Гравитационной бомбы» на месте остаётся гравитационное поле того же радиуса на 4 с; каждую секунду оно наносит магический урон, равный 120% урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Black Hole Ⅲ",
+    "desc": "<h1>Black Hole</h1>After Gravity Bomb explodes, it leaves a gravity field of the same radius for 4 s; each second it deals magic damage equal to 120% of the explosion's damage."
+   }
+  },
+  "item_G639_4": {
+   "ru": {
+    "name": "Руна: Чёрная дыра Ⅳ",
+    "desc": "<h1>Чёрная дыра</h1>После взрыва «Гравитационной бомбы» на месте остаётся гравитационное поле того же радиуса на 4 с; каждую секунду оно наносит магический урон, равный 150% урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Black Hole Ⅳ",
+    "desc": "<h1>Black Hole</h1>After Gravity Bomb explodes, it leaves a gravity field of the same radius for 4 s; each second it deals magic damage equal to 150% of the explosion's damage."
+   }
+  },
+  "item_G640": {
+   "ru": {
+    "name": "Руна: Загробные пределы Ⅰ",
+    "desc": "<h1>Загробные пределы</h1>За каждые 300 интеллекта «Гравитационная бомба» получает +2% радиуса и +6% урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Bounds Ⅰ",
+    "desc": "<h1>Nether Bounds</h1>For every 300 intelligence, Gravity Bomb gains +2% radius and +6% damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G640_2": {
+   "ru": {
+    "name": "Руна: Загробные пределы Ⅱ",
+    "desc": "<h1>Загробные пределы</h1>За каждые 300 интеллекта «Гравитационная бомба» получает +3% радиуса и +9% урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Bounds Ⅱ",
+    "desc": "<h1>Nether Bounds</h1>For every 300 intelligence, Gravity Bomb gains +3% radius and +9% damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G640_3": {
+   "ru": {
+    "name": "Руна: Загробные пределы Ⅲ",
+    "desc": "<h1>Загробные пределы</h1>За каждые 300 интеллекта «Гравитационная бомба» получает +4% радиуса и +12% урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Bounds Ⅲ",
+    "desc": "<h1>Nether Bounds</h1>For every 300 intelligence, Gravity Bomb gains +4% radius and +12% damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G640_4": {
+   "ru": {
+    "name": "Руна: Загробные пределы Ⅳ",
+    "desc": "<h1>Загробные пределы</h1>За каждые 300 интеллекта «Гравитационная бомба» получает +5% радиуса и +15% урона; учитывается не больше 3000 интеллекта."
+   },
+   "en": {
+    "name": "Rune: Nether Bounds Ⅳ",
+    "desc": "<h1>Nether Bounds</h1>For every 300 intelligence, Gravity Bomb gains +5% radius and +15% damage; counts at most 3000 intelligence."
+   }
+  },
+  "item_G641": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅰ",
+    "desc": "<h1>Гравитационная бомба: мультикаст</h1>При каждом применении с вероятностью 30% выпускает дополнительную бомбу, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅰ",
+    "desc": "<h1>Gravity Bomb: Multicast</h1>Each cast has a 30% chance to fire an extra bomb without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G641_2": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅱ",
+    "desc": "<h1>Гравитационная бомба: мультикаст</h1>При каждом применении с вероятностью 40% выпускает дополнительную бомбу, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅱ",
+    "desc": "<h1>Gravity Bomb: Multicast</h1>Each cast has a 40% chance to fire an extra bomb without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G641_3": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅲ",
+    "desc": "<h1>Гравитационная бомба: мультикаст</h1>При каждом применении с вероятностью 50% выпускает дополнительную бомбу, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅲ",
+    "desc": "<h1>Gravity Bomb: Multicast</h1>Each cast has a 50% chance to fire an extra bomb without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G641_4": {
+   "ru": {
+    "name": "Руна: Мультикаст Ⅳ",
+    "desc": "<h1>Гравитационная бомба: мультикаст</h1>При каждом применении с вероятностью 65% выпускает дополнительную бомбу, не тратя ресурсы; не срабатывает повторно от себя."
+   },
+   "en": {
+    "name": "Rune: Multicast Ⅳ",
+    "desc": "<h1>Gravity Bomb: Multicast</h1>Each cast has a 65% chance to fire an extra bomb without spending resources; it cannot trigger itself repeatedly."
+   }
+  },
+  "item_G642": {
+   "ru": {
+    "name": "Руна: Мгновенный взрыв Ⅰ",
+    "desc": "<h1>Мгновенный взрыв</h1>«Гравитационная бомба» больше не притягивает врагов, а сразу взрывается, нанося 110% обычного урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Instant Blast Ⅰ",
+    "desc": "<h1>Instant Blast</h1>Gravity Bomb no longer pulls enemies and explodes immediately for 110% of its normal explosion damage."
+   }
+  },
+  "item_G642_2": {
+   "ru": {
+    "name": "Руна: Мгновенный взрыв Ⅱ",
+    "desc": "<h1>Мгновенный взрыв</h1>«Гравитационная бомба» больше не притягивает врагов, а сразу взрывается, нанося 120% обычного урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Instant Blast Ⅱ",
+    "desc": "<h1>Instant Blast</h1>Gravity Bomb no longer pulls enemies and explodes immediately for 120% of its normal explosion damage."
+   }
+  },
+  "item_G642_3": {
+   "ru": {
+    "name": "Руна: Мгновенный взрыв Ⅲ",
+    "desc": "<h1>Мгновенный взрыв</h1>«Гравитационная бомба» больше не притягивает врагов, а сразу взрывается, нанося 135% обычного урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Instant Blast Ⅲ",
+    "desc": "<h1>Instant Blast</h1>Gravity Bomb no longer pulls enemies and explodes immediately for 135% of its normal explosion damage."
+   }
+  },
+  "item_G642_4": {
+   "ru": {
+    "name": "Руна: Мгновенный взрыв Ⅳ",
+    "desc": "<h1>Мгновенный взрыв</h1>«Гравитационная бомба» больше не притягивает врагов, а сразу взрывается, нанося 150% обычного урона взрыва."
+   },
+   "en": {
+    "name": "Rune: Instant Blast Ⅳ",
+    "desc": "<h1>Instant Blast</h1>Gravity Bomb no longer pulls enemies and explodes immediately for 150% of its normal explosion damage."
+   }
+  }
+ }
+}

@@ -321,6 +321,7 @@ function ItemBody({ item, embedded = false }: { item: ItemSummary; embedded?: bo
                 {t.seasonOnly(full.seasons.map((s) => seasonLabel(s as SeasonKey)).join(', '))}
               </span>
             )}
+            {full?.future === true && <span className={styles.season}>{t.futureSeason}</span>}
           </div>
 
           <div className={styles.facts}>

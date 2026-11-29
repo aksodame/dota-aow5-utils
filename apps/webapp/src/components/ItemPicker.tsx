@@ -27,7 +27,7 @@ const RESULT_LIMIT = 200;
 
 /** Slot type first, then the text query: a potion slot never lists armour. */
 function matching(items: ItemSummary[], accepts: number, query: string): ItemSummary[] {
-  const eligible = items.filter((i) => itemFitsSlot(i.kinds, accepts));
+  const eligible = items.filter((i) => i.future !== true && itemFitsSlot(i.kinds, accepts));
   const needle = query.trim().toLowerCase();
   return needle === '' ? eligible : eligible.filter((i) => i.search.includes(needle));
 }

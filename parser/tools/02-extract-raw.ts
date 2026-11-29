@@ -54,7 +54,10 @@ try {
     warn(`dropped ${droppedKeys.length} non-identifier key(s): ${droppedKeys.map((k) => JSON.stringify(k)).join(', ')}`);
   }
 
-  checkSoft(Object.keys(table).length, cfg.expected.itemCount, 'item count');
+  // The raw payload carries rows the site does not model (the s4-only Muerta
+  // runes since the 2026-11-29 hotfix); `itemCount` is the catalogue after the
+  // season filter, so the raw table has its own watchdog.
+  checkSoft(Object.keys(table).length, cfg.expected.rawItemCount ?? cfg.expected.itemCount, 'raw item count');
   check('item_tango' in table, 'sentinel item_tango present');
 
   writeJsonByEntry(path.join(DIRS.cacheRaw, 'npc_items_custom.payload.json'), table);

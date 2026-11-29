@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "_comment": "Hand-written wiki translations for abilities the build ships in Chinese in every language. Applied by parser step 08b after %placeholder% substitution, per language, for the ability's primary season. The numbers are the ability's own AbilityValues; nothing here is guessed. Muerta (2026-11-29 hotfix, client 1.531) is the first entry: the pack has her full Chinese kit in the RU/EN columns too.",
+  "abilities": {
+    "muerta_001": {
+      "ru": {
+        "name": "Отскок",
+        "desc": "Герой стреляет в указанном направлении. Первый поражённый враг — и затем ещё до %bounce_count% раз — пуля отскакивает к ближайшим врагам в радиусе %bounce_radius%. Каждое попадание наносит магический урон, равный %int_damage_pct%% интеллекта, и сопровождается одной обычной атакой.",
+        "values": {
+          "int_damage_pct": "Доля урона от интеллекта",
+          "bounce_count": "Число отскоков",
+          "bounce_radius": "Радиус отскока",
+          "projectile_distance": "Дальность полёта",
+          "projectile_speed": "Скорость снаряда"
+        }
+      },
+      "en": {
+        "name": "Dead Shot",
+        "desc": "Fires a shot in the target direction. After it hits the first enemy, the bullet bounces between enemies within %bounce_radius% radius %bounce_count% times. Every hit deals magic damage equal to %int_damage_pct%% of intelligence and lands one basic attack.",
+        "values": {
+          "int_damage_pct": "Intelligence damage ratio",
+          "bounce_count": "Bounces",
+          "bounce_radius": "Bounce radius",
+          "projectile_distance": "Projectile distance",
+          "projectile_speed": "Projectile speed"
+        }
+      }
+    },
+    "muerta_003": {
+      "ru": {
+        "name": "Блуждающая душа",
+        "desc": "Каждая %trigger_attack_count%-я обычная атака выпускает в направлении цели блуждающую душу. Душа пролетает %projectile_distance% и наносит всем врагам на пути магический урон, равный %int_damage_pct%% интеллекта.",
+        "values": {
+          "trigger_attack_count": "Атак до души",
+          "projectile_radius": "Ширина души",
+          "int_damage_pct": "Доля урона от интеллекта",
+          "projectile_distance": "Дальность полёта",
+          "projectile_speed": "Скорость полёта"
+        }
+      },
+      "en": {
+        "name": "Gunslinger",
+        "desc": "Every %trigger_attack_count%th basic attack releases a wandering spirit toward the target. The spirit travels %projectile_distance% and deals magic damage equal to %int_damage_pct%% of intelligence to every enemy along its path.",
+        "values": {
+          "trigger_attack_count": "Attacks per spirit",
+          "projectile_radius": "Spirit width",
+          "int_damage_pct": "Intelligence damage ratio",
+          "projectile_distance": "Travel distance",
+          "projectile_speed": "Travel speed"
+        }
+      }
+    },
+    "muerta_004": {
+      "ru": {
+        "name": "Призрачный шаг",
+        "desc": "Герой совершает рывок на %dash_distance% в указанном направлении. После рывка он получает щит, равный %buff_shield_health_pct%% максимального здоровья, на %shield_duration% с и +%buff_attack_speed% скорости атаки на %attack_speed_duration% с.",
+        "values": {
+          "dash_distance": "Дальность рывка",
+          "buff_shield_health_pct": "Щит, % максимального здоровья",
+          "shield_duration": "Длительность щита",
+          "buff_attack_speed": "Скорость атаки",
+          "attack_speed_duration": "Длительность ускорения"
+        }
+      },
+      "en": {
+        "name": "Spectral Step",
+        "desc": "Dashes %dash_distance% in the target direction. After the dash, gains a shield equal to %buff_shield_health_pct%% of max health for %shield_duration% s and +%buff_attack_speed% attack speed for %attack_speed_duration% s.",
+        "values": {
+          "dash_distance": "Dash distance",
+          "buff_shield_health_pct": "Shield, % max health",
+          "shield_duration": "Shield duration",
+          "buff_attack_speed": "Attack speed",
+          "attack_speed_duration": "Attack speed duration"
+        }
+      }
+    },
+    "muerta_005": {
+      "ru": {
+        "name": "Круг мёртвых душ",
+        "desc": "Создаёт круг мёртвых душ в указанной области на %formation_duration% с. Каждую секунду враги в круге получают магический урон, равный %int_damage_pct%% интеллекта, и одну метку «Душа». Каждая метка увеличивает получаемый магический урон на %soul_amp_pct%%, складывается до %soul_max_stack% раз и держится %soul_duration% с. Одновременно может быть только один круг.",
+        "values": {
+          "formation_radius": "Радиус круга",
+          "formation_duration": "Длительность",
+          "int_damage_pct": "Урон от интеллекта",
+          "damage_interval": "Интервал урона",
+          "soul_amp_pct": "Магическая уязвимость за метку",
+          "soul_max_stack": "Максимум меток",
+          "soul_duration": "Длительность метки"
+        }
+      },
+      "en": {
+        "name": "The Calling",
+        "desc": "Creates a ring of dead souls at the target area for %formation_duration% s. Every second, enemies inside take magic damage equal to %int_damage_pct%% of intelligence and gain one Soul stack. Each stack increases magic damage taken by %soul_amp_pct%%, stacks up to %soul_max_stack% times and lasts %soul_duration% s. Only one ring can exist at a time.",
+        "values": {
+          "formation_radius": "Ring radius",
+          "formation_duration": "Duration",
+          "int_damage_pct": "Intelligence damage",
+          "damage_interval": "Damage interval",
+          "soul_amp_pct": "Magic vulnerability per stack",
+          "soul_max_stack": "Max stacks",
+          "soul_duration": "Stack duration"
+        }
+      }
+    },
+    "muerta_006": {
+      "ru": {
+        "name": "За гранью",
+        "desc": "На %veil_duration% с герой становится призраком: скорость атаки повышается на %buff_attack_speed_pct%%, скорость передвижения — на %buff_movespeed_pct%%, а каждая обычная атака выпускает в цель призрачный снаряд. Снаряд пронзает врагов на пути и наносит магический урон, равный %attack_damage_pct%% урона атаки.",
+        "values": {
+          "veil_duration": "Длительность",
+          "buff_attack_speed_pct": "Скорость атаки, %",
+          "attack_damage_pct": "Доля урона атаки",
+          "projectile_radius": "Ширина снаряда",
+          "projectile_distance": "Дальность снаряда",
+          "projectile_speed": "Скорость снаряда",
+          "buff_movespeed_pct": "Скорость передвижения, %"
+        }
+      },
+      "en": {
+        "name": "Pierce the Veil",
+        "desc": "For %veil_duration% s the hero becomes a spirit: attack speed increases by %buff_attack_speed_pct%%, movement speed by %buff_movespeed_pct%%, and every basic attack fires a spectral projectile at the target. The projectile pierces enemies along its path and deals magic damage equal to %attack_damage_pct%% of attack damage.",
+        "values": {
+          "veil_duration": "Duration",
+          "buff_attack_speed_pct": "Attack speed, %",
+          "attack_damage_pct": "Attack damage ratio",
+          "projectile_radius": "Projectile width",
+          "projectile_distance": "Projectile distance",
+          "projectile_speed": "Projectile speed",
+          "buff_movespeed_pct": "Movement speed, %"
+        }
+      }
+    },
+    "muerta_007": {
+      "ru": {
+        "name": "Оружейный шторм",
+        "desc": "В течение %storm_duration% с герой стреляет из двух пистолетов во все стороны: каждые %shot_interval% с он выпускает пулю в случайного врага в радиусе %search_radius%, нанося %attack_damage_pct%% урона атаки как обычную атаку. Пока действует шторм, скорость передвижения снижена на %self_slow_pct%%, а обычные атаки запрещены.",
+        "values": {
+          "storm_duration": "Длительность",
+          "shot_interval": "Интервал выстрела",
+          "attack_damage_pct": "Доля урона атаки",
+          "search_radius": "Радиус поиска",
+          "self_slow_pct": "Замедление себя, %"
+        }
+      },
+      "en": {
+        "name": "Parting Shot",
+        "desc": "For %storm_duration% s the hero fires both pistols in every direction: every %shot_interval% s a bullet is fired at a random enemy within %search_radius%, dealing %attack_damage_pct%% of attack damage as a basic attack. During the storm, movement speed is reduced by %self_slow_pct%% and basic attacks are disabled.",
+        "values": {
+          "storm_duration": "Duration",
+          "shot_interval": "Shot interval",
+          "attack_damage_pct": "Attack damage ratio",
+          "search_radius": "Search radius",
+          "self_slow_pct": "Self slow, %"
+        }
+      }
+    },
+    "muerta_008": {
+      "ru": {
+        "name": "Пуля загробного огня",
+        "desc": "Обычные атаки героя наносят магический урон. Герой получает бонус к урону атаки, равный %buff_attack_from_int_pct%% интеллекта.",
+        "values": {
+          "buff_attack_from_int_pct": "Интеллект в урон атаки, %"
+        }
+      },
+      "en": {
+        "name": "Supernatural",
+        "desc": "The hero's basic attacks deal magic damage. The hero gains bonus attack damage equal to %buff_attack_from_int_pct%% of intelligence.",
+        "values": {
+          "buff_attack_from_int_pct": "Intelligence to attack damage, %"
+        }
+      }
+    },
+    "ak_gravity_bomb": {
+      "ru": {
+        "name": "Гравитационная бомба",
+        "desc": "Герой стреляет гравитационной бомбой в указанную точку. Бомба взрывается и создаёт в центре небольшой чёрный колодец: сперва он притягивает врагов в радиусе %radius%, затем коллапсирует и наносит магический урон, равный %int_damage_pct%% интеллекта. Боссы и мини-боссы не притягиваются.",
+        "values": {
+          "radius": "Радиус действия",
+          "int_damage_pct": "Урон от интеллекта"
+        }
+      },
+      "en": {
+        "name": "Gravity Bomb",
+        "desc": "Fires a gravity bomb at the target point. The bomb explodes and leaves a small black well at its center: it first pulls enemies within %radius%, then collapses and deals magic damage equal to %int_damage_pct%% of intelligence. Bosses and mini-bosses are not pulled.",
+        "values": {
+          "radius": "Effect radius",
+          "int_damage_pct": "Intelligence damage"
+        }
+      }
+    }
+  }
+}

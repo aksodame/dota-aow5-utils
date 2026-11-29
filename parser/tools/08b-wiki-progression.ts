@@ -257,21 +257,38 @@ for (const t of tabs) {
  */
 const treeSeasons: Record<string, string[]> = {};
 {
+  // The gate is a chain of nested ternaries, one per season-locked tree:
+  //   return"tree14"===e?"s3"===t||"s4"===t:"tree15"===e?"s4"===t:e!==nu||"s2"===t
+  // Every tree that has a pair is read out; a tree whose seasons are all
+  // future rulesets (tree15) ends up with an empty list and is dropped below.
   const gate = hudOne(
-    new RegExp(
-      `function ${ID}\\(${ID},${ID}\\)\\{return"(tree\\d+)"===${ID}\\?((?:"s\\d+"===${ID})(?:\\|\\|"s\\d+"===${ID})*):${ID}!==(${ID})\\|\\|"(s\\d+)"===${ID}\\}`,
-    ),
+    new RegExp(`function ${ID}\\(${ID},${ID}\\)\\{return([^}]*?"tree\\d+"===[^}]+)\\}`),
     'tree season gate',
   );
-  treeSeasons[gate[1]!] = [...gate[2]!.matchAll(/"s(\d+)"===/g)]
-    .map((m) => `s${m[1]}`)
-    .filter((s) => !(s in futureRulesets));
-  const varName = gate[3]!.replace(/\$/g, '\\$');
+  const expr = gate[1]!;
+  const pairs = [
+    ...expr.matchAll(
+      new RegExp(`"(tree\\d+)"===${ID}\\?((?:"s\\d+"===${ID})(?:\\|\\|"s\\d+"===${ID})*)`, 'g'),
+    ),
+  ];
+  check(pairs.length > 0, 'tree season gate names at least one tree');
+  for (const pair of pairs) {
+    treeSeasons[pair[1]!] = [...pair[2]!.matchAll(/"s(\d+)"===/g)]
+      .map((m) => `s${m[1]}`)
+      .filter((s) => !(s in futureRulesets));
+  }
+  const pack = new RegExp(`:${ID}!==(${ID})\\|\\|"(s\\d+)"===${ID}`).exec(expr);
+  if (!pack) throw new Error('tree season gate: season pack tail not found');
+  const varName = pack[1]!.replace(/\$/g, '\\$');
   const def = hudOne(new RegExp(`[,;\\s]${varName}=(${ID})\\.(s\\d+)\\.treeId[;,]`), 'season pack tree reference');
   const packs = [...hud.matchAll(/\b(s\d+):\{[^{}]{0,400}?treeId:"(tree\d+)"\}/g)].filter((m) => m[1] === def[2]);
   check(packs.length === 1, `season pack ${def[2]} names exactly one tree`);
-  if (packs[0]) treeSeasons[packs[0][2]!] = [gate[4]!];
-  ok(`season-gated trees: ${Object.entries(treeSeasons).map(([t, s]) => `${t}→${s.join(',')}`).join(', ')}`);
+  if (packs[0]) treeSeasons[packs[0][2]!] = [pack[2]!];
+  ok(
+    `season-gated trees: ${Object.entries(treeSeasons)
+      .map(([t, s]) => `${t}→${s.length > 0 ? s.join(',') : 'future-only'}`)
+      .join(', ')}`,
+  );
 }
 
 /** Stat key → label token for the talent window; fallback `AK_Attr_<key>`. */
@@ -360,6 +377,9 @@ for (const [id, row] of Object.entries(T2)) {
   const unknown = Object.keys(row).filter((f) => !KNOWN_TALENT_FIELDS.has(f));
   if (unknown.length) throw new Error(`talent ${id}: unknown field(s) ${unknown.join(', ')}`);
   const treeId = String(row['type']);
+  // A tree the client gates to a future ruleset only (tree15, Muerta in s4)
+  // is not part of any season the site describes.
+  if (treeSeasons[treeId]?.length === 0) continue;
   const allowed = list(row['AllowedRulesets']).filter((s) => !(s in futureRulesets));
   const strange = allowed.filter((s) => !seasons.includes(s));
   if (strange.length) throw new Error(`talent ${id}: AllowedRulesets names ${strange.join(', ')}, which the manifest does not`);
@@ -384,6 +404,8 @@ for (const [id, row] of Object.entries(T2)) {
   tree.rows = Math.max(tree.rows, node.row + 1);
 }
 for (const [t, s] of Object.entries(treeSeasons)) {
+  // A tree gated only to future rulesets (tree15) was dropped with its nodes.
+  if (s.length === 0) continue;
   if (!trees[t]) check(false, `season-gated tree ${t} exists`);
   else trees[t]!.seasons = s;
 }
@@ -623,6 +645,21 @@ for (const lang of cfg.languages) {
   builderAbilityLocale[lang] = fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')).abilities ?? {}) : {};
 }
 
+/**
+ * Hand-written wiki translations for abilities the pack ships in Chinese in
+ * every language (Muerta, 2026-11-29). Keyed ability id -> language -> text.
+ * The description is substituted against the ability's own AbilityValues, so a
+ * number the addon changes shows up translated without editing this file.
+ */
+interface AbilityTextOverride {
+  name: string;
+  desc: string;
+  values?: Record<string, string>;
+}
+const abilityTextOverrides: Record<string, Record<string, AbilityTextOverride>> = JSON.parse(
+  fs.readFileSync(path.join(DIRS.data, 'ability-text-overrides.json'), 'utf8'),
+).abilities;
+
 const unlockOf = new Map<string, { tree: string; node: string }>();
 for (const t of Object.values(trees))
   for (const n of t.nodes)
@@ -637,9 +674,17 @@ let genericRunes = 0;
 {
   const G = gemBy[PRIMARY_SEASON]!;
   for (const s of seasons) check(same(Object.keys(gemBy[s]!).sort(), Object.keys(G).sort()), `${s} gem table has the same rows as ${PRIMARY_SEASON}`);
-  const rulesetsOf = (row: Row): string[] | undefined => {
-    const r = list(row['AllowedRulesets']).filter((s) => !(s in futureRulesets));
-    return r.length ? r : undefined;
+  /**
+   * `AllowedRulesets` of a rune row: absent → every season; names only future
+   * rulesets (the s4 Muerta families) → `future: true`, and the family is still
+   * drawn (the hero page shows it under the ability, marked as a preview).
+   */
+  const rulesetsOf = (row: Row): { seasons?: string[]; future: boolean } => {
+    const all = list(row['AllowedRulesets']);
+    if (all.length === 0) return { seasons: undefined, future: false };
+    const r = all.filter((s) => !(s in futureRulesets));
+    if (r.length === 0) return { seasons: undefined, future: true };
+    return { seasons: r, future: false };
   };
   /*
    * The build's own flag for a rune it actually hands out. An unfinished family
@@ -658,13 +703,16 @@ let genericRunes = 0;
     }
     const fam: RuneFamily = { base: id, tiers: [[id, 1]] };
     const r = rulesetsOf(row);
-    if (r) fam.rulesets = r;
+    if (r.future) fam.future = true;
+    else if (r.seasons) fam.rulesets = r.seasons;
     for (let tier = 2; G[`${id}_${tier}`]; tier++) {
       const tid = `${id}_${tier}`;
       // A family is drawn tier by tier: a hole would be a dead chip.
       if (!inGame(G[tid]!)) throw new Error(`${tid} is off while the rest of family ${id} is in game`);
       const tr = rulesetsOf(G[tid]!);
-      fam.tiers.push(!same(tr, r) && tr ? [tid, tier, tr] : [tid, tier]);
+      if (tr.future !== r.future) throw new Error(`${tid} mixes future and current rulesets with family ${id}`);
+      if (!tr.future && tr.seasons && !same(tr.seasons, r.seasons)) fam.tiers.push([tid, tier, tr.seasons]);
+      else fam.tiers.push([tid, tier]);
       if (list(G[tid]!['target_ability'])[0] !== target) throw new Error(`${tid} targets another ability than ${id}`);
     }
     const arr = runesOf.get(target) ?? [];
@@ -703,7 +751,26 @@ const heroes: WikiHero[] = [];
 /** Ability → the season its top-level numbers and text are from. */
 const abilityPrimary = new Map<string, string>();
 const stubs: string[] = [];
-for (const p of professions) {
+
+/**
+ * Work-in-progress heroes get a page and a kit but no ladder, tree or runes.
+ * Their profession rows exist only in a future ruleset (Muerta in s4) and the
+ * site describes s1–s3; the hero is marked `wip` so the UI says so. They are
+ * deliberately not in `progression.professions` and not in `herostats`.
+ */
+interface HeroRosterEntry extends Profession {
+  wip?: true;
+}
+const wipRoster: HeroRosterEntry[] = (cfg.heroRoster.wip ?? []).map((w) => ({
+  hero: String(w.hero),
+  profession: String(w.profession),
+  tree: String(w.tree),
+  seasons: [],
+  tiers: [],
+  wip: true as const,
+}));
+const heroRoster: HeroRosterEntry[] = [...professions, ...wipRoster];
+for (const p of heroRoster) {
   const ids = [
     ...new Set(
       seasons.flatMap((s) =>
@@ -766,8 +833,11 @@ for (const p of professions) {
         for (const [k, v] of Object.entries((r['AbilityValues'] as Record<string, unknown>) ?? {}))
           if (typeof v === 'number' || typeof v === 'string') values[k] = v;
         const name = tok(lang, `dota_tooltip_ability_${id}`, s);
-        if (name === undefined) continue;
-        const loc: AbilityLocale = { name: substitute(name, { values, top: r }).text };
+        const override = abilityTextOverrides[id]?.[lang];
+        if (name === undefined && override === undefined) continue;
+        const loc: AbilityLocale = {
+          name: override?.name ?? substitute(name!, { values, top: r }).text,
+        };
         const desc = tok(lang, `dota_tooltip_ability_${id}_description`, s);
         if (desc !== undefined) {
           const rt = parseRichText(substitute(desc, { values, top: r }).text);
@@ -780,6 +850,17 @@ for (const p of professions) {
           if (l !== undefined) labels[k] = substitute(l, { values, top: r }).text;
         }
         if (Object.keys(labels).length) loc.values = labels;
+        if (override !== undefined) {
+          const sub = substitute(override.desc, { values, top: r });
+          if (sub.unresolved.length > 0) {
+            throw new Error(`${id}/${lang}: ability text override has unresolved token(s): ${sub.unresolved.join(', ')}`);
+          }
+          const rt = parseRichText(sub.text);
+          loc.name = override.name;
+          loc.desc = rt.nodes;
+          loc.descPlain = rt.plain;
+          loc.values = { ...(loc.values ?? {}), ...(override.values ?? {}) };
+        }
         ((abilityTextBy[lang] ??= {})[s] ??= {})[id] = loc;
       }
     }
@@ -794,6 +875,7 @@ for (const p of professions) {
     tree: p.tree,
     seasons: p.seasons,
     abilities,
+    ...(p.wip ? { wip: true as const } : {}),
   });
 }
 for (const f of fs.readdirSync(ABILITY_ICONS_WIKI)) if (!iconWritten.has(f)) fs.unlinkSync(path.join(ABILITY_ICONS_WIKI, f));
@@ -899,6 +981,9 @@ const HUD_TYPE: Record<string, PrimaryAttr> = { strength: 'str', agility: 'agi',
 
 const statsHeroes: Record<string, HeroStatsEntry> = {};
 for (const h of heroes) {
+  // A work-in-progress hero has no ladder and no runes; the calculator only
+  // offers heroes whose full progression the catalogue carries.
+  if (h.wip) continue;
   const k = heroKv[h.id];
   if (typeof k !== 'object') {
     check(false, `${h.id} is in ${HEROES_KV}`);

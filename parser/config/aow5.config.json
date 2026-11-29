@@ -48,7 +48,7 @@
     },
     "_futureRulesets": "Rulesets the pak ships and the client names, but which are not a season the site models yet: v1.523 added s4 (maps s4/s4-1, the client labels s4-1 'S4 Development') as a copy of S3 with a few Dragon Knight rune values changed. v1.525 shipped maps/s4-1.vpk (a clone of s3-1), but the map is still absent from addoninfo and the launcher's supported_maps, so no season can be started on it. They are skipped for AllowedRulesets/seasons instead of failing step 04, and kept out of the wiki's by-season diffs. Remove an entry here the day the season ships and gets a season number in seasonKeys.",
     "futureRulesets": {
-      "s4": "Season 4 development ruleset — tables copied from s3, map s4-1 shipped in v1.525 but not registered"
+      "s4": "Season 4 development ruleset — tables copied from s3, map s4-1 shipped in v1.525 but not registered. The 2026-11-29 hotfix (client still 1.531) adds Muerta, tree15, tree15's runes G620–G642 and her wearables S672–S700, every one of them allowed in s4 only; a row whose AllowedRulesets names nothing but future rulesets belongs to no season the site describes and is dropped rather than treated as unrestricted."
     }
   },
   "abilityLocaleCsv": "resource/localization_overrides/professional.csv",
@@ -150,13 +150,26 @@
         "en": "Dragon Knight",
         "ru": "Драгон Найт",
         "zh": "龙骑士"
+      },
+      "npc_dota_hero_muerta": {
+        "en": "Muerta",
+        "ru": "Мюрта",
+        "zh": "琼英碧灵"
       }
     },
     "_professionsComment": "Heroes whose abilities name a profession that ak_profession has no ladder rows for. Void Spirit arrived in pak 3011606331 with a full kit gated on void_spirit and nothing in the profession table. Marci is deliberately absent: two abilities are not a hero. Dragon Knight (S3, pak of 2026-10-26) has ladder rows only in the s3 ruleset copy, which step 04b does not read.",
     "professions": {
       "npc_dota_hero_void_spirit": "void_spirit",
       "npc_dota_hero_dragon_knight": "dragon_knight"
-    }
+    },
+    "_wipComment": "Heroes the wiki shows as work in progress. They get a heroes-wiki page and their abilities, but no profession ladder, no talent tree and no runes: Muerta's ladder is only in the s4 profession table and her tree15 is gated to s4, while the site describes s1–s3. Deliberately not in heroRoster.order or heroRoster.professions — step 04b's builder roster (and the calculator) must not offer a hero whose runes and tier ladder the catalogue does not carry.",
+    "wip": [
+      {
+        "hero": "npc_dota_hero_muerta",
+        "profession": "muerta",
+        "tree": "tree15"
+      }
+    ]
   },
   "knownDataIssues": {
     "_comment": "Bugs in the addon's own data, verified against the raw KV sources. Listed so the pipeline fails on NEW breakage rather than on these.",
@@ -178,24 +191,26 @@
     "unresolvedAbilityTokensNote": "The addon's own English and Russian text for drow_008 references %attack_speed_threshold%, a value the ability never defines — its AbilityValues carry only attack_speed_per_bonus, base_interval, frequency_bonus_pct and search_radius. The Chinese baseline does not reference it at all, so this is a translation written against a stat that was removed or renamed. Nothing the pipeline can substitute; listed so verify fails on a NEW unresolved token. void_spirit_006 (Sigil Slash, pak 3011606331) is the same bug in all three languages: its text references %swing_intelligence_damage_pct% for the three opening slashes, and its AbilityValues define only seal_intelligence_damage_pct, knockback_distance, knockback_duration and vulnerable_duration."
   },
   "expected": {
-    "vpkBytes": 1065472188,
-    "treeSize": 683734,
-    "entryCount": 16247,
+    "vpkBytes": 1458850523,
+    "treeSize": 1128821,
+    "entryCount": 26475,
     "archiveIndex": 32767,
-    "itemsPayloadOffset": 898471825,
-    "itemsPayloadLength": 1726453,
+    "itemsPayloadOffset": 1265203150,
+    "itemsPayloadLength": 1795768,
     "flash3ItemPngCount": 2244,
     "panoramaItemVtexCount": 896,
-    "itemCount": 2257,
-    "inGameCount": 2160,
-    "playableCount": 2120,
+    "_rawItemCountComment": "Rows in the pack's merged item payload. The 92 s4-only Muerta runes are carried as `future` catalogue rows so the preview hero page can link their cards; itemCount below is the same 2349.",
+    "rawItemCount": 2349,
+    "itemCount": 2349,
+    "inGameCount": 2252,
+    "playableCount": 2212,
     "hiddenCount": 41,
     "withNeedsCount": 359,
     "itemTypeHistogram": {
       "blueprint": 413,
       "change": 1,
       "equip": 758,
-      "gem": 454,
+      "gem": 546,
       "identity": 5,
       "material": 227,
       "potion": 114,
@@ -207,14 +222,14 @@
       "dismantle_equip_low_quality": 267,
       "dismantle_equip_q5": 292,
       "dismantle_equip_q6": 99,
-      "dismantle_gem": 454,
+      "dismantle_gem": 546,
       "dismantle_stone": 181,
       "dismantle_treasure_q5": 80,
       "dismantle_treasure_q6": 20
     },
     "enTokens": {
-      "names": 2255,
-      "descriptions": 1719,
+      "names": 2347,
+      "descriptions": 1811,
       "lore": 328,
       "values": 362
     },

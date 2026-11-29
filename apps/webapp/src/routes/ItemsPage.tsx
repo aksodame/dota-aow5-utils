@@ -65,7 +65,9 @@ export function ItemsPage({ itemId }: { itemId?: string }) {
      * emitted with its level, grade and price — so the list, the filters and
      * the card agree without a second overlay here.
      */
-    return core.items.filter((i) => i.type !== 'blueprint' && !inConsumables(file, { id: i.id, type: i.type }));
+    return core.items.filter(
+      (i) => i.future !== true && i.type !== 'blueprint' && !inConsumables(file, { id: i.id, type: i.type }),
+    );
   }, [core, extra]);
 
   /*
