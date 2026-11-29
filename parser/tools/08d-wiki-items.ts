@@ -260,6 +260,27 @@ for (const table of ITEM_TABLES) {
     itemRows.set(id, { src: table, base: base[id], seasons: perSeason });
   }
 }
+/*
+ * Rows whose `AllowedRulesets` name nothing but future rulesets are not in the
+ * catalogue step 07 emits (the s4-only Muerta runes G620–G642). Drop them here
+ * too, or the "every table item is in items.full.json" check below trips on
+ * exactly the rows the season filter removed on purpose.
+ */
+{
+  const futureOnly = (row: Row | undefined): boolean => {
+    if (row === undefined) return false;
+    const all = asArray(row['AllowedRulesets']);
+    return all.length > 0 && all.every((r) => r in futureRulesets);
+  };
+  let dropped = 0;
+  for (const [id, row] of itemRows) {
+    if (futureOnly(row.base) || Object.values(row.seasons).some(futureOnly)) {
+      itemRows.delete(id);
+      dropped++;
+    }
+  }
+  if (dropped > 0) info(`${dropped} item row(s) allowed only in future rulesets, left out`);
+}
 info(`${itemRows.size} item rows across ${ITEM_TABLES.length} tables`);
 if (shadowed.length > 0) warn(`defined in two tables, later one kept as npc_items_custom does: ${shadowed.join(', ')}`);
 
@@ -627,7 +648,10 @@ const wearables: Record<string, Wearable> = {};
     if (num(row['is_in_treasure_pool'] ?? 0, `${id} is_in_treasure_pool`) === 1) w.inTreasurePool = true;
     wearables[id] = w;
   }
-  checkSoft(Object.keys(wearables).length, 634, 'wearables');
+  // 634 through v1.530; the 2026-11-29 hotfix adds Muerta's 29 (S672–S700:
+  // four defaults plus five sets). They are a lookup only — no pool or tier
+  // references them yet — so they are carried like Marci's non-roster cosmetics.
+  checkSoft(Object.keys(wearables).length, 663, 'wearables');
 }
 
 // --- every pooled item resolves ------------------------------------------------

@@ -234,6 +234,12 @@ export interface WikiHero {
   tree: string;
   seasons: RulesetId[];
   abilities: WikiAbility[];
+  /**
+   * The page is a preview: the hero's profession ladder and runes exist only in
+   * a ruleset the site does not model yet (Muerta in s4), so the UI marks it as
+   * work in progress and does not link to a profession tree or stat calculator.
+   */
+  wip?: true;
 }
 
 export interface HeroesWikiFile {

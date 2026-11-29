@@ -137,7 +137,12 @@ export default function HeroesPage({ path }: SectionProps) {
                   active={hero === selected}
                   icon={<HeroPortrait hero={hero} small />}
                   title={nameOf(hero)}
-                  meta={[text?.role, text?.archetype, `${t.abilities(hero.abilities.length)} · ${t.runes(heroRuneCount(hero))}`]
+                  meta={[
+                    text?.role,
+                    text?.archetype,
+                    `${t.abilities(hero.abilities.length)} · ${t.runes(heroRuneCount(hero))}`,
+                    hero.wip ? t.wip : null,
+                  ]
                     .filter(Boolean)
                     .join(' · ')}
                 />
@@ -218,9 +223,13 @@ function HeroDetail({
             {sub !== '' && <span className={styles.sub}>{sub}</span>}
             <Tag>{t.abilities(hero.abilities.length)}</Tag>
             <Tag>{t.runes(heroRuneCount(hero))}</Tag>
-            <Tag tone="accent" href={wikiPath('progression', 'heroes', hero.short)} title={t.talentTreeTitle(treeName)}>
-              {t.talentTree}
-            </Tag>
+            {hero.wip ? (
+              <Tag tone="accent">{t.wip}</Tag>
+            ) : (
+              <Tag tone="accent" href={wikiPath('progression', 'heroes', hero.short)} title={t.talentTreeTitle(treeName)}>
+                {t.talentTree}
+              </Tag>
+            )}
           </>
         }
       />
@@ -231,7 +240,7 @@ function HeroDetail({
         </Panel>
       )}
 
-      <Note>{t.note}</Note>
+      <Note>{hero.wip ? t.wipNote : t.note}</Note>
 
       <div className={styles.abilities}>
         {hero.abilities.map((ability) => (
