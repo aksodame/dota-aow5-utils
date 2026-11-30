@@ -146,10 +146,29 @@ export interface SkyStrings {
   hpAtk: (hp: string, atk: string) => string;
   tierCellTitle: (growth: string) => string;
   endlessTitle: (n: number) => string;
-  col: { floor: string; normal: string; elite: string; boss: string; armor: string; mr: string };
+  col: {
+    floor: string;
+    normal: string;
+    elite: string;
+    boss: string;
+    armor: string;
+    mr: string;
+    damageResistance: string;
+  };
   growthTitle: string;
   growthText: (last: number, curveTier: number, hp: string, atk: string, armor: number, mr: number, cap: number) => string;
-  deepText: (from: number, dmg: number, resist: number, stun: number) => string;
+  deepText: (from: number, dmg: number, resist: number) => string;
+  deepExtraText: (
+    trueFrom: number,
+    truePer: number,
+    trueCap: number,
+    slowPer: number,
+    slowCap: number,
+    stunBase: number,
+    stunPer: number,
+  ) => string;
+  deepTableTitle: string;
+  deepCol: { floor: string; outgoing: string; resistance: string; trueStrike: string; slowResist: string };
 }
 
 export const SKY: Localised<SkyStrings> = {
@@ -328,12 +347,30 @@ export const SKY: Localised<SkyStrings> = {
     hpAtk: (hp, atk) => `${hp} HP / ${atk} damage`,
     tierCellTitle: (growth) => `×${growth} per floor: each next floor multiplies these values by the same number`,
     endlessTitle: (n) => `Endless — floors (${n})`,
-    col: { floor: 'Floor', normal: 'Normal', elite: 'Elite', boss: 'Boss', armor: 'Armor', mr: 'Magic res.' },
+    col: {
+      floor: 'Floor',
+      normal: 'Normal',
+      elite: 'Elite',
+      boss: 'Boss',
+      armor: 'Armor',
+      mr: 'Magic res.',
+      damageResistance: 'Damage res.',
+    },
     growthTitle: 'Past the table',
     growthText: (last, curveTier, hp, atk, armor, mr, cap) =>
       `Up to floor ${last} the endless run uses tier ${curveTier}’s curve; after that the multiplier takes over: HP ×${hp} per floor, damage ×${atk}; armor +${armor} every 3 floors, magic resistance +${mr} every 3 floors (capped at ${cap}%).`,
-    deepText: (from, dmg, resist, stun) =>
-      `From floor ${from} the “extreme depth” applies: every further floor gives monsters +${dmg}% outgoing damage and +${resist}% damage resistance. Endless bosses’ stun resistance grows linearly: ${stun} + (floor − 1).`,
+    deepText: (from, dmg, resist) =>
+      `From floor ${from} the “extreme depth” applies: the ${from}th floor is already depth 1, and every floor after adds +${dmg}% outgoing damage and +${resist}% damage resistance (applied as damage ÷ (1 + resistance / 100)).`,
+    deepExtraText: (trueFrom, truePer, trueCap, slowPer, slowCap, stunBase, stunPer) =>
+      `True strike: from floor ${trueFrom} monsters gain ${truePer}% per floor (capped at ${trueCap}%). Slow resistance: ${slowPer}% per floor, capped at ${slowCap}% from floor ${Math.ceil(slowCap / slowPer)}. Endless bosses’ stun resistance is ${stunBase}% + ${stunPer}% per additional player — not per floor.`,
+    deepTableTitle: 'Extreme depth by floor',
+    deepCol: {
+      floor: 'Floor',
+      outgoing: 'Outgoing damage',
+      resistance: 'Damage resistance',
+      trueStrike: 'True strike',
+      slowResist: 'Slow resist.',
+    },
   },
 
   ru: {
@@ -511,12 +548,30 @@ export const SKY: Localised<SkyStrings> = {
     hpAtk: (hp, atk) => `${hp} HP / ${atk} урона`,
     tierCellTitle: (growth) => `Рост ×${growth} за этаж: каждый следующий этаж умножает эти значения на это же число`,
     endlessTitle: (n) => `Бесконечка — этажи (${n})`,
-    col: { floor: 'Этаж', normal: 'Обычный', elite: 'Элита', boss: 'Босс', armor: 'Броня', mr: 'Маг. сопр.' },
+    col: {
+      floor: 'Этаж',
+      normal: 'Обычный',
+      elite: 'Элита',
+      boss: 'Босс',
+      armor: 'Броня',
+      mr: 'Маг. сопр.',
+      damageResistance: 'Сопр. урону',
+    },
     growthTitle: 'Что после таблицы',
     growthText: (last, curveTier, hp, atk, armor, mr, cap) =>
       `До ${last}-го этажа бесконечка идёт по кривой тира ${curveTier}, после него включается множитель: здоровье ×${hp} за этаж, урон ×${atk}; броня +${armor} за каждые 3 этажа, сопротивление магии +${mr} за 3 этажа (потолок ${cap} %).`,
-    deepText: (from, dmg, resist, stun) =>
-      `С ${from}-го этажа работает «сверхглубина»: за каждый следующий этаж монстры получают +${dmg} % исходящего урона и +${resist} % сопротивления урону. Сопротивление стану у боссов бесконечки растёт линейно: ${stun} + (этаж − 1).`,
+    deepText: (from, dmg, resist) =>
+      `С ${from}-го этажа работает «сверхглубина»: ${from}-й этаж — уже первая глубина, и каждый следующий добавляет +${dmg} % исходящего урона и +${resist} % сопротивления урону (урон ÷ (1 + сопротивление / 100)).`,
+    deepExtraText: (trueFrom, truePer, trueCap, slowPer, slowCap, stunBase, stunPer) =>
+      `True strike: с ${trueFrom}-го этажа монстры получают ${truePer} % за этаж (кап ${trueCap} %). Сопротивление замедлению: ${slowPer} % за этаж, кап ${slowCap} % с ${Math.ceil(slowCap / slowPer)}-го этажа. Сопротивление стану у боссов бесконечки: ${stunBase} % + ${stunPer} % за каждого дополнительного игрока — не за этаж.`,
+    deepTableTitle: 'Сверхглубина по этажам',
+    deepCol: {
+      floor: 'Этаж',
+      outgoing: 'Исходящий урон',
+      resistance: 'Сопротивление урону',
+      trueStrike: 'True strike',
+      slowResist: 'Сопр. замедлению',
+    },
   },
 
   zh: {
@@ -679,11 +734,29 @@ export const SKY: Localised<SkyStrings> = {
     hpAtk: (hp, atk) => `${hp} 生命 / ${atk} 伤害`,
     tierCellTitle: (growth) => `每层 ×${growth}：下一层把这些数值再乘以同一个数`,
     endlessTitle: (n) => `无尽——各层（${n}）`,
-    col: { floor: '层', normal: '小怪', elite: '精英', boss: '首领', armor: '护甲', mr: '魔抗' },
+    col: {
+      floor: '层',
+      normal: '小怪',
+      elite: '精英',
+      boss: '首领',
+      armor: '护甲',
+      mr: '魔抗',
+      damageResistance: '伤害抗性',
+    },
     growthTitle: '表格之后',
     growthText: (last, curveTier, hp, atk, armor, mr, cap) =>
       `第 ${last} 层之前，无尽沿用 ${curveTier} 阶的曲线；之后改为倍率成长：生命每层 ×${hp}，伤害 ×${atk}；护甲每 3 层 +${armor}，魔抗每 3 层 +${mr}（上限 ${cap}%）。`,
-    deepText: (from, dmg, resist, stun) =>
-      `第 ${from} 层起为「超深层」：之后每层怪物获得 +${dmg}% 输出伤害和 +${resist}% 伤害抗性。无尽首领的眩晕抗性线性增长：${stun} + (层数 − 1)。`,
+    deepText: (from, dmg, resist) =>
+      `第 ${from} 层起为「超深层」：第 ${from} 层已经是第 1 层深度，之后每层再增加 +${dmg}% 输出伤害和 +${resist}% 伤害抗性（伤害 ÷ (1 + 抗性 / 100)）。`,
+    deepExtraText: (trueFrom, truePer, trueCap, slowPer, slowCap, stunBase, stunPer) =>
+      `True strike：第 ${trueFrom} 层起每层 +${truePer}%（上限 ${trueCap}%）。减速抗性：每层 +${slowPer}%，从第 ${Math.ceil(slowCap / slowPer)} 层起上限 ${slowCap}%。无尽首领的眩晕抗性为 ${stunBase}% + 每名额外玩家 ${stunPer}%——不随层数增长。`,
+    deepTableTitle: '各层超深层',
+    deepCol: {
+      floor: '层',
+      outgoing: '输出伤害',
+      resistance: '伤害抗性',
+      trueStrike: 'True strike',
+      slowResist: '减速抗性',
+    },
   },
 };

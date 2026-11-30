@@ -154,6 +154,7 @@ export function buildDpsInput(
       extra('magical_lifesteal_pct') +
       extra('omni_lifesteal_pct'),
     lifestealAmpPct: extra('lifesteal_amp_pct'),
+    debuffDurationOutgoingPct: extra('debuff_duration_outgoing_pct'),
     // 0241 listens to the game's attack/spell heal events; omni heals both.
     attackHealPct:
       extra('attack_lifesteal_pct') + extra('physical_lifesteal_pct') + extra('omni_lifesteal_pct'),

@@ -147,6 +147,9 @@ export interface DpsStrings {
     title: string;
     preset: string;
     presetBoss: string;
+    skyFloor: string;
+    applyFloor: string;
+    skyFloorHint: (floor: string, resist: string, divisor: string) => string;
     custom: string;
     kind: string;
     kinds: Record<EnemyKind, string>;
@@ -424,6 +427,10 @@ const DPS_TEXT: Record<'ru' | 'en' | 'zh', DpsStrings> = {
       title: 'Цель',
       preset: 'Пресет',
       presetBoss: 'Босс 60-й волны',
+      skyFloor: 'Этаж бесконечки',
+      applyFloor: 'Применить этаж',
+      skyFloorHint: (floor, resist, divisor) =>
+        `Этаж ${floor}: сопротивление урону ${resist} — урон делится на ${divisor}.`,
       custom: 'Свои значения',
       kind: 'Тип цели',
       kinds: { normal: 'Обычный', elite: 'Элитный', miniboss: 'Мини-босс', boss: 'Босс' },
@@ -630,6 +637,10 @@ const DPS_TEXT: Record<'ru' | 'en' | 'zh', DpsStrings> = {
       title: 'Target',
       preset: 'Preset',
       presetBoss: 'Wave-60 boss',
+      skyFloor: 'Sky floor',
+      applyFloor: 'Apply floor',
+      skyFloorHint: (floor, resist, divisor) =>
+        `Floor ${floor}: damage resistance ${resist} — damage is divided by ${divisor}.`,
       custom: 'Custom values',
       kind: 'Target kind',
       kinds: { normal: 'Normal', elite: 'Elite', miniboss: 'Mini-boss', boss: 'Boss' },
@@ -828,6 +839,10 @@ const DPS_TEXT: Record<'ru' | 'en' | 'zh', DpsStrings> = {
       title: '目标',
       preset: '预设',
       presetBoss: '第 60 波 Boss',
+      skyFloor: '无尽层数',
+      applyFloor: '应用该层',
+      skyFloorHint: (floor, resist, divisor) =>
+        `第 ${floor} 层：伤害抗性 ${resist}——伤害除以 ${divisor}。`,
       custom: '自定义',
       kind: '目标类型',
       kinds: { normal: '普通', elite: '精英', miniboss: '小头目', boss: 'Boss' },

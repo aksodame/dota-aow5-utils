@@ -11,9 +11,9 @@
 
 import { wikiPagePath, type SeoLang } from 'aow5-shared/seo';
 import {
+  GUILD_REWARDS,
+  GUILD_RUNE_TASKS,
   PARTNER_ANCIENT_FIXED,
-  PARTNER_GUILD_REWARDS,
-  PARTNER_GUILD_RUNE_TASKS,
   PARTNER_REGULAR_FIXED,
   vendorAddress,
   vendorPageFacts,
@@ -45,7 +45,7 @@ function iconsOf(address: VendorAddress): (string | null)[] {
         ? PARTNER_ANCIENT_FIXED.map((slot) => slot.id)
         : address.guild === 'exchange'
           ? FILE.guild.exchange.offers.map(([id]) => id)
-          : [...PARTNER_GUILD_REWARDS.map((r) => r.chest), ...PARTNER_GUILD_RUNE_TASKS.map((r) => r.itemId)];
+          : [...GUILD_REWARDS.map((r) => r.chest), ...GUILD_RUNE_TASKS.map((r) => r.itemId)];
   return ids
     .map(itemIconPath)
     .filter((path): path is string => path !== null)

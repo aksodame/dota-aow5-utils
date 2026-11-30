@@ -1,6 +1,21 @@
 {
  "notes": [
   {
+   "version": "Wiki",
+   "date": "30.11.2026",
+   "game": [],
+   "wiki": [
+    "Monster card: a new “Attack: % max HP” row — 367 monsters carry it, 335 non-zero; the FAQ explains it.",
+    "Sky: a superdepth block — floor 50 is already depth 1, +30% outgoing damage and +20% damage resistance per depth; true strike from floor 40, slow resistance from floor 50, boss stun resistance 92% + 1% per player.",
+    "DPS calculator: an endless-floor input and an “Apply floor” button; the hidden debuff-duration stat now stretches burn, vulnerable and bleed.",
+    "FAQ: “How long debuffs last”, “Healing and lifesteal”, “Crit above 100%”, and the hidden 0408/0866 duration.",
+    "Magic Tower: source/stability rooms and verified chest draws — 4/5/8, 6/8/12, 9/13/20.",
+    "Cat and dragon: one merged block — 2% chance, 1-hour cooldown, boss by colour, the two never appear together.",
+    "Guild orders: the “Need” range now follows the server formula; precious materials double points, Master pays 96–180; the talent gives +20 points.",
+    "Vendors: the guild merchant now uses server data — 8 slots, limits, P329–P331, exchange; the WIP banner stays."
+   ]
+  },
+  {
    "version": "v1.531",
    "date": "29.11.2026",
    "game": [

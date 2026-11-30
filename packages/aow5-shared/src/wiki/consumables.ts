@@ -85,8 +85,9 @@ export function consumableCategory(
  *
  * The table states the normal chest's count; the easy chest gives 70 % of it
  * and the hard one 150 %, rounded — what the game's own tooltips on the easy
- * and hard chests say, and what the partner wiki computed. An unsealed chest
- * becomes one of the three on a successful evacuation.
+ * and hard chests say. The server data pins the same numbers explicitly:
+ * normal 5/8/13 and the variants 4/6/9 and 8/12/20 for levels 1-3. An unsealed
+ * chest becomes one of the three on a successful evacuation.
  */
 export function chestDraws(chest: TowerChest): { easy: number; normal: number; hard: number } {
   return { easy: Math.round(chest.count * 0.7), normal: chest.count, hard: Math.round(chest.count * 1.5) };

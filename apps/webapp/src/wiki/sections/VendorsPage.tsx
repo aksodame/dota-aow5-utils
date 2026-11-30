@@ -2,20 +2,24 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import type { ItemSummary } from 'aow5-shared/data';
 import {
   CURRENT_RULESET,
+  GUILD_ANY_LEVEL,
+  GUILD_EXCHANGE,
+  GUILD_ORDER_LEVELS,
+  GUILD_REWARDS,
+  GUILD_RULES,
+  GUILD_RUNE_TASKS,
+  GUILD_TASK_SLOTS,
   PARTNER_ANCIENT_FIXED,
   PARTNER_ANCIENT_RULES,
-  PARTNER_EXCHANGE,
-  PARTNER_GUILD_LEVELS,
-  PARTNER_GUILD_REWARDS,
-  PARTNER_GUILD_RULES,
-  PARTNER_GUILD_RUNE_TASKS,
   PARTNER_NPC,
   PARTNER_REGULAR_FIXED,
   PARTNER_REGULAR_PRICE,
   PARTNER_REGULAR_RULES,
   ancientPrice,
   exchangePoints,
+  guildOrderNeedRange,
   guildOrderRows,
+  guildSlotsForLevel,
   isConsumable,
   refreshSeconds,
   regularPoolAt,
@@ -556,7 +560,7 @@ function Guild({
   setOrderLevel: (level: number | null) => void;
 }) {
   const { t, file, locale } = ctx;
-  const charter = ctx.name(file.guild.tasks.refresh.item);
+  const charter = ctx.name(GUILD_RULES.refreshItem);
   return (
     <>
       <DetailHeader
@@ -565,21 +569,22 @@ function Guild({
         tags={
           <>
             <Tag title={t.serverMark}>
-              {t.orderRefresh(charter, PARTNER_GUILD_RULES.manualCost)}
+              {t.orderRefresh(charter, GUILD_RULES.refreshCost)}
               <Star />
             </Tag>
             <Tag title={t.serverMark}>
-              {t.taskReset(PARTNER_GUILD_RULES.taskResetCost)}
+              {t.taskReset(GUILD_RULES.taskResetCost)}
               <Star />
             </Tag>
             <Tag title={t.serverMark}>
-              {t.refreshLimit(PARTNER_GUILD_RULES.manualLimit)}
+              {t.refreshLimit(GUILD_RULES.refreshDailyLimit)}
               <Star />
             </Tag>
           </>
         }
       />
       <Note>{t.guildRule}</Note>
+      <Note>{t.guildConfigNote}</Note>
       <WikiSubTabs
         items={[
           { key: 'tasks', label: t.guildTabs.tasks, href: wikiPath('vendors', 'guild', 'tasks') },
@@ -618,10 +623,14 @@ function useGuildOrders(): { data: GuildOrdersFile | null; error: string | null 
 }
 
 function GuildTasks({ ctx, orderLevel, setOrderLevel }: { ctx: Ctx; orderLevel: number | null; setOrderLevel: (level: number | null) => void }) {
-  const { t, file, locale, lang } = ctx;
-  const T = file.guild.tasks;
+  const { t, locale, lang } = ctx;
   const orders = useGuildOrders();
   const levelName = (level: number) => locale.orderLevels[String(level)] ?? t.levelName(level);
+  const slotsLabel = (level: number) => {
+    const slots = guildSlotsForLevel(level);
+    if (slots.length === 0) return '—';
+    return slots.length === 1 ? `#${slots[0]}` : `#${slots[0]}–${slots[slots.length - 1]}`;
+  };
 
   const rows = useMemo(
     () =>
@@ -635,9 +644,9 @@ function GuildTasks({ ctx, orderLevel, setOrderLevel }: { ctx: Ctx; orderLevel: 
   return (
     <>
       <div className={styles.tags}>
-        <Tag>{t.slotsTag(T.slotStart, T.slotMax)}</Tag>
-        <Tag>{t.dailyTag(T.dailyLimit)}</Tag>
-        <Tag>{t.targetTag(T.targetCount, T.rewardPoints)}</Tag>
+        <Tag>{t.slotsTag(GUILD_RULES.initialSlots, GUILD_RULES.maxSlots)}</Tag>
+        <Tag>{t.dailyTag(GUILD_RULES.dailyCompletionLimit)}</Tag>
+        <Tag>{t.targetTag(GUILD_RULES.dailyTaskTargetCount, GUILD_RULES.dailyTaskRewardPoints)}</Tag>
       </div>
 
       <Panel
@@ -651,19 +660,48 @@ function GuildTasks({ ctx, orderLevel, setOrderLevel }: { ctx: Ctx; orderLevel: 
         <DataTable
           head={[t.rewardsHead.level, t.rewardsHead.value, t.rewardsHead.slots, t.rewardsHead.points, t.rewardsHead.chest]}
           numeric={[1, 2, 3]}
-          rows={PARTNER_GUILD_REWARDS.map((reward) => {
-            const level = PARTNER_GUILD_LEVELS.find((l) => l.level === reward.level);
+          rows={GUILD_REWARDS.map((reward) => {
+            const level = GUILD_ORDER_LEVELS.find((l) => l.level === reward.level);
             return [
               <span className={styles.level} style={{ '--tone': toneOf(reward.level) } as CSSProperties}>
                 {levelName(reward.level)}
               </span>,
               level === undefined ? '—' : `${num(level.valueMin, lang)}–${num(level.valueMax, lang)}`,
-              level?.slots ?? '—',
+              slotsLabel(reward.level),
               `${reward.pointsMin}–${reward.pointsMax}`,
               <ItemRef id={reward.chest} size="sm" count={1} />,
             ];
           })}
         />
+        <Note>{t.rewardsNote}</Note>
+      </Panel>
+
+      <Panel title={t.slotTableTitle(GUILD_TASK_SLOTS.length)}>
+        <DataTable
+          head={[t.slotHead.slot, t.slotHead.level, t.slotHead.value, t.slotHead.need, t.slotHead.items, t.slotHead.refresh, t.slotHead.unlock]}
+          numeric={[0, 1, 2, 3]}
+          rows={GUILD_TASK_SLOTS.map((slot) => [
+            `#${slot.slot}`,
+            levelName(slot.difficulty),
+            `${num(slot.valueMin, lang)}–${num(slot.valueMax, lang)}`,
+            `${slot.needMin}–${slot.needMax}`,
+            t.slotItems(
+              slot.levelMin,
+              slot.levelMax === GUILD_ANY_LEVEL ? null : slot.levelMax,
+              slot.qualityMin,
+              slot.qualityMax,
+            ),
+            t.hoursRange(slot.refreshMinSec / 3600, slot.refreshMaxSec / 3600),
+            slot.unlock === undefined ? (
+              t.startingSlot
+            ) : (
+              <span className={styles.refs}>
+                <ItemRef id={slot.unlock.itemId} size="sm" count={slot.unlock.count} />
+              </span>
+            ),
+          ])}
+        />
+        <Note>{t.slotsNote}</Note>
       </Panel>
 
       <Panel
@@ -677,7 +715,7 @@ function GuildTasks({ ctx, orderLevel, setOrderLevel }: { ctx: Ctx; orderLevel: 
         <DataTable
           head={[t.difficultyHead, t.runeNeed, t.runeChance, t.runeReward]}
           numeric={[2]}
-          rows={PARTNER_GUILD_RUNE_TASKS.map((task) => [
+          rows={GUILD_RUNE_TASKS.map((task) => [
             t.difficulty(task.difficulty),
             <ItemRef id={task.itemId} size="sm" count={`${task.needMin}–${task.needMax}`} />,
             pctOf(task.chancePct, lang, 0),
@@ -723,8 +761,10 @@ function GuildTasks({ ctx, orderLevel, setOrderLevel }: { ctx: Ctx; orderLevel: 
             const row = byKey.get(key);
             const level = row?.level ?? 1;
             const name = levelName(level);
-            const min = row?.needMin ?? 0;
-            const max = row?.needMax ?? 0;
+            const item = ctx.item(id);
+            const need = guildOrderNeedRange(level, item?.cost ?? 0, ctx.precious(id));
+            const min = need?.min ?? row?.needMin ?? 0;
+            const max = need?.max ?? row?.needMax ?? 0;
             return {
               key,
               id,
@@ -741,11 +781,11 @@ function GuildTasks({ ctx, orderLevel, setOrderLevel }: { ctx: Ctx; orderLevel: 
 
 function GuildExchange({ ctx }: { ctx: Ctx }) {
   const { t, file, lang } = ctx;
-  const E = PARTNER_EXCHANGE;
+  const E = GUILD_EXCHANGE;
   const offers = file.guild.exchange.offers;
   const stock = useMemo(() => new Map(offers), [offers]);
   const ids = useMemo(() => offers.map(([id]) => ({ key: id, id })), [offers]);
-  const refreshes = file.guild.exchange.refresh.dailyLimit;
+  const refreshes = GUILD_EXCHANGE.refreshDailyLimit;
   const manual = Object.entries(E.manual)
     .map(([id, price]) => t.manualNote(ctx.name(id), price))
     .join('; ');

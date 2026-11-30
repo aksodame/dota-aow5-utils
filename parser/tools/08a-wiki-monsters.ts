@@ -207,6 +207,7 @@ const STATS: [string, keyof Monster][] = [
   ['Custom_StatusHealth', 'hp'],
   ['Custom_StatusMana', 'mana'],
   ['Custom_AttackDamage', 'damage'],
+  ['Custom_OnAttackHealthPctDamage', 'attackHealthPct'],
   ['Custom_ArmorPhysical', 'armor'],
   ['Custom_MagicResistance', 'magicResist'],
   ['Custom_MovementSpeed', 'moveSpeed'],

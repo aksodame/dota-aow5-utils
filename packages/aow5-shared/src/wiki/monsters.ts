@@ -95,6 +95,12 @@ export interface Monster {
   hp?: number;
   mana?: number;
   damage?: number;
+  /**
+   * `Custom_OnAttackHealthPctDamage`: every attack also deals this percent of
+   * the target's maximum health (plus its energy shield), after armor and
+   * magic resistance.
+   */
+  attackHealthPct?: number;
   armor?: number;
   magicResist?: number;
   moveSpeed?: number;

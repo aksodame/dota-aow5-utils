@@ -44,6 +44,8 @@ export interface DpsState {
   duration: number;
   /** Item id -> use its active on cooldown. */
   active: Record<string, boolean>;
+  /** The endless floor last applied to the target; 20 is the wave-60 boss. */
+  skyFloor?: number;
   /** 0294: defensive mode; the game starts in the aggressive one. */
   harmonizerDefensive?: boolean;
   /** 0663: distinct potion-effect kinds on the wearer. */
@@ -77,7 +79,7 @@ export function freshState(): CalcState {
     bag: null,
     soul: null,
     runes: Array.from({ length: 3 }, () => null),
-    dps: { enemy: { ...WAVE60_BOSS }, duration: DPS_DURATION_DEFAULT, active: {} },
+    dps: { enemy: { ...WAVE60_BOSS }, duration: DPS_DURATION_DEFAULT, active: {}, skyFloor: 20 },
   };
 }
 
@@ -170,6 +172,9 @@ export function hydrate(raw: unknown): CalcState {
   }
   if (typeof dps?.buffsOver9 === 'number' && Number.isFinite(dps.buffsOver9)) {
     s.dps.buffsOver9 = Math.min(20, Math.max(0, Math.floor(dps.buffsOver9)));
+  }
+  if (typeof dps?.skyFloor === 'number' && Number.isFinite(dps.skyFloor)) {
+    s.dps.skyFloor = Math.min(9999, Math.max(1, Math.floor(dps.skyFloor)));
   }
   return s;
 }

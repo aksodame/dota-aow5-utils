@@ -46,6 +46,12 @@ test('type groups: buildings are elites, breakables are containers, summons and 
   assert.equal(monsterTypeRank('summoned'), 99);
 });
 
+test('monsters carry their on-attack share of maximum health', () => {
+  const withShare = monstersFile.monsters.filter((m) => (m.attackHealthPct ?? 0) > 0);
+  assert.ok(withShare.length > 100, `${withShare.length} monsters with a non-zero share`);
+  assert.ok(withShare.every((m) => Number.isFinite(m.attackHealthPct)));
+});
+
 test('monsterSpawnGroups folds points by chance, most likely first', () => {
   const groups = monsterSpawnGroups([point(50), point(50, 2), point(100), point(50)]);
   assert.deepEqual(groups, [

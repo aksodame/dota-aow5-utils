@@ -49,9 +49,14 @@ test('the rule picks the 207 in-game consumables', () => {
   assert.ok(ids.some((item) => item.id === 'item_P275'), 'the v1.509 drink is one of them');
 });
 
-test('tower chest draws: easy 70 %, hard 150 %, rounded', () => {
+test('tower chest draws match the server data on every level', () => {
+  // The server's tower-reward data pins the triple for chest levels 1-3.
+  const expected: Record<number, [number, number, number]> = { 1: [4, 5, 8], 2: [6, 8, 12], 3: [9, 13, 20] };
+  for (const chest of Object.values(extra.chests)) {
+    const draws = chestDraws(chest);
+    assert.deepEqual([draws.easy, draws.normal, draws.hard], expected[chest.level], chest.id);
+  }
   const chest = extra.chests.mine_1!;
-  assert.deepEqual(chestDraws(chest), { easy: 4, normal: 5, hard: 8 });
   assert.equal(chestVariantDraws(chest, 'temporary'), undefined);
   assert.equal(chestVariantDraws(chest, 'hard'), 8);
 });

@@ -233,11 +233,10 @@ export interface SkyLocale {
 // --- constants the pak does not carry --------------------------------------
 
 /**
- * The end-of-run reward chest, **as stated by the partner wiki** (v1.507
- * snapshot). Its config is `greed_cave_chest_reward_config.lua`, which the pak
- * ships encrypted; no plain file or table names these numbers. The pool
- * contents themselves are in `wiki/pools.json`. `rewardTiers` is ascending:
- * a run reaches the last tier whose `minCoins` it meets.
+ * The end-of-run reward chest, confirmed by the server data. The pak ships its
+ * config encrypted; no plain file or table names these numbers. The pool
+ * contents themselves are in `wiki/pools.json`. `rewardTiers` is ascending: a
+ * run reaches the last tier whose `minCoins` it meets.
  */
 export const PARTNER_CHEST_REWARD = {
   poolByTier: { 1: 'P803', 2: 'P804', 3: 'P805' } as Record<1 | 2 | 3, string>,
@@ -258,13 +257,63 @@ export const PARTNER_CHEST_REWARD = {
 export const PARTNER_NORMAL_COIN_AMOUNT = 1;
 
 /**
- * Endless "deep floor" behaviour, **as stated by the partner wiki**. None of
- * these appear in a plain file: from `deepFrom` on, monsters gain `deepDmg`%
- * outgoing damage and `deepResist`% damage resistance per floor, and endless
- * bosses' stun resistance is `stunBase + (floor - 1)`. `tableFloors` is how
- * far the partner tabulated the curve.
+ * Endless "deep floor" behaviour from the server data. The pak ships the
+ * script encrypted; these are the numbers it computes:
+ *
+ * - from `startFloor` the depth is `floor - startFloor + 1` (the 50th floor is
+ *   depth 1); each depth adds `outgoingPerFloor`% outgoing damage and
+ *   `resistancePerFloor`% damage resistance (applied as `1 / (1 + pct / 100)`);
+ * - true strike starts at `trueStrikeFrom` and grows `trueStrikePerFloor`% per
+ *   floor, capped at `trueStrikeCap`%;
+ * - slow resistance grows `slowResistancePerFloor`% per floor, capped at
+ *   `slowResistanceCap`%;
+ * - endless bosses get `bossStunBase`% stun resistance plus
+ *   `bossStunPerPlayer`% per additional player — not per floor.
+ *
+ * `tableFloors` is how far the partner tabulated the curve.
  */
-export const PARTNER_DEEP = { deepFrom: 50, deepDmg: 30, deepResist: 20, stunBase: 92, tableFloors: 50 } as const;
+export const DEEP_COMBAT = {
+  startFloor: 50,
+  outgoingPerFloor: 30,
+  resistancePerFloor: 20,
+  trueStrikeFrom: 40,
+  trueStrikePerFloor: 0.5,
+  trueStrikeCap: 40,
+  slowResistancePerFloor: 2,
+  slowResistanceCap: 99,
+  bossStunBase: 92,
+  bossStunPerPlayer: 1,
+  tableFloors: 50,
+} as const;
+
+export interface DeepCombat {
+  depth: number;
+  outgoingDamagePct: number;
+  damageResistancePct: number;
+  trueStrikeChancePct: number;
+  slowResistancePct: number;
+}
+
+/** The deep-floor modifiers at `floor` (the 50th floor is depth 1). */
+export function endlessDeepCombat(floor: number): DeepCombat {
+  const f = Math.max(1, Math.floor(floor));
+  const depth = Math.max(0, f - DEEP_COMBAT.startFloor + 1);
+  return {
+    depth,
+    outgoingDamagePct: depth * DEEP_COMBAT.outgoingPerFloor,
+    damageResistancePct: depth * DEEP_COMBAT.resistancePerFloor,
+    trueStrikeChancePct: Math.min(
+      DEEP_COMBAT.trueStrikeCap,
+      Math.max(0, f - DEEP_COMBAT.trueStrikeFrom + 1) * DEEP_COMBAT.trueStrikePerFloor,
+    ),
+    slowResistancePct: Math.min(DEEP_COMBAT.slowResistanceCap, f * DEEP_COMBAT.slowResistancePerFloor),
+  };
+}
+
+/** Endless boss stun resistance: 92 % plus one point per additional player. */
+export function endlessBossStunResistance(playerCount: number): number {
+  return DEEP_COMBAT.bossStunBase + Math.max(1, Math.floor(playerCount)) - 1;
+}
 
 // --- endless floor affixes --------------------------------------------------
 
@@ -370,6 +419,8 @@ export interface FloorStats {
   mr: number;
   move: number;
   aspd: number;
+  /** Deep-floor `damage_resistance_pct`: applied as `damage / (1 + pct / 100)`. */
+  damageResistancePct: number;
 }
 
 function curve(sky: SkyFile, kind: 'normal' | 'elite' | 'boss', floor: number, mult: number): { hp: number; atk: number } {
@@ -391,7 +442,17 @@ export function tierFloorStats(sky: SkyFile, tier: 1 | 2 | 3, floor: number): Fl
     const v = curve(sky, k, floor, t.attr.mult);
     return { hp: Math.floor(v.hp), atk: Math.floor(v.atk) };
   };
-  return { floor, normal: out('normal'), elite: out('elite'), boss: out('boss'), armor: t.attr.armor, mr: t.attr.mr, move: t.attr.move, aspd: t.attr.aspd };
+  return {
+    floor,
+    normal: out('normal'),
+    elite: out('elite'),
+    boss: out('boss'),
+    armor: t.attr.armor,
+    mr: t.attr.mr,
+    move: t.attr.move,
+    aspd: t.attr.aspd,
+    damageResistancePct: 0,
+  };
 }
 
 /**
@@ -424,6 +485,23 @@ export function endlessFloorStats(sky: SkyFile, floor: number): FloorStats {
     mr: Math.min(e.mrCap, t.attr.mr + e.mrPer3 * steps),
     move: t.attr.move,
     aspd: t.attr.aspd,
+    damageResistancePct: endlessDeepCombat(floor).damageResistancePct,
+  };
+}
+
+/** The DPS calculator's target on an endless floor: stats for the chosen kind plus deep resistance. */
+export function endlessTargetStats(
+  sky: SkyFile,
+  floor: number,
+  kind: 'normal' | 'elite' | 'boss',
+): { maxHp: number; armor: number; magicResistancePct: number; damageResistancePct: number } {
+  const s = endlessFloorStats(sky, floor);
+  const pair = s[kind];
+  return {
+    maxHp: pair.hp,
+    armor: s.armor,
+    magicResistancePct: Math.min(99, s.mr),
+    damageResistancePct: s.damageResistancePct,
   };
 }
 

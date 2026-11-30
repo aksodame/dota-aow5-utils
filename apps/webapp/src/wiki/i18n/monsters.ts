@@ -96,6 +96,7 @@ export interface MonstersStrings {
     level: string;
     hp: string;
     damage: string;
+    attackHealthPct: string;
     armor: string;
     magicResist: string;
     moveSpeed: string;
@@ -104,6 +105,7 @@ export interface MonstersStrings {
     exp: string;
     attackRange: string;
   };
+  attackHealthPctNote: string;
   guards: (n: number) => string;
   guardKinds: (n: number) => string;
   guardWeight: (name: string, id: string, weight: number) => string;
@@ -240,6 +242,7 @@ export const MONSTERS: Localised<MonstersStrings> = {
       level: 'Level',
       hp: 'Health',
       damage: 'Damage',
+      attackHealthPct: 'Attack: % max HP',
       armor: 'Armor',
       magicResist: 'Magic resist.',
       moveSpeed: 'Move speed',
@@ -248,6 +251,8 @@ export const MONSTERS: Localised<MonstersStrings> = {
       exp: 'Experience',
       attackRange: 'Attack range',
     },
+    attackHealthPctNote:
+      "Attack: % max HP is extra damage on every hit — this share of the target's maximum health (plus its energy shield). Armor and magic resistance do not cut this part.",
     guards: (n) => `Guards (${n})`,
     guardKinds: (n) => `${n} ${n === 1 ? 'kind' : 'kinds'}`,
     guardWeight: (name, id, weight) => `${name} (${id}) — weight ${weight}`,
@@ -392,6 +397,7 @@ export const MONSTERS: Localised<MonstersStrings> = {
       level: 'Уровень',
       hp: 'Здоровье',
       damage: 'Урон',
+      attackHealthPct: 'Атака: % макс. HP',
       armor: 'Броня',
       magicResist: 'Маг. сопр.',
       moveSpeed: 'Скорость',
@@ -400,6 +406,8 @@ export const MONSTERS: Localised<MonstersStrings> = {
       exp: 'Опыт',
       attackRange: 'Дальность атаки',
     },
+    attackHealthPctNote:
+      'Атака: % макс. HP — каждая атака дополнительно наносит этот процент от максимального здоровья цели (плюс её энергощит). Броня и маг. сопротивление эту добавку не режут.',
     guards: (n) => `Охрана (${n})`,
     guardKinds: (n) => `${n} ${plural(n, 'ru', { one: 'вид', few: 'вида', many: 'видов', other: 'вида' })}`,
     guardWeight: (name, id, weight) => `${name} (${id}) — вес ${weight}`,
@@ -545,6 +553,7 @@ export const MONSTERS: Localised<MonstersStrings> = {
       level: '等级',
       hp: '生命值',
       damage: '攻击力',
+      attackHealthPct: '攻击：最大生命 %',
       armor: '护甲',
       magicResist: '魔法抗性',
       moveSpeed: '移动速度',
@@ -553,6 +562,8 @@ export const MONSTERS: Localised<MonstersStrings> = {
       exp: '经验',
       attackRange: '攻击距离',
     },
+    attackHealthPctNote:
+      '攻击：最大生命占比——每次攻击额外造成目标最大生命值（含能量护盾）的该比例伤害，护甲和魔法抗性不会减免这部分。',
     guards: (n) => `守卫（${n}）`,
     guardKinds: (n) => `${n} 种`,
     guardWeight: (name, id, weight) => `${name}（${id}）——权重 ${weight}`,
