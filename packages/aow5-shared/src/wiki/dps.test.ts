@@ -1311,6 +1311,14 @@ test('0407 burns a target that is not burning yet, on a cooldown', () => {
   assert.ok(source(r, 'burn') > 0);
 });
 
+test('debuff_duration_outgoing_pct stretches generic burns', () => {
+  const make = () =>
+    build({ totalAttributes: 1000, items: [item('item_0407', { ability_burn_duration: 4 }, 100)] });
+  const normal = simulateDps(make(), enemy(), { duration: 10, mode: 'dummy' });
+  const longer = simulateDps({ ...make(), debuffDurationOutgoingPct: 100 }, enemy(), { duration: 10, mode: 'dummy' });
+  assert.ok(source(longer, 'burn') > source(normal, 'burn'));
+});
+
 test('0534 turns burn applications into Ignite stacks', () => {
   const bag = item('item_0659', {
     ability_burn_duration: 3,

@@ -502,7 +502,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "A **cat** can appear in the ordinary forest rooms (M001–M014) — an NPC on a random spawn point. It does not attack and cannot be killed; talking to it teleports you to the hidden room M021, the Cat Challenge. A **dragon** is found there too — it works the same way, and clicking it teleports you to room M026."
+       "text": "In the ordinary forest rooms (M001–M014) a **cat** or a **small dragon** may appear. The spawn chance is **2%** per room, with a shared **1-hour** cooldown. They never appear in the same room: if a cat is already there, the dragon does not spawn. The cat leads to the Cat Trial; the dragon leads to a separate room whose boss depends on its colour."
       },
       {
        "type": "table",
@@ -526,6 +526,14 @@
         [
          "Patrol",
          "walks around the room in 400-unit steps every 3 s"
+        ],
+        [
+         "Dragon and boss",
+         "ice — Ice Dragon, poison — Poison Dragon, fire — Rathalos"
+        ],
+        [
+         "Cat and dragon together",
+         "never: the dragon yields to the cat"
         ],
         [
          "Room M021",
@@ -941,11 +949,15 @@
       },
       {
        "type": "text",
+       "text": "Each tower has two rooms: its **source** (M012 for the Mine, M006 for the Forest, M009 for the Shadow) and its **stability room** (M003, M005 and M009 respectively)."
+      },
+      {
+       "type": "text",
        "text": "The tower allows **5 runs a day** (reset at 19:00 MSK)."
       },
       {
        "type": "text",
-       "text": "**Tower chests**: three levels per tower. Each chest comes in three difficulty variants: **Easy**, **Normal** and **Hard**. They differ only in how many items are drawn from the pool: Easy gets 70% of Normal, Hard 150% (rounded). The variant is set by the difficulty of the run in which the chest was obtained."
+       "text": "**Tower chests**: three levels per tower. Each chest comes in three difficulty variants: **Easy**, **Normal** and **Hard**. They differ only in how many draws they make from the pool: Easy gets 70% of Normal, Hard 150% (rounded). The game data pins the numbers explicitly: **4/5/8**, **6/8/12** and **9/13/20** for levels 1–3 — the same as the 70%/150% rule gives. The variant is set by the difficulty of the run in which the chest was obtained."
       },
       {
        "type": "table",
@@ -953,7 +965,7 @@
         "Tower · level",
         "Variants",
         "Drop pool",
-        "Items (Easy / Normal / Hard)",
+        "Draws: Easy / Normal / Hard",
         "Extra"
        ],
        "rows": [
@@ -2776,6 +2788,10 @@
       {
        "type": "text",
        "text": "**Slots.** There are up to nine legal stat slots: 6 main + neutral + pet + soul. The neutral slot only accepts items without a restriction; among the \"damage\" Ancestral items these are [[item:item_0862|Ancestral: Grievous Dagger]], [[item:item_0863|Ancestral: Satanic]], [[item:item_0868|Ancestral: Blood Abyss Devourer]], [[item:item_0869|Ancestral: Eye of Judgment]] and [[item:item_0876|Ancestral: Transmutation Prism]] (11–15% \"%All Attack Damage\")."
+      },
+      {
+       "type": "text",
+       "text": "**Hidden debuff duration.** [[item:item_0408|Ashen Codex]] has `debuff_duration_outgoing_pct` = 25 % in s3, and [[item:item_0866|Ancestral: Ashen Codex]] 33 % (208 % in the base/S2 table); neither description mentions it. It is a hidden modifier: every generic debuff the wearer applies lasts longer. The key has no in-game name, so do not invent one."
       },
       {
        "type": "note",
@@ -5474,6 +5490,10 @@
      ]
     },
     {
+     "type": "text",
+     "text": "**How long debuffs last.** Generic debuffs last `base duration × (1 + debuff duration % / 100)`, at least 0.01 s. Stun also subtracts the target's resistance: `duration × max(0.01, 1 + debuff duration % / 100 − min(stun resistance, 99 %) / 100)`, at least 0.1 s. A longer stun already on the target is not overridden. \"Stun resistance\" (`base_stun_resistance`) is its own stat, not the same as \"debuff resistance\". The hidden `debuff_duration_outgoing_pct` stretches every generic debuff; which items carry it is in \"Items: mismatches\"."
+    },
+    {
      "type": "note",
      "text": "**Poison has counters**: [[item:item_0282|Dandelion Amulet]] cuts poison damage by 45% (its Ancestral [[item:item_0710|Ancestral: Dandelion Amulet]] by 58%), and [[item:item_P052|Poison Resistance Potion]] by 99%, [[item:item_P051|Nature's Elixir]] and [[item:item_0144|★Shadow Amulet]] remove poison and give immunity to new applications, and [[item:item_M225|Life Pod]] simply removes the stacks. What exactly they cut and what they do not is covered in the \"Damage and its multipliers\" section."
     },
@@ -5866,6 +5886,20 @@
    ]
   },
   {
+   "key": "heal",
+   "title": "Healing and lifesteal",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "**How healing is calculated.** Active healing (abilities, items, lifesteal) follows `amount × max(0, 1 + amp/100) × (1 − min(non_item_heal_reduction_pct, 100)/100)`. For lifesteal `amp` is `lifesteal_amp_pct`; for other healing it is `regen_amp_pct`. The `non_item_heal_reduction_pct` cut applies only to non-item sources. Passive regeneration uses the same `regen_amp_pct` through a separate filter. Example: [[item:item_0543|Mana Drain Grip]] / [[item:item_0625|its lower version]] reduce all lifesteal by 60/70 %, then grant magical lifesteal from mana."
+    },
+    {
+     "type": "text",
+     "text": "**Health reservation.** `health_reservation_flat` and `health_reservation_pct` take a share of maximum HP: healing can only reach `maxHP − reservation` (at least 1 HP). When the reservation reaches the maximum, a lethal pure hit with the \"health loss\" flag triggers — it bypasses armor, magic resistance and reductions. Example: [[item:item_0657|Oath of Erosion]] gives +6 % damage per 5 % erosion, capped at 60 % (S2 only)."
+    }
+   ]
+  },
+  {
    "key": "damage",
    "title": "Damage and its multipliers",
    "blocks": [
@@ -6090,7 +6124,15 @@
     },
     {
      "type": "text",
+     "text": "**Attacks with a share of maximum HP.** Many monsters have `Custom_OnAttackHealthPctDamage`: every hit also deals that percent of the **target's maximum health** (plus its energy shield). This part lands after armor and magic resistance, so defences do not cut it — even a weak monster with 10–15 % takes a noticeable chunk of health per hit. Players have no such item stat; the closest is [[item:item_0665|Wind Dragon Talons]], which does it as a separate proc."
+    },
+    {
+     "type": "text",
      "text": "**Ability and active item.** Damage follows the ability's own formula: usually a percentage of your attributes (\"500% of agility\"), sometimes a fixed number; that is the base, and everything else is the same pipeline. Their crit is separate: \"%Ability Crit Chance\" (0% by default) plus the physical/magic chance by damage type and \"%Omni Crit Chance\", but the crit multiplier is shared with attacks (the \"%Crit Damage\" panel, ×1.8 by default). They are boosted by \"Spell Amplify\", which also works on damage over time (so on poison too), while \"%Normal Attack Damage\" and the base 5% crit do not apply."
+    },
+    {
+     "type": "text",
+     "text": "**Crit above 100 %.** For converters, the total chance of a type is `specialized + omni`, `max(0, …)`, with no cap before the overflow is converted. The excess is not wasted: [[item:item_0610|Critical Overflow]] turns physical crit above 100 % into +3 % crit damage per 2 % over the cap, and [[item:item_0658|Crystal of Essence]] turns part of physical crit into magical crit (conversion cap 100 %, 120 % in s3)."
     },
     {
      "type": "text",

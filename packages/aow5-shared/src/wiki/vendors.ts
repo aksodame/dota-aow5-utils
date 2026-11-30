@@ -11,12 +11,15 @@
  * derived from the item table's own flags (`ItemSellable`,
  * `ItemSellableInAncient`, `ExchangeInventory`, `Subclass: precious`) in the
  * wiki season's ruleset; the client bundle's refresh timers and counters; and
- * the talent nodes that touch each vendor. The vendors' server code
- * (`shop/shop.lua`, `shop/ancient_shop.lua`, `my_game_axe/merchant/*.lua`) is
+ * the talent nodes that touch each vendor. The vendors' server code is
  * shipped encrypted, so its constants — price multipliers, fixed goods, order
- * tiers, the exchange price formula — are **not** in the JSON. The partner
- * wiki states them; they are the `PARTNER_*` constants below, each marked as
- * such, so a page can show them while saying where they came from.
+ * tiers, the exchange price formula — are **not** in the JSON.
+ *
+ * The guild merchant is the exception: its server data is available, so the
+ * eight order slots, their filters, unlock costs, daily limits and rewards
+ * below are read from it rather than from the partner wiki. The regular and
+ * ancient merchants still rely on the partner's `PARTNER_*` constants, each
+ * marked as such.
  *
  * Items are referenced by id. Level, quality, cost and type come from the
  * items index (`items.index.json`); the prices below are computed from cost.
@@ -172,24 +175,112 @@ export const PARTNER_ANCIENT_FIXED: readonly {
  */
 export const PARTNER_ANCIENT_RULES = { coinDivisor: 5, slotsBase: 27, slotsCap: 32, sellBackDivisor: 2 } as const;
 
-/** Guild order levels, partner wiki: target value range of an order and how many slots it takes. */
-export const PARTNER_GUILD_LEVELS: readonly { level: 1 | 2 | 3 | 4; slots: number; valueMin: number; valueMax: number }[] = [
-  { level: 1, slots: 1, valueMin: 50, valueMax: 300 },
-  { level: 2, slots: 2, valueMin: 380, valueMax: 520 },
-  { level: 3, slots: 2, valueMin: 1200, valueMax: 6200 },
-  { level: 4, slots: 3, valueMin: 4500, valueMax: 15000 },
+/** The server's sentinel for "any item level" in a slot's level range. */
+export const GUILD_ANY_LEVEL = 999;
+
+/**
+ * One of the guild's eight order slots, from the server's task-slot data.
+ * The client bundle's defaults disagree with the server on the refresh cost
+ * (1 vs 6) and the daily limit (5 vs 6); the values here are the server's.
+ */
+export interface GuildTaskSlot {
+  /** 1-8, the server's slot id. */
+  slot: number;
+  /** Order level: 1 Common, 2 Advanced, 3 Rare, 4 Master. */
+  difficulty: 1 | 2 | 3 | 4;
+  levelMin: number;
+  levelMax: number;
+  qualityMin: number;
+  qualityMax: number;
+  /** Target value of the batch, in gold. */
+  valueMin: number;
+  valueMax: number;
+  needMin: number;
+  needMax: number;
+  /** The slot's own reroll interval; the server's default is 3-10 h. */
+  refreshMinSec: number;
+  refreshMaxSec: number;
+  /** Cost to open the slot; absent for the first three. */
+  unlock?: { itemId: string; count: number };
+}
+
+const HOUR = 3600;
+
+/**
+ * Slots 1-3 are open from the start; 4-8 are bought with ten crystals each.
+ * The value ranges differ for the two rare slots (1200-4200 and 1200-6200),
+ * which the partner wiki merged into one 1200-6200 level.
+ */
+export const GUILD_TASK_SLOTS: readonly GuildTaskSlot[] = [
+  { slot: 1, difficulty: 1, levelMin: 1, levelMax: 3, qualityMin: 1, qualityMax: 3, valueMin: 50, valueMax: 300, needMin: 3, needMax: 10, refreshMinSec: 3 * HOUR, refreshMaxSec: 10 * HOUR },
+  { slot: 2, difficulty: 2, levelMin: 2, levelMax: 3, qualityMin: 2, qualityMax: 3, valueMin: 380, valueMax: 520, needMin: 3, needMax: 18, refreshMinSec: 3 * HOUR, refreshMaxSec: 10 * HOUR },
+  { slot: 3, difficulty: 2, levelMin: 2, levelMax: 3, qualityMin: 2, qualityMax: 3, valueMin: 380, valueMax: 520, needMin: 3, needMax: 18, refreshMinSec: 3 * HOUR, refreshMaxSec: 10 * HOUR },
+  { slot: 4, difficulty: 3, levelMin: 1, levelMax: GUILD_ANY_LEVEL, qualityMin: 2, qualityMax: 3, valueMin: 1200, valueMax: 4200, needMin: 2, needMax: 6, refreshMinSec: 3 * HOUR, refreshMaxSec: 10 * HOUR, unlock: { itemId: 'item_M203', count: 10 } },
+  { slot: 5, difficulty: 3, levelMin: 1, levelMax: GUILD_ANY_LEVEL, qualityMin: 2, qualityMax: 3, valueMin: 1200, valueMax: 6200, needMin: 2, needMax: 6, refreshMinSec: 3 * HOUR, refreshMaxSec: 10 * HOUR, unlock: { itemId: 'item_M300', count: 10 } },
+  { slot: 6, difficulty: 4, levelMin: 3, levelMax: 6, qualityMin: 3, qualityMax: 6, valueMin: 4500, valueMax: 15000, needMin: 1, needMax: 5, refreshMinSec: 4 * HOUR, refreshMaxSec: 12 * HOUR, unlock: { itemId: 'item_M401', count: 10 } },
+  { slot: 7, difficulty: 4, levelMin: 3, levelMax: 6, qualityMin: 3, qualityMax: 6, valueMin: 4500, valueMax: 15000, needMin: 1, needMax: 5, refreshMinSec: 4 * HOUR, refreshMaxSec: 12 * HOUR, unlock: { itemId: 'item_M501', count: 10 } },
+  { slot: 8, difficulty: 4, levelMin: 3, levelMax: 6, qualityMin: 3, qualityMax: 6, valueMin: 4500, valueMax: 15000, needMin: 1, needMax: 5, refreshMinSec: 4 * HOUR, refreshMaxSec: 12 * HOUR, unlock: { itemId: 'item_M517', count: 10 } },
 ];
 
-/** What completing an order of each level pays, partner wiki: Bounty Gold range and a chest item. */
-export const PARTNER_GUILD_REWARDS: readonly { level: 1 | 2 | 3 | 4; pointsMin: number; pointsMax: number; chest: string }[] = [
+/** The slot numbers that carry an order level, in order. */
+export function guildSlotsForLevel(level: number): number[] {
+  return GUILD_TASK_SLOTS.filter((slot) => slot.difficulty === level).map((slot) => slot.slot);
+}
+
+/** The item's cost with the order level's mark-up, as the server computes it. */
+function guildTaskNeedCost(cost: number, difficulty: number): number {
+  if (difficulty === 1) return Math.max(1, cost + 5);
+  if (difficulty === 2) return Math.max(1, cost + 10);
+  if (difficulty === 3) return Math.max(1, (cost + 30) * 0.9);
+  return Math.max(1, (cost + 50) * 0.8);
+}
+
+/**
+ * The range an order of `level` can ask for an item of `cost`, from the
+ * server's order generation: it rolls a need count inside the slot's need
+ * range and a target value inside its value range, then takes
+ * `max(roll, ceil(target / cost-with-mark-up))`; precious materials are
+ * halved, and everything is capped at 10. That is why an expensive Master
+ * material can be asked for 1 to 5, not always 1.
+ */
+export function guildOrderNeedRange(level: number, cost: number, precious = false): { min: number; max: number } | undefined {
+  const slots = GUILD_TASK_SLOTS.filter((slot) => slot.difficulty === level);
+  if (slots.length === 0 || cost <= 0) return undefined;
+  const needMin = Math.min(...slots.map((slot) => slot.needMin));
+  const needMax = Math.max(...slots.map((slot) => slot.needMax));
+  const valueMin = Math.min(...slots.map((slot) => slot.valueMin));
+  const valueMax = Math.max(...slots.map((slot) => slot.valueMax));
+  const markedCost = guildTaskNeedCost(cost, level);
+  const half = (n: number) => (precious ? Math.max(1, Math.ceil(n / 2)) : n);
+  const cap = precious ? GUILD_RULES.preciousNeedCap : GUILD_RULES.needCap;
+  const min = Math.min(cap, half(Math.max(needMin, Math.ceil(valueMin / markedCost))));
+  const max = Math.min(cap, half(Math.max(needMax, Math.ceil(valueMax / markedCost))));
+  return { min: Math.max(1, min), max: Math.max(1, max) };
+}
+
+/** Order value range of each level, from its slots. */
+export const GUILD_ORDER_LEVELS: readonly { level: 1 | 2 | 3 | 4; valueMin: number; valueMax: number }[] = [
+  { level: 1, valueMin: 50, valueMax: 300 },
+  { level: 2, valueMin: 380, valueMax: 520 },
+  { level: 3, valueMin: 1200, valueMax: 6200 },
+  { level: 4, valueMin: 4500, valueMax: 15000 },
+];
+
+/** What completing an order of each level pays: Bounty Gold range and a chest, from the server data. */
+export const GUILD_REWARDS: readonly { level: 1 | 2 | 3 | 4; pointsMin: number; pointsMax: number; chest: string }[] = [
   { level: 1, pointsMin: 3, pointsMax: 4, chest: 'item_P300' },
   { level: 2, pointsMin: 4, pointsMax: 6, chest: 'item_P301' },
   { level: 3, pointsMin: 6, pointsMax: 10, chest: 'item_P302' },
   { level: 4, pointsMin: 48, pointsMax: 90, chest: 'item_P303' },
 ];
 
-/** Sigil orders, partner wiki: a `chancePct` chance an order of `difficulty` asks for Sigils instead. */
-export const PARTNER_GUILD_RUNE_TASKS: readonly {
+/**
+ * Rune orders: a `chancePct` chance an order of `difficulty` asks for Sigils
+ * instead of materials. The server data adds the PA/Lina/Dragon Knight rune
+ * bags (P329-P331) to the original Axe/... bags (P310-P312); tier 2 is the
+ * `_2` set.
+ */
+export const GUILD_RUNE_TASKS: readonly {
   difficulty: number;
   chancePct: number;
   itemId: string;
@@ -197,25 +288,37 @@ export const PARTNER_GUILD_RUNE_TASKS: readonly {
   needMax: number;
   rewards: readonly string[];
 }[] = [
-  { difficulty: 2, chancePct: 20, itemId: 'item_M010', needMin: 15, needMax: 20, rewards: ['item_P310', 'item_P311', 'item_P312'] },
-  { difficulty: 3, chancePct: 20, itemId: 'item_M010', needMin: 45, needMax: 60, rewards: ['item_P310_2', 'item_P311_2', 'item_P312_2'] },
+  { difficulty: 2, chancePct: 20, itemId: 'item_M010', needMin: 15, needMax: 20, rewards: ['item_P310', 'item_P311', 'item_P312', 'item_P329', 'item_P330', 'item_P331'] },
+  { difficulty: 3, chancePct: 20, itemId: 'item_M010', needMin: 45, needMax: 60, rewards: ['item_P310_2', 'item_P311_2', 'item_P312_2', 'item_P329_2', 'item_P330_2', 'item_P331_2'] },
 ];
 
-/**
- * Guild constants the partner states differently from (or beyond) the
- * client's defaults: order-board refresh costs `manualCost` Guild Charters up
- * to `manualLimit` a day, resetting one order costs `taskResetCost`, an order
- * never asks for more than `needCap` of an item.
- */
-export const PARTNER_GUILD_RULES = { manualCost: 6, manualLimit: 6, taskResetCost: 2, needCap: 10 } as const;
+/** The guild's server constants. */
+export const GUILD_RULES = {
+  refreshItem: 'item_M408',
+  refreshCost: 6,
+  refreshDailyLimit: 6,
+  taskResetCost: 2,
+  initialSlots: 3,
+  maxSlots: 8,
+  dailyCompletionLimit: 6,
+  dailyTaskTargetCount: 6,
+  dailyTaskRewardPoints: 50,
+  /** Precious materials double an order's exchange-point payout. */
+  preciousPointMultiplier: 2,
+  needCap: 10,
+  preciousNeedCap: 10,
+  alwaysIncludedSubclasses: ['precious'],
+} as const;
 
 /**
- * The point exchange's price, partner wiki:
+ * The point exchange's price:
  * `min(priceCap, ceil(cost / divisor) + baseCost + max(0, quality - qualityFloor))`,
  * with per-item overrides. Exchanges per day: `dailyBase`, +`perSlot` per
- * unlocked order slot, up to `dailyMax`.
+ * unlocked order slot, up to `dailyMax`. The divisor, quality floor, daily
+ * counts and refresh limit are confirmed by the server data; the base cost,
+ * price cap and the M318 override are still the partner wiki's.
  */
-export const PARTNER_EXCHANGE = {
+export const GUILD_EXCHANGE = {
   divisor: 150,
   baseCost: 20,
   qualityFloor: 3,
@@ -223,6 +326,7 @@ export const PARTNER_EXCHANGE = {
   dailyBase: 10,
   dailyMax: 25,
   perSlot: 5,
+  refreshDailyLimit: 3,
   manual: { item_M318: 500 } as Record<string, number>,
 } as const;
 
@@ -252,7 +356,7 @@ export function ancientPrice(cost: number): { coinMin: number; coinMax: number; 
 
 /** An exchange offer's price in points. */
 export function exchangePoints(itemId: string, cost: number, quality: number): number {
-  const e = PARTNER_EXCHANGE;
+  const e = GUILD_EXCHANGE;
   const manual = e.manual[itemId];
   if (manual !== undefined) return manual;
   return Math.min(e.priceCap, Math.ceil(cost / e.divisor) + e.baseCost + Math.max(0, quality - e.qualityFloor));
@@ -508,6 +612,6 @@ export function vendorPageFacts(
   return {
     name,
     facts: [s.points, s.refreshes(file.guild.exchange.refresh.dailyLimit), s.items(n(offers))].join(' · '),
-    description: s.exchange(vendorName, n(offers), PARTNER_EXCHANGE.dailyBase, PARTNER_EXCHANGE.dailyMax),
+    description: s.exchange(vendorName, n(offers), GUILD_EXCHANGE.dailyBase, GUILD_EXCHANGE.dailyMax),
   };
 }

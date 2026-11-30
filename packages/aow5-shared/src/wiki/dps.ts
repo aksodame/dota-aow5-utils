@@ -2,8 +2,8 @@ import { dpsItemIds } from './dps-mechanics.ts';
 
 /**
  * The calculator's DPS window: auto-attacks and the item procs/effects that
- * ride on them, against one target. The pipeline mirrors
- * `modules/damagemanager.decrypted.lua` and the item scripts in the pak:
+ * ride on them, against one target. The pipeline mirrors the server's damage
+ * pipeline and the item scripts in the pak:
  *
  * - crit chance combines the attack's base chance with the physical type
  *   chance, then adds omni; the multiplier is `total_crit_damage_pct / 100`
@@ -122,6 +122,12 @@ export interface DpsBuild {
   anyLifestealPct: number;
   /** `lifesteal_amp_pct` in percent: 0543/0625 reduce every lifesteal heal. */
   lifestealAmpPct: number;
+  /**
+   * `debuff_duration_outgoing_pct`: every generic debuff the wearer applies
+   * (burn, bleed, vulnerable, stun) lasts this much longer. 0408 gives 25 %,
+   * 0866 gives 33 % in s3 (208 % in the base table).
+   */
+  debuffDurationOutgoingPct?: number;
   /**
    * 0241 reads only the `attack_lifesteal` and `spell_lifesteal` heal events.
    * The engine maps the pak's five stats onto them as attack = attack +
@@ -295,7 +301,7 @@ const EPS = 1e-9;
 const MAX_ATTACK_SPEED = 800;
 const ARMOR_CONST = 26.66;
 const BLEED_TICK = 0.5;
-const BLEED_TICKS = 10;
+const BLEED_DURATION = 5;
 const BLEED_POOL_PCT = 70;
 const BURN_TICK = 0.5;
 const BURN_HP_PCT = 15;
@@ -443,6 +449,8 @@ interface Constants {
   omniCrit: number;
   critMultiplier: number;
   bleedInterval: number;
+  /** Ticks in a bleed pool: the game's 5 s window scaled by the debuff-duration stat. */
+  bleedTicks: number;
   mkb: DpsItemStats | undefined;
   mkbChance: number;
   /** `AbilityCooldown` of the 0217/0853 passive; 0.1 s in the pak. */
@@ -640,6 +648,9 @@ function constants(build: DpsBuild): Constants {
     MAX_ATTACK_SPEED,
   );
   const bat = build.baseAttackTime > 0 ? build.baseAttackTime : 1.7;
+  // `debuff_duration_outgoing_pct` scales every `AddDeBuffStatus` duration;
+  // poison is applied with -1 and is not affected.
+  const debuffDurationMul = 1 + Math.max(0, build.debuffDurationOutgoingPct ?? 0) / 100;
   // Level-9 natives whose effect depends on the wearer's own state. They are
   // panel multipliers, so they are folded into the build before any damage is
   // computed. 0548 Diamond Armor is defensive and does not belong here.
@@ -697,12 +708,12 @@ function constants(build: DpsBuild): Constants {
       return { chance, cooldown: Math.max(0, item.cooldown ?? 0), duration: Math.max(0, value(item, 'ability_vulnerable_duration') || 5) };
     })
     .filter((x): x is { chance: number; cooldown: number; duration: number } => x !== null);
-  const vulnDuration = Math.max(
+  let vulnDuration = Math.max(
     mkb !== undefined ? Math.max(0, value(mkb, 'ability_vulnerable_duration') || 5) : 0,
     build.items.some((item) => item.id === 'item_0344' || item.id === 'item_0804') ? 3 : 0,
     build.items.some((item) => item.id === 'item_0396' || item.id === 'item_0808') ? 3 : 0,
     ...vulnSources.map((s) => s.duration),
-  );
+  ) * debuffDurationMul;
   // 0453 (mutex priority 200) wins over 0361 (100) when both are equipped.
   const creedItem = findItem(build, ['item_0453']) ?? findItem(build, ['item_0361']);
   const creed = creedItem === undefined
@@ -966,13 +977,16 @@ function constants(build: DpsBuild): Constants {
     : undefined;
   const emberRingItem = findItem(build, ['item_0407']);
   const emberRing = emberRingItem
-    ? { duration: Math.max(0, value(emberRingItem, 'ability_burn_duration')), cooldown: effCd(emberRingItem, 1.5) }
+    ? {
+        duration: Math.max(0, value(emberRingItem, 'ability_burn_duration')) * debuffDurationMul,
+        cooldown: effCd(emberRingItem, 1.5),
+      }
     : undefined;
   const flameFuryItem = findItem(build, ['item_0550', 'item_0770']);
   const flameFury = flameFuryItem
     ? {
         chance: Math.min(100, Math.max(0, value(flameFuryItem, 'ability_value_burn_trigger_chance_pct'))) / 100,
-        duration: Math.max(0, value(flameFuryItem, 'ability_burn_duration')),
+        duration: Math.max(0, value(flameFuryItem, 'ability_burn_duration')) * debuffDurationMul,
         cooldown: effCd(flameFuryItem, 0.5),
       }
     : undefined;
@@ -987,7 +1001,7 @@ function constants(build: DpsBuild): Constants {
         chance: Math.min(100, Math.max(0, value(igniteItem, 'ability_value_ignite_trigger_chance_pct'))) / 100,
         pctPerStack: Math.max(0, value(igniteItem, 'ability_value_ignite_pct_per_stack')),
         maxStacks: Math.max(1, Math.floor(value(igniteItem, 'ability_ignite_max_stacks'))),
-        duration: Math.max(0.1, value(igniteItem, 'ability_ignite_duration')),
+        duration: Math.max(0.1, value(igniteItem, 'ability_ignite_duration')) * debuffDurationMul,
       }
     : undefined;
   const judgmentItem = findItem(build, ['item_0581', 'item_0869']);
@@ -1321,6 +1335,17 @@ function constants(build: DpsBuild): Constants {
         ),
       }
     : undefined;
+  // One generic vulnerable duration drives the stack decay; take the longest
+  // source. 0408/0866's debuff-duration stat stretches every source, including
+  // the ones whose own config only says whether they apply vulnerability.
+  vulnDuration = Math.max(
+    vulnDuration,
+    (bloodMoon?.vulnDuration ?? 0) * debuffDurationMul,
+    (starShatter?.duration ?? 0) * debuffDurationMul,
+    (golemHand?.vulnDuration ?? 0) * debuffDurationMul,
+    (hellGaze?.vulnDuration ?? 0) * debuffDurationMul,
+    (chargeBlade?.vulnDuration ?? 0) * debuffDurationMul,
+  );
   // Stacking spell amp is folded into the build's own panel amplifier so every
   // magical/pure hit sees it; the burst damage is a separate periodic source.
   if (archmageMask !== undefined) build.spellAmplifyPct += archmageMask.avgStacks * archmageMask.perStack;
@@ -1336,6 +1361,7 @@ function constants(build: DpsBuild): Constants {
     omniCrit,
     critMultiplier: Math.max(1, build.critDamagePct / 100),
     bleedInterval: Math.max(BLEED_TICK / speed, 0.03),
+    bleedTicks: Math.max(1, Math.floor((BLEED_DURATION * debuffDurationMul) / BLEED_TICK)),
     mkb,
     mkbChance: Math.max(0, value(mkb, 'ability_value_trigger_chance_pct')),
     mkbCooldown: 0.1,
@@ -2387,7 +2413,7 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
   const applyBleed = (pool: number): void => {
     if (!(pool > 0)) return;
     bleedPool += pool;
-    bleedLeft = BLEED_TICKS;
+    bleedLeft = c.bleedTicks;
     if (bleedAt === null) bleedAt = time + c.bleedInterval;
   };
 

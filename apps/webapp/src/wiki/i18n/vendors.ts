@@ -79,11 +79,19 @@ export interface VendorsStrings {
   taskReset: (count: number) => string;
   refreshLimit: (count: number) => string;
   guildRule: string;
+  guildConfigNote: string;
   slotsTag: (from: number, to: number) => string;
   dailyTag: (count: number) => string;
   targetTag: (count: number, points: number) => string;
   rewardsTitle: string;
   rewardsHead: { level: string; value: string; slots: string; points: string; chest: string };
+  rewardsNote: string;
+  slotTableTitle: (count: number) => string;
+  slotHead: { slot: string; level: string; value: string; need: string; items: string; refresh: string; unlock: string };
+  slotItems: (levelMin: number, levelMax: number | null, qualityMin: number, qualityMax: number) => string;
+  hoursRange: (min: number, max: number) => string;
+  startingSlot: string;
+  slotsNote: string;
   levelName: (level: number) => string;
   runesTitle: string;
   difficulty: (level: number) => string;
@@ -188,12 +196,25 @@ export const VENDORS: Localised<VendorsStrings> = {
     orderRefresh: (item, count) => `Order refresh: ${item} ×${count}`,
     taskReset: (count) => `Order reset: ×${count}`,
     refreshLimit: (count) => `Refresh limit: ${count}/day`,
-    guildRule: 'Acquisition orders (handing items in) and the point exchange. Order levels: Common, Advanced, Rare, Master.',
+    guildRule:
+      'Acquisition orders (handing items in) and the point exchange. Order levels: Common, Advanced, Rare, Master. Three slots are open from the start; there are eight in all, each with its own order level, value range and reroll interval.',
+    guildConfigNote:
+      'The guild rules, slots, limits and rewards are checked against the server data; a star still marks a figure the pak itself does not carry.',
     slotsTag: (from, to) => `Order slots: ${from} → ${to}`,
     dailyTag: (count) => `Orders a day: up to ${count}`,
     targetTag: (count, points) => `Daily goal: ${count} orders → ${points} points`,
     rewardsTitle: 'Rewards by order level',
     rewardsHead: { level: 'Order level', value: 'Order value', slots: 'Slots', points: 'Exchange points', chest: 'Chest' },
+    rewardsNote:
+      'A precious material doubles the points: a Master order pays 96–180, so one such hand-in can give around 150 exchange points.',
+    slotTableTitle: (count) => `Order slots (${count})`,
+    slotHead: { slot: '#', level: 'Order level', value: 'Order value', need: 'Need', items: 'Item level · quality', refresh: 'Reroll', unlock: 'Unlock' },
+    slotItems: (levelMin, levelMax, qualityMin, qualityMax) =>
+      `lvl ${levelMin}–${levelMax ?? 'any'} · q. ${qualityMin}–${qualityMax}`,
+    hoursRange: (min, max) => `${min}–${max} h`,
+    startingSlot: 'open from the start',
+    slotsNote:
+      'The first three slots are open from the start; slots 4–8 cost ten crystals each. "Need" is how many items an order asks for; the order value is the batch target its amount is computed from.',
     levelName: (level) => `Level ${level}`,
     runesTitle: 'Rune orders',
     difficulty: (level) => `Difficulty ${level}`,
@@ -204,7 +225,7 @@ export const VENDORS: Localised<VendorsStrings> = {
     acceptsTitle: 'What orders accept',
     orderAll: 'All levels',
     ordersNote:
-      'The order level sets which materials can appear in an order and how many are asked for. The same material can fit several levels — then it is shown on each, with its own background. The quantity is derived from the batch\'s target value and the item\'s cost, so cheap materials are asked for in bulk (a Broken Branch, up to 10) and expensive ones in ones and twos. An order only asks for a material that has dropped for you at least once (the same drop counter that unlocks items in the shop); precious materials are outside that rule and always appear in orders.',
+      'The order level sets which materials can appear in an order and how many are asked for. The same material can fit several levels — then it is shown on each, with its own background. The quantity is not fixed: the game rolls a need count inside the slot\'s range and compares it with the batch\'s target value and the item\'s cost — max(roll, ceil(target / marked-up cost)), halved for precious materials and capped at 10. An order only asks for a material that has dropped for you at least once (the same drop counter that unlocks items in the shop); precious materials are outside that rule and always appear in orders. Normal orders never ask for Sigil Essence (it has its own rune orders) or for the Magic Tower\'s coins, in-run effects and purification potions.',
     needTitle: (min, max, level) => `${min}–${max} needed for a "${level}" order`,
     orderLevelTitle: (level) => `Order level: ${level}`,
 
@@ -233,7 +254,7 @@ export const VENDORS: Localised<VendorsStrings> = {
       shop_time: (v) => `Restock time −${v}%`,
       ancient_shop_level: (v) => `Ancient shop level +${v}`,
       ancient_shop_count: (v) => `Ancient shop slots +${v}`,
-      merchant_daily_task_reward_bonus: (v) => `Daily order reward +${v}%`,
+      merchant_daily_task_reward_bonus: (v) => `Daily order reward +${v} points`,
     },
   },
   ru: {
@@ -306,12 +327,25 @@ export const VENDORS: Localised<VendorsStrings> = {
     orderRefresh: (item, count) => `Обновление заказов: ${item} ×${count}`,
     taskReset: (count) => `Сброс заказа: ×${count}`,
     refreshLimit: (count) => `Лимит обновлений: ${count}/день`,
-    guildRule: 'Заказы на закупку (сдача предметов) и обмен очков. Уровни заказов: обычный, продвинутый, редкий, мастер.',
+    guildRule:
+      'Заказы на закупку (сдача предметов) и обмен очков. Уровни заказов: обычный, продвинутый, редкий, мастер. Три слота открыты сразу, всего их восемь; у каждого свой уровень заказа, диапазон ценности и время ресета.',
+    guildConfigNote:
+      'Правила, слоты, лимиты и награды гильдии сверены с серверными данными; звёздочкой по-прежнему помечены значения, которых нет в самом паке.',
     slotsTag: (from, to) => `Слотов заказов: ${from} → ${to}`,
     dailyTag: (count) => `Заказов в день: до ${count}`,
     targetTag: (count, points) => `Цель дня: ${count} заказов → ${points} очков`,
     rewardsTitle: 'Награды по уровням заказа',
-    rewardsHead: { level: 'Уровень заказа', value: 'Ценность заказа', slots: 'Слотов', points: 'Очки обмена', chest: 'Сундук' },
+    rewardsHead: { level: 'Уровень заказа', value: 'Ценность заказа', slots: 'Слоты', points: 'Очки обмена', chest: 'Сундук' },
+    rewardsNote:
+      'За «драгоценный» материал очки удваиваются: у Мастера это 96–180, поэтому одна такая сдача может дать около 150 очков.',
+    slotTableTitle: (count) => `Слоты заказов (${count})`,
+    slotHead: { slot: '№', level: 'Уровень заказа', value: 'Ценность', need: 'Нужно', items: 'Ур. предмета · качество', refresh: 'Ресет', unlock: 'Открытие' },
+    slotItems: (levelMin, levelMax, qualityMin, qualityMax) =>
+      `ур. ${levelMin}–${levelMax ?? 'любой'} · кач. ${qualityMin}–${qualityMax}`,
+    hoursRange: (min, max) => `${min}–${max} ч`,
+    startingSlot: 'открыт сразу',
+    slotsNote:
+      'Первые три слота открыты сразу; слоты 4–8 покупаются за 10 кристаллов каждый. «Нужно» — сколько предметов просит заказ; ценность — целевая стоимость партии, из которой считается количество.',
     levelName: (level) => `Уровень ${level}`,
     runesTitle: 'Рунные заказы',
     difficulty: (level) => `Сложность ${level}`,
@@ -322,7 +356,7 @@ export const VENDORS: Localised<VendorsStrings> = {
     acceptsTitle: 'Что принимают в заказ',
     orderAll: 'Все уровни',
     ordersNote:
-      'Уровень заказа задаёт, какие материалы могут попасть в заказ и сколько их попросят. Один и тот же материал может подходить нескольким уровням — тогда он показан на каждом со своим фоном. Количество считается от целевой ценности партии и стоимости предмета, поэтому дешёвых материалов просят много (например «Сломанная ветка» — до 10 шт.), а дорогих мало. В заказ попадает только материал, который выпадал вам хотя бы раз (это тот же счётчик выпадений, что открывает предметы в лавке); «драгоценные» материалы — вне этого правила, они в заказах всегда.',
+      'Уровень заказа задаёт, какие материалы могут попасть в заказ и сколько их попросят. Один и тот же материал может подходить нескольким уровням — тогда он показан на каждом со своим фоном. Количество не фиксировано: игра берёт случайный бросок из диапазона слота и сравнивает с целевой ценностью партии и ценой предмета — получается max(бросок, ceil(ценность / цена с поправкой на сложность)), у «драгоценных» вдвое меньше, но не больше 10 шт. В заказ попадает только материал, который выпадал вам хотя бы раз (это тот же счётчик выпадений, что открывает предметы в лавке); «драгоценные» материалы — вне этого правила, они в заказах всегда. Обычные заказы не просят эссенцию рун (для неё отдельные рунные заказы), монеты Магической башни, её эффекты и зелья очищения.',
     needTitle: (min, max, level) => `Нужно ${min}–${max} шт. для заказа уровня «${level}»`,
     orderLevelTitle: (level) => `Уровень заказа: ${level}`,
 
@@ -351,7 +385,7 @@ export const VENDORS: Localised<VendorsStrings> = {
       shop_time: (v) => `Время обновления −${v} %`,
       ancient_shop_level: (v) => `Уровень древней лавки +${v}`,
       ancient_shop_count: (v) => `Позиций у древнего торговца +${v}`,
-      merchant_daily_task_reward_bonus: (v) => `Награда за ежедневные заказы +${v} %`,
+      merchant_daily_task_reward_bonus: (v) => `Награда за ежедневные заказы +${v} очков`,
     },
   },
   zh: {
@@ -422,12 +456,25 @@ export const VENDORS: Localised<VendorsStrings> = {
     orderRefresh: (item, count) => `刷新订单：${item} ×${count}`,
     taskReset: (count) => `重置订单：×${count}`,
     refreshLimit: (count) => `刷新上限：${count}/天`,
-    guildRule: '收购订单（交付物品）与积分兑换。订单等级：普通、进阶、稀有、大师。',
+    guildRule:
+      '收购订单（交付物品）与积分兑换。订单等级：普通、进阶、稀有、大师。前三个栏位初始开放，共八个；每个栏位有自己的订单等级、价值区间和刷新时间。',
+    guildConfigNote:
+      '会馆的规则、栏位、上限和奖励已与服务器数据核对；星号仍表示游戏包本身没有的数值。',
     slotsTag: (from, to) => `订单栏位：${from} → ${to}`,
     dailyTag: (count) => `每日订单：最多 ${count}`,
     targetTag: (count, points) => `每日目标：${count} 单 → ${points} 积分`,
     rewardsTitle: '各订单等级的奖励',
     rewardsHead: { level: '订单等级', value: '订单价值', slots: '栏位', points: '兑换积分', chest: '宝箱' },
+    rewardsNote:
+      '珍贵材料会使积分翻倍：大师订单为 96–180，因此一次这样的交付可能获得约 150 兑换积分。',
+    slotTableTitle: (count) => `订单栏位（${count}）`,
+    slotHead: { slot: '编号', level: '订单等级', value: '订单价值', need: '需求', items: '物品等级 · 品质', refresh: '刷新', unlock: '解锁' },
+    slotItems: (levelMin, levelMax, qualityMin, qualityMax) =>
+      `等级 ${levelMin}–${levelMax ?? '不限'} · 品质 ${qualityMin}–${qualityMax}`,
+    hoursRange: (min, max) => `${min}–${max} 小时`,
+    startingSlot: '初始开放',
+    slotsNote:
+      '前三个栏位初始开放；第 4–8 个栏位每个需用 10 个水晶解锁。“需求”是订单要求交付的物品数量；订单价值是计算该数量的批次目标价值。',
     levelName: (level) => `${level} 级`,
     runesTitle: '符印订单',
     difficulty: (level) => `难度 ${level}`,
@@ -438,7 +485,7 @@ export const VENDORS: Localised<VendorsStrings> = {
     acceptsTitle: '订单收取的物品',
     orderAll: '全部等级',
     ordersNote:
-      '订单等级决定哪些材料会出现在订单中以及需求数量。同一种材料可能适用于多个等级——此时它会在每个等级下以不同底色显示。数量按批次目标价值与物品价格计算，所以便宜的材料要得多（例如“断枝”最多 10 个），贵的要得少。订单只会要求至少为你掉落过一次的材料（与解锁商店物品的是同一个掉落计数）；珍贵材料不受此限制，总会出现在订单中。',
+      '订单等级决定哪些材料会出现在订单中以及需求数量。同一种材料可能适用于多个等级——此时它会在每个等级下以不同底色显示。数量并非固定：游戏在栏位范围内随机一个需求数，再与批次目标价值和物品价格比较——max(随机数, ceil(目标价值 / 加成后价格))，珍贵材料减半，最多 10 个。订单只会要求至少为你掉落过一次的材料（与解锁商店物品的是同一个掉落计数）；珍贵材料不受此限制，总会出现在订单中。普通订单不会要求符印精华（另有符印订单）、魔塔货币、局内效果物品和净化药水。',
     needTitle: (min, max, level) => `“${level}”订单需要 ${min}–${max} 个`,
     orderLevelTitle: (level) => `订单等级：${level}`,
 
@@ -467,7 +514,7 @@ export const VENDORS: Localised<VendorsStrings> = {
       shop_time: (v) => `刷新时间 −${v}%`,
       ancient_shop_level: (v) => `远古商店等级 +${v}`,
       ancient_shop_count: (v) => `远古商贩货位 +${v}`,
-      merchant_daily_task_reward_bonus: (v) => `每日订单奖励 +${v}%`,
+      merchant_daily_task_reward_bonus: (v) => `每日订单奖励 +${v} 积分`,
     },
   },
 };

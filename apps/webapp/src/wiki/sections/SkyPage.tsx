@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   CURRENT_RULESET,
+  DEEP_COMBAT,
   PARTNER_CHEST_REWARD,
-  PARTNER_DEEP,
   PARTNER_NORMAL_COIN_AMOUNT,
   SKY_AFFIXES,
   SKY_AFFIX_TIERS,
   SKY_SUBTABS,
   eliteComboRange,
   endlessBossWaves,
+  endlessDeepCombat,
   endlessDrops,
   endlessFloorStats,
   endlessSpanFloors,
@@ -76,10 +77,10 @@ import styles from './SkyPage.module.css';
  * partner did, because "which pool is it in" is what a player wants there.
  * Rows inside the pools go to the monster's own page.
  *
- * Numbers the pak does not carry (the end-of-run chest, a normal monster's
- * base crystal, the deep-floor growth) are the `PARTNER_*` constants of
- * `aow5-shared/wiki`, and each is marked with an asterisk that a footnote
- * explains.
+ * Numbers the pak does not carry: the normal monster's base crystal is still a
+ * partner-wiki figure (marked with an asterisk and explained by the footnote).
+ * The end-of-run chest and the deep-floor growth are now confirmed by the
+ * server data.
  */
 
 /** The parts of `monsters.json` this page reads — names, kind, level, rooms. */
@@ -753,8 +754,12 @@ function ScalingPage({ ctx }: { ctx: Ctx }) {
   const s = sky.scaling;
   const wc = sky.waveCounts;
   const range = useMemo(() => eliteComboRange(sky), [sky]);
-  const floorsN = PARTNER_DEEP.tableFloors;
+  const floorsN = DEEP_COMBAT.tableFloors;
   const endless = useMemo(() => Array.from({ length: floorsN }, (_, i) => endlessFloorStats(sky, i + 1)), [sky, floorsN]);
+  const deepRows = useMemo(
+    () => [40, 50, 60, 100, 119].map((floor) => ({ floor, deep: endlessDeepCombat(floor) })),
+    [],
+  );
   const pair = (p: StatPair) => t.hpAtk(num(p.hp, lang, 0), num(p.atk, lang, 0));
 
   return (
@@ -802,8 +807,8 @@ function ScalingPage({ ctx }: { ctx: Ctx }) {
       <Panel title={t.endlessTitle(floorsN)}>
         <DataTable
           compact
-          numeric={[0, 1, 2, 3, 4, 5]}
-          head={[t.col.floor, t.col.normal, t.col.elite, t.col.boss, t.col.armor, t.col.mr]}
+          numeric={[0, 1, 2, 3, 4, 5, 6]}
+          head={[t.col.floor, t.col.normal, t.col.elite, t.col.boss, t.col.armor, t.col.mr, t.col.damageResistance]}
           rows={endless.map((f) => [
             f.floor,
             pair(f.normal),
@@ -811,6 +816,7 @@ function ScalingPage({ ctx }: { ctx: Ctx }) {
             pair(f.boss),
             num(f.armor, lang),
             pctOf(f.mr, lang, 0),
+            pctOf(f.damageResistancePct, lang, 0),
           ])}
         />
       </Panel>
@@ -829,12 +835,36 @@ function ScalingPage({ ctx }: { ctx: Ctx }) {
             )}
           </p>
           <p className={styles.text}>
-            {t.deepText(PARTNER_DEEP.deepFrom, PARTNER_DEEP.deepDmg, PARTNER_DEEP.deepResist, PARTNER_DEEP.stunBase)}
-            <Partner t={t} />
+            {t.deepText(DEEP_COMBAT.startFloor, DEEP_COMBAT.outgoingPerFloor, DEEP_COMBAT.resistancePerFloor)}
+          </p>
+          <p className={styles.text}>
+            {t.deepExtraText(
+              DEEP_COMBAT.trueStrikeFrom,
+              DEEP_COMBAT.trueStrikePerFloor,
+              DEEP_COMBAT.trueStrikeCap,
+              DEEP_COMBAT.slowResistancePerFloor,
+              DEEP_COMBAT.slowResistanceCap,
+              DEEP_COMBAT.bossStunBase,
+              DEEP_COMBAT.bossStunPerPlayer,
+            )}
           </p>
         </div>
       </Panel>
-      <PartnerFootnote t={t} />
+
+      <Panel title={t.deepTableTitle}>
+        <DataTable
+          compact
+          numeric={[0, 1, 2, 3, 4]}
+          head={[t.deepCol.floor, t.deepCol.outgoing, t.deepCol.resistance, t.deepCol.trueStrike, t.deepCol.slowResist]}
+          rows={deepRows.map(({ floor, deep }) => [
+            floor,
+            pctOf(deep.outgoingDamagePct, lang, 0),
+            pctOf(deep.damageResistancePct, lang, 0),
+            pctOf(deep.trueStrikeChancePct, lang, 1),
+            pctOf(deep.slowResistancePct, lang, 0),
+          ])}
+        />
+      </Panel>
     </>
   );
 }

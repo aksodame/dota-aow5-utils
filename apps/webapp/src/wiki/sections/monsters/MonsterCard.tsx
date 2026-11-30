@@ -54,6 +54,7 @@ export function MonsterCard({ ctx, m, pools, diff, difficulty, diffLabel, noReci
   stat(t.stat.hp, m.hp);
   if (group !== 'container') {
     stat(t.stat.damage, m.damage);
+    if (m.attackHealthPct !== undefined && m.attackHealthPct !== 0) stat(t.stat.attackHealthPct, m.attackHealthPct, '%');
     stat(t.stat.armor, m.armor);
     stat(t.stat.magicResist, m.magicResist, '%');
     stat(t.stat.moveSpeed, m.moveSpeed);
@@ -133,6 +134,8 @@ export function MonsterCard({ ctx, m, pools, diff, difficulty, diffLabel, noReci
           ))}
         </div>
       </Panel>
+
+      {m.attackHealthPct !== undefined && m.attackHealthPct !== 0 && <Note>{t.attackHealthPctNote}</Note>}
 
       {m.groups !== undefined && m.groups.length > 0 && (
         <Panel title={t.guards(m.groups.length)}>

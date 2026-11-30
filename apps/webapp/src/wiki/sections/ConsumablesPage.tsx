@@ -468,7 +468,7 @@ function Detail({
             ))}
           </div>
         )}
-        <Note>{temporary ? t.unsealedNote(draws) : t.chestNote(chestVariantDraws(c, cref.variant) ?? c.count, c.pool)}</Note>
+        <Note>{temporary ? t.unsealedNote(draws) : t.chestNote(chestVariantDraws(c, cref.variant) ?? c.count, draws, c.pool)}</Note>
       </Panel>
     );
   }

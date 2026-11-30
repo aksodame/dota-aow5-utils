@@ -5,7 +5,10 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   chestPayout,
+  endlessBossStunResistance,
+  endlessDeepCombat,
   endlessDrops,
+  endlessTargetStats,
   expectedRun,
   isSkySubtab,
   skyPageFacts,
@@ -69,6 +72,36 @@ test('endless floor stats match the partner table', () => {
   assert.deepEqual(f50.boss, { hp: 471800945, atk: 775971 });
   assert.equal(f50.armor, 218);
   assert.equal(f50.mr, 95);
+});
+
+test('deep combat follows the server rules', () => {
+  const d50 = endlessDeepCombat(50);
+  assert.equal(d50.depth, 1);
+  assert.equal(d50.outgoingDamagePct, 30);
+  assert.equal(d50.damageResistancePct, 20);
+  assert.equal(d50.trueStrikeChancePct, 5.5);
+  assert.equal(d50.slowResistancePct, 99);
+
+  const d60 = endlessDeepCombat(60);
+  assert.equal(d60.damageResistancePct, 220);
+  assert.equal(d60.trueStrikeChancePct, 10.5);
+  assert.equal(endlessDeepCombat(119).trueStrikeChancePct, 40);
+
+  assert.equal(endlessBossStunResistance(1), 92);
+  assert.equal(endlessBossStunResistance(4), 95);
+});
+
+test('an endless floor carries its deep damage resistance', () => {
+  assert.equal(endlessFloorStats(sky, 49).damageResistancePct, 0);
+  assert.equal(endlessFloorStats(sky, 50).damageResistancePct, 20);
+  assert.equal(endlessFloorStats(sky, 60).damageResistancePct, 220);
+  const f60 = endlessFloorStats(sky, 60);
+  assert.deepEqual(endlessTargetStats(sky, 60, 'boss'), {
+    maxHp: f60.boss.hp,
+    armor: f60.armor,
+    magicResistancePct: 95,
+    damageResistancePct: 220,
+  });
 });
 
 test('tier 3 floor 1 equals endless floor 1', () => {

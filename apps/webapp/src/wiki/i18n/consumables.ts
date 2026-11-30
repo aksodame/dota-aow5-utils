@@ -49,7 +49,7 @@ export interface ConsumablesStrings {
   whereOpened: string;
   atBase: string;
   unsealedNote: (counts: { easy: number; normal: number; hard: number }) => string;
-  chestNote: (draws: number, pool: string) => string;
+  chestNote: (current: number, draws: { easy: number; normal: number; hard: number }, pool: string) => string;
 
   // what it gives
   gives: string;
@@ -131,8 +131,8 @@ export const CONSUMABLES: Localised<ConsumablesStrings> = {
     atBase: 'at the base',
     unsealedNote: (c) =>
       `Picked up inside the tower and cannot be opened there. On a successful evacuation it turns into an Easy (${c.easy}), Normal (${c.normal}) or Hard (${c.hard}) chest, by the run's difficulty; on a failed one it is lost.`,
-    chestNote: (draws, pool) =>
-      `Opening the chest gives ${draws} draws from pool ${pool}. The variant is set by the difficulty of the run it was won in: Easy gives 70% of the Normal chest's items, Hard 150% (rounded). An unsealed chest from the tower turns into one of these on a successful evacuation.`,
+    chestNote: (current, draws, pool) =>
+      `Opening the chest gives ${current} draws from pool ${pool} (Easy ${draws.easy}, Normal ${draws.normal}, Hard ${draws.hard}). The variant is set by the difficulty of the run it was won in: Easy gives 70% of the Normal chest's items, Hard 150% (rounded). An unsealed chest from the tower turns into one of these on a successful evacuation.`,
 
     gives: 'What it gives',
     goldPerOpenRow: 'Gold per open',
@@ -206,8 +206,8 @@ export const CONSUMABLES: Localised<ConsumablesStrings> = {
     atBase: 'в базе',
     unsealedNote: (c) =>
       `Подбирается внутри башни, открыть его там нельзя. При удачной эвакуации превращается в простой (${c.easy}), обычный (${c.normal}) или сложный (${c.hard}) сундук — по сложности забега, при неудаче пропадает.`,
-    chestNote: (draws, pool) =>
-      `За открытие сундук даёт ${draws} вытяжек из пула ${pool}. Вариант задаёт сложность забега, в котором он добыт: простой — 70 % предметов от обычного, сложный — 150 % (с округлением). Незапечатанный сундук из башни превращается в один из этих вариантов при удачной эвакуации.`,
+    chestNote: (current, draws, pool) =>
+      `За открытие сундук даёт ${current} вытяжек из пула ${pool} (простой ${draws.easy}, обычный ${draws.normal}, сложный ${draws.hard}). Вариант задаёт сложность забега, в котором он добыт: простой — 70 % предметов от обычного, сложный — 150 % (с округлением). Незапечатанный сундук из башни превращается в один из этих вариантов при удачной эвакуации.`,
 
     gives: 'Что даёт',
     goldPerOpenRow: 'Золото за открытие',
@@ -281,8 +281,8 @@ export const CONSUMABLES: Localised<ConsumablesStrings> = {
     atBase: '基地',
     unsealedNote: (c) =>
       `在秘塔内拾取，塔内无法开启。成功撤离后按挑战难度变为简单（${c.easy}）、普通（${c.normal}）或困难（${c.hard}）宝箱；撤离失败则消失。`,
-    chestNote: (draws, pool) =>
-      `开启宝箱可从掉落池 ${pool} 抽取 ${draws} 次。版本取决于获得它时的挑战难度：简单为普通宝箱物品数的 70%，困难为 150%（四舍五入）。秘塔中的未封装宝箱在成功撤离后会变为其中一种。`,
+    chestNote: (current, draws, pool) =>
+      `开启宝箱可从掉落池 ${pool} 抽取 ${current} 次（简单 ${draws.easy}、普通 ${draws.normal}、困难 ${draws.hard}）。版本取决于获得它时的挑战难度：简单为普通宝箱物品数的 70%，困难为 150%（四舍五入）。秘塔中的未封装宝箱在成功撤离后会变为其中一种。`,
 
     gives: '开启所得',
     goldPerOpenRow: '每次开启金币',

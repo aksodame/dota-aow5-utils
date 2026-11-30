@@ -4,13 +4,22 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
+  GUILD_ANY_LEVEL,
+  GUILD_EXCHANGE,
+  GUILD_ORDER_LEVELS,
+  GUILD_REWARDS,
+  GUILD_RULES,
+  GUILD_RUNE_TASKS,
+  GUILD_TASK_SLOTS,
   ancientPrice,
   exchangePoints,
+  guildOrderNeedRange,
+  guildOrderRows,
+  guildSlotsForLevel,
   refreshSeconds,
   regularPoolAt,
   regularPrice,
   talentKeys,
-  guildOrderRows,
   vendorAddress,
   vendorPageFacts,
   vendorPaths,
@@ -61,6 +70,106 @@ test('each vendor names its talent keys', () => {
 
 test('exchange offers carry positive stock', () => {
   for (const [, stock] of vendors.guild.exchange.offers) assert.ok(stock > 0);
+});
+
+test('guild order slots: eight, the first three open, four to eight bought with crystals', () => {
+  assert.equal(GUILD_TASK_SLOTS.length, 8);
+  assert.deepEqual(
+    GUILD_TASK_SLOTS.map((slot) => slot.difficulty),
+    [1, 2, 2, 3, 3, 4, 4, 4],
+  );
+  for (const slot of GUILD_TASK_SLOTS.slice(0, 3)) assert.equal(slot.unlock, undefined, `slot ${slot.slot}`);
+  assert.deepEqual(
+    GUILD_TASK_SLOTS.slice(3).map((slot) => slot.unlock?.itemId),
+    ['item_M203', 'item_M300', 'item_M401', 'item_M501', 'item_M517'],
+  );
+  for (const slot of GUILD_TASK_SLOTS.slice(3)) assert.equal(slot.unlock?.count, 10);
+  assert.deepEqual(guildSlotsForLevel(1), [1]);
+  assert.deepEqual(guildSlotsForLevel(2), [2, 3]);
+  assert.deepEqual(guildSlotsForLevel(3), [4, 5]);
+  assert.deepEqual(guildSlotsForLevel(4), [6, 7, 8]);
+  assert.equal(guildSlotsForLevel(5).length, 0);
+});
+
+test('guild order need follows the slot roll, not a fixed per-item number', () => {
+  // Soul of Pride costs 25 000; a Master slot rolls 1-5 and its target value
+  // is far below the marked-up cost, so every roll survives: 1-5, not 1-1.
+  assert.deepEqual(guildOrderNeedRange(4, 25_000), { min: 1, max: 5 });
+  assert.ok((guildOrderNeedRange(4, 25_000)?.max ?? 0) >= 4);
+  // A cheap Common material is pushed up by the target value, then capped at 10.
+  assert.deepEqual(guildOrderNeedRange(1, 10), { min: 4, max: 10 });
+  // Precious materials are halved after the target check.
+  assert.deepEqual(guildOrderNeedRange(4, 25_000, true), { min: 1, max: 3 });
+  assert.equal(guildOrderNeedRange(5, 100), undefined);
+  assert.equal(guildOrderNeedRange(4, 0), undefined);
+});
+
+test('guild order levels and rewards match their slots', () => {
+  assert.equal(GUILD_ORDER_LEVELS.length, 4);
+  assert.deepEqual(
+    GUILD_ORDER_LEVELS.map((level) => [level.level, level.valueMin, level.valueMax]),
+    [
+      [1, 50, 300],
+      [2, 380, 520],
+      [3, 1200, 6200],
+      [4, 4500, 15000],
+    ],
+  );
+  assert.deepEqual(
+    GUILD_REWARDS.map((reward) => [reward.level, reward.pointsMin, reward.pointsMax, reward.chest]),
+    [
+      [1, 3, 4, 'item_P300'],
+      [2, 4, 6, 'item_P301'],
+      [3, 6, 10, 'item_P302'],
+      [4, 48, 90, 'item_P303'],
+    ],
+  );
+  // Every level's slots lie inside its published value range.
+  for (const level of GUILD_ORDER_LEVELS) {
+    const slots = GUILD_TASK_SLOTS.filter((slot) => slot.difficulty === level.level);
+    assert.ok(slots.length > 0, `level ${level.level}`);
+    for (const slot of slots) {
+      assert.ok(slot.valueMin >= level.valueMin && slot.valueMax <= level.valueMax, `slot ${slot.slot}`);
+      assert.ok(slot.levelMax === GUILD_ANY_LEVEL || slot.levelMax >= slot.levelMin, `slot ${slot.slot}`);
+    }
+  }
+});
+
+test('guild rune orders include the PA/Lina/Dragon Knight bags', () => {
+  assert.deepEqual(
+    GUILD_RUNE_TASKS.map((task) => [task.difficulty, task.needMin, task.needMax, task.rewards.length]),
+    [
+      [2, 15, 20, 6],
+      [3, 45, 60, 6],
+    ],
+  );
+  assert.ok(GUILD_RUNE_TASKS[0]!.rewards.includes('item_P329'));
+  assert.ok(GUILD_RUNE_TASKS[0]!.rewards.includes('item_P331'));
+  assert.ok(GUILD_RUNE_TASKS[1]!.rewards.includes('item_P329_2'));
+  assert.ok(GUILD_RUNE_TASKS[1]!.rewards.includes('item_P331_2'));
+  for (const task of GUILD_RUNE_TASKS) assert.equal(task.chancePct, 20);
+});
+
+test('guild server rules and exchange limits match the server data', () => {
+  assert.equal(GUILD_RULES.refreshItem, 'item_M408');
+  assert.equal(GUILD_RULES.refreshCost, 6);
+  assert.equal(GUILD_RULES.refreshDailyLimit, 6);
+  assert.equal(GUILD_RULES.taskResetCost, 2);
+  assert.equal(GUILD_RULES.initialSlots, 3);
+  assert.equal(GUILD_RULES.maxSlots, 8);
+  assert.equal(GUILD_RULES.dailyCompletionLimit, 6);
+  assert.equal(GUILD_RULES.dailyTaskTargetCount, 6);
+  assert.equal(GUILD_RULES.dailyTaskRewardPoints, 50);
+  assert.equal(GUILD_RULES.preciousPointMultiplier, 2);
+  assert.equal(GUILD_RULES.needCap, 10);
+  assert.equal(GUILD_EXCHANGE.divisor, 150);
+  assert.equal(GUILD_EXCHANGE.qualityFloor, 3);
+  assert.equal(GUILD_EXCHANGE.dailyBase, 10);
+  assert.equal(GUILD_EXCHANGE.dailyMax, 25);
+  assert.equal(GUILD_EXCHANGE.perSlot, 5);
+  assert.equal(GUILD_EXCHANGE.refreshDailyLimit, 3);
+  assert.equal(GUILD_EXCHANGE.baseCost, 20);
+  assert.equal(GUILD_EXCHANGE.priceCap, 800);
 });
 
 const orders = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/guild-orders.json'), 'utf8')) as GuildOrdersFile;

@@ -3,14 +3,16 @@ import {
   ACTIVE_ITEM_IDS,
   WAVE60_BOSS,
   analyzeDps,
+  endlessTargetStats,
   type DpsBuild,
   type DpsEnemy,
   type DpsResult,
   type EnemyKind,
+  type SkyFile,
 } from 'aow5-shared/wiki';
 import { Button, Panel, Select } from '@/ui';
 import type { Lang } from '@/i18n/strings';
-import { num } from '../../kit';
+import { num, pctOf, useWikiData } from '../../kit';
 import type { DpsStrings } from '../../i18n/calc';
 import type { CalcState } from './state';
 import styles from './DpsPanel.module.css';
@@ -34,6 +36,33 @@ export function DpsPanel({
   build: DpsBuild;
 }) {
   const enemy = state.dps.enemy;
+  const { data: skyData } = useWikiData<[SkyFile]>(['sky.json']);
+  const sky = skyData?.[0] ?? null;
+  const skyFloor = state.dps.skyFloor ?? 20;
+  const setSkyFloor = (floor: number) =>
+    update((s) => ({ ...s, dps: { ...s.dps, skyFloor: floor } }));
+  const skyKind = enemy.kind === 'normal' ? 'normal' : enemy.kind === 'elite' ? 'elite' : 'boss';
+  const skyTarget = useMemo(
+    () => (sky === null ? null : endlessTargetStats(sky, skyFloor, skyKind)),
+    [sky, skyFloor, skyKind],
+  );
+  const applySkyFloor = () => {
+    if (skyTarget === null) return;
+    update((s) => ({
+      ...s,
+      dps: {
+        ...s.dps,
+        skyFloor,
+        enemy: {
+          ...s.dps.enemy,
+          maxHp: Math.max(1, skyTarget.maxHp),
+          armor: Math.max(0, skyTarget.armor),
+          magicResistancePct: skyTarget.magicResistancePct,
+          damageResistancePct: skyTarget.damageResistancePct,
+        },
+      },
+    }));
+  };
   const activeItems = useMemo(
     () => build.items.filter((item) => ACTIVE_ITEM_IDS.has(item.id)),
     [build.items],
@@ -118,6 +147,35 @@ export function DpsPanel({
             </Button>
             <span className={styles.presetNote}>{t.enemy.custom}</span>
           </div>
+          <div className={styles.presets}>
+            <label className={styles.field}>
+              <span>{t.enemy.skyFloor}</span>
+              <input
+                className={styles.input}
+                type="number"
+                min={1}
+                max={9999}
+                step={1}
+                value={String(skyFloor)}
+                onChange={(event) => {
+                  const parsed = Number(event.target.value);
+                  setSkyFloor(Number.isFinite(parsed) ? Math.max(1, Math.min(9999, Math.floor(parsed))) : 1);
+                }}
+              />
+            </label>
+            <Button size="sm" variant="ghost" onClick={applySkyFloor} disabled={skyTarget === null}>
+              {t.enemy.applyFloor}
+            </Button>
+          </div>
+          {skyTarget !== null && (
+            <p className={styles.hint}>
+              {t.enemy.skyFloorHint(
+                num(skyFloor, lang, 0),
+                pctOf(skyTarget.damageResistancePct, lang, 0),
+                num(1 + skyTarget.damageResistancePct / 100, lang, 2),
+              )}
+            </p>
+          )}
           <label className={styles.field}>
             <span>{t.enemy.kind}</span>
             <Select value={enemy.kind} onChange={(event) => setEnemy('kind', event.target.value as EnemyKind)}>
