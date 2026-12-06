@@ -228,7 +228,13 @@ export type DpsSourceId =
   | 'wandLightning'
   | 'eyeStorm'
   | 'chargeBlade'
-  | 'archmageBurst';
+  | 'archmageBurst'
+  // S4 (v1.532)
+  | 'echoWheel'
+  | 'lavaPlow'
+  | 'oilBurst'
+  | 'stormCoil'
+  | 'gleamEdge';
 
 export interface DpsSource {
   id: DpsSourceId;
@@ -378,6 +384,10 @@ const SPELL_SOURCES: ReadonlySet<DpsSourceId> = new Set<DpsSourceId>([
   'frostbite',
   'snakeBurst',
   'archmageBook',
+  'echoWheel',
+  'oilBurst',
+  'stormCoil',
+  'gleamEdge',
 ]);
 const NO_HEAL_SOURCES: ReadonlySet<DpsSourceId> = new Set<DpsSourceId>([
   'feather',
@@ -639,6 +649,17 @@ interface Constants {
   dragonFang: { bonusPct: number } | undefined;
   /** 0602 Ring of Tides: average Surge spell-amp stacks. */
   tidesRing: { perStack: number; avgStacks: number } | undefined;
+  // S4 (v1.532)
+  /** 0683 Echo Wheel: a chance on attack to throw a wheel out and back. */
+  echoWheel: { chance: number; cooldown: number; intPct: number; passes: number } | undefined;
+  /** 0684 Lava Plow: charges from movement, spent on attacks. */
+  lavaPlow: { distancePerCharge: number; adPct: number; movespeed: number } | undefined;
+  /** 0685 Oil Gauntlet: poison on attack, a burst when a burning target is poisoned. */
+  oilPipe: { chance: number; cooldown: number; stacks: number; burstPct: number; burstInterval: number } | undefined;
+  /** 0686 Storm Coil: a periodic magic strike scaled by all stats. */
+  stormCoil: { pct: number; cooldown: number; bonusPerEnemy: number; bonusCap: number } | undefined;
+  /** 0693 / 0906 Gleam Edge: the next attack after a cast. */
+  gleamEdge: { pct: number; cooldown: number } | undefined;
 }
 
 function constants(build: DpsBuild): Constants {
@@ -1335,6 +1356,50 @@ function constants(build: DpsBuild): Constants {
         ),
       }
     : undefined;
+  // S4 (v1.532): the arena gear's five new mechanics.
+  const echoWheelItem = findItem(build, ['item_0683']);
+  const echoWheel = echoWheelItem
+    ? {
+        chance: clamp(Math.max(0, value(echoWheelItem, 'ability_trigger_chance_pct')), 0, 100) / 100,
+        cooldown: effCd(echoWheelItem, 3),
+        intPct: Math.max(0, value(echoWheelItem, 'ability_value_int_damage_pct')),
+        passes: 2,
+      }
+    : undefined;
+  const lavaPlowItem = findItem(build, ['item_0684']);
+  const lavaPlow = lavaPlowItem
+    ? {
+        distancePerCharge: Math.max(1, value(lavaPlowItem, 'ability_value_c_distance_per_charge') || 1200),
+        adPct: Math.max(0, value(lavaPlowItem, 'ability_value_attack_damage_pct')),
+        movespeed: Math.max(0, build.averageMoveSpeed ?? build.baseMoveSpeed),
+      }
+    : undefined;
+  const oilPipeItem = findItem(build, ['item_0685']);
+  const oilPipe = oilPipeItem
+    ? {
+        chance: clamp(Math.max(0, value(oilPipeItem, 'ability_trigger_chance_pct')), 0, 100) / 100,
+        cooldown: effCd(oilPipeItem, 0.5),
+        stacks: Math.max(1, Math.floor(value(oilPipeItem, 'ability_poison_stack') || 1)),
+        burstPct: Math.max(0, value(oilPipeItem, 'ability_value_all_stats_damage_pct')),
+        burstInterval: Math.max(0.1, value(oilPipeItem, 'ability_burst_interval') || 1),
+      }
+    : undefined;
+  const stormCoilItem = findItem(build, ['item_0686']);
+  const stormCoil = stormCoilItem
+    ? {
+        pct: Math.max(0, value(stormCoilItem, 'ability_value_all_stats_damage_pct')),
+        cooldown: effCd(stormCoilItem, 8),
+        bonusPerEnemy: Math.max(0, value(stormCoilItem, 'ability_bonus_pct_per_enemy')),
+        bonusCap: Math.max(0, value(stormCoilItem, 'ability_bonus_max_pct')),
+      }
+    : undefined;
+  const gleamEdgeItem = findItem(build, ['item_0693', 'item_0906']);
+  const gleamEdge = gleamEdgeItem
+    ? {
+        pct: Math.max(0, value(gleamEdgeItem, 'ability_value_attack_damage_pct')),
+        cooldown: effCd(gleamEdgeItem, 5),
+      }
+    : undefined;
   // One generic vulnerable duration drives the stack decay; take the longest
   // source. 0408/0866's debuff-duration stat stretches every source, including
   // the ones whose own config only says whether they apply vulnerability.
@@ -1509,6 +1574,11 @@ function constants(build: DpsBuild): Constants {
     archmageMask,
     dragonFang,
     tidesRing,
+    echoWheel,
+    lavaPlow,
+    oilPipe,
+    stormCoil,
+    gleamEdge,
   };
 }
 
@@ -2013,6 +2083,11 @@ function sourceRecord(): Record<DpsSourceId, number> {
     eyeStorm: 0,
     chargeBlade: 0,
     archmageBurst: 0,
+    echoWheel: 0,
+    lavaPlow: 0,
+    oilBurst: 0,
+    stormCoil: 0,
+    gleamEdge: 0,
   };
 }
 
@@ -2081,6 +2156,11 @@ function hitRecord(): Record<DpsSourceId, number> {
     eyeStorm: 0,
     chargeBlade: 0,
     archmageBurst: 0,
+    echoWheel: 0,
+    lavaPlow: 0,
+    oilBurst: 0,
+    stormCoil: 0,
+    gleamEdge: 0,
   };
 }
 
@@ -2137,6 +2217,9 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
   let lionhammerReady = 0;
   let reaperReady = 0;
   let mjollnirReady = 0;
+  // S4 (v1.532): the arena gear's own cooldowns.
+  let oilReady = 0;
+  let stormCoilAt = c.stormCoil !== undefined ? 0.5 : Number.POSITIVE_INFINITY;
   let gazeAt = c.gazePct > 0 ? c.gazeCooldown : Number.POSITIVE_INFINITY;
   const poisonReady = c.poisonProcs.map(() => 0);
   let lastVuln = Number.NEGATIVE_INFINITY;
@@ -2469,6 +2552,25 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
     burnUntil = time + duration;
     if (burnAt === null) burnAt = time + BURN_TICK;
     if (c.ignite !== undefined) addIgnite(c.ignite.chance * weight);
+    // 0685 Oil Gauntlet: applying burn to a poisoned target bursts for all
+    // stats, at most once per burst interval.
+    if (c.oilPipe !== undefined && poisonStacks > 0 && time + EPS >= oilReady) {
+      const raw = attrs * (c.oilPipe.burstPct / 100);
+      if (raw > 0) {
+        const hit = magicalDamage(b, enemy, c, raw, {
+          dot: false,
+          poisonSource: true,
+          corrosionStacks: poisonStacks,
+          vulnStacks,
+          burning: true,
+          markStacks,
+          doomStacks,
+          curseRibbonActive,
+        });
+        add('oilBurst', hit, 1);
+      }
+      oilReady = time + c.oilPipe.burstInterval;
+    }
   };
 
   /**
@@ -2690,6 +2792,62 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
       }
     }
     soulBladeHit();
+    // 0683 Echo Wheel: 35 % on attack for a wheel out and back, each pass
+    // 250 % intelligence; its 3 s item cooldown caps the expected rate.
+    if (c.echoWheel !== undefined && c.echoWheel.chance > 0 && c.echoWheel.intPct > 0) {
+      const perAttack = c.aps > 0
+        ? Math.min(c.echoWheel.chance, 1 / (c.echoWheel.cooldown * c.aps))
+        : 0;
+      if (perAttack > 0) {
+        const raw = b.totalIntelligence * (c.echoWheel.intPct / 100) * c.echoWheel.passes;
+        const hit = magicalDamage(b, enemy, c, raw, {
+          dot: false,
+          poisonSource: false,
+          corrosionStacks: poisonStacks,
+          vulnStacks,
+          burning: burnUntil > time,
+          markStacks,
+          doomStacks,
+          curseRibbonActive,
+        });
+        add('echoWheel', hit * perAttack, perAttack);
+      }
+    }
+    // 0684 Lava Plow: one charge per 1200 units moved, spent on the next
+    // attack for a 300 % AD line hit. Steady state is the movement rate
+    // capped by the attack rate.
+    if (c.lavaPlow !== undefined && c.lavaPlow.adPct > 0 && c.lavaPlow.movespeed > 0 && c.aps > 0) {
+      const chargeRate = c.lavaPlow.movespeed / c.lavaPlow.distancePerCharge;
+      const perAttack = Math.min(1, chargeRate / c.aps);
+      if (perAttack > 0) {
+        const raw = totalAttackDamage() * (c.lavaPlow.adPct / 100) * perAttack;
+        const hit = procDamage(raw);
+        add('lavaPlow', hit, perAttack);
+        physicalTriggers(hit, c.abilityCrit);
+      }
+    }
+    // 0693 / 0906 Gleam Edge: a real cast arms the next attack for 2×/4× AD
+    // as magic; the item's 5 s cooldown caps the cast rate.
+    if (c.gleamEdge !== undefined && c.gleamEdge.pct > 0 && c.castsPerSecond > 0 && c.aps > 0) {
+      const perAttack = Math.min(
+        1,
+        Math.min(c.castsPerSecond, 1 / c.gleamEdge.cooldown) / c.aps,
+      );
+      if (perAttack > 0) {
+        const raw = totalAttackDamage() * (c.gleamEdge.pct / 100) * perAttack;
+        const hit = magicalDamage(b, enemy, c, raw, {
+          dot: false,
+          poisonSource: false,
+          corrosionStacks: poisonStacks,
+          vulnStacks,
+          burning: burnUntil > time,
+          markStacks,
+          doomStacks,
+          curseRibbonActive,
+        });
+        add('gleamEdge', hit, perAttack);
+      }
+    }
     // 0341 Black Hawk Crossbow: on attack, if its 0.6 s cooldown is ready,
     // three magic DOT hits of 60 % of all attributes each.
     if (c.hawkCrossbow !== undefined && time + EPS >= hawkReady) {
@@ -3184,6 +3342,19 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
       poisonReady[i] = time + proc.cooldown;
       poisonApplicationChance = 1;
     });
+    // 0685 Oil Gauntlet: a 30 % attack chance for two poison stacks, capped by
+    // its 0.5 s item cooldown.
+    if (c.oilPipe !== undefined && c.oilPipe.chance > 0) {
+      const perAttack = c.aps > 0
+        ? Math.min(c.oilPipe.chance, 1 / (c.oilPipe.cooldown * c.aps))
+        : 0;
+      if (perAttack > 0) {
+        const stacks = c.oilPipe.stacks * perAttack;
+        addPoisonStacks(stacks);
+        poisonApplications += stacks;
+        poisonApplicationChance = Math.max(poisonApplicationChance, perAttack);
+      }
+    }
     // 0382: every poison application above and every non-poison debuff applied
     // in this attack rolls for one more stack. The script's own stack is
     // guarded, so these cannot chain.
@@ -3384,6 +3555,7 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
       lavaAt,
       afterimageAt,
       castAt,
+      stormCoilAt,
     );
     if (!Number.isFinite(next) || next > duration + EPS) break;
     const step = Math.max(0, next - time);
@@ -3474,6 +3646,27 @@ export function simulateDps(build: DpsBuild, enemy: DpsEnemy, options: DpsOption
         add('stormBracelet', hit, 1);
       }
       stormAt += stormInterval;
+    }
+    // 0686 Storm Coil: every 8 s it pulls nearby non-bosses and strikes. A boss
+    // or mini-boss is not pulled, so the on-target bonus is 0 for them.
+    if (c.stormCoil !== undefined && Math.abs(time - stormCoilAt) <= EPS) {
+      const pulled = enemy.kind === 'boss' || enemy.kind === 'miniboss' ? 0 : 1;
+      const bonus = Math.min(c.stormCoil.bonusCap, pulled * c.stormCoil.bonusPerEnemy);
+      const raw = attrs * (c.stormCoil.pct / 100) * (1 + bonus / 100);
+      if (raw > 0) {
+        const hit = magicalDamage(b, enemy, c, raw, {
+          dot: false,
+          poisonSource: false,
+          corrosionStacks: poisonStacks,
+          vulnStacks,
+          burning: burnUntil > time,
+          markStacks,
+          doomStacks,
+          curseRibbonActive,
+        });
+        add('stormCoil', hit, 1);
+      }
+      stormCoilAt += c.stormCoil.cooldown;
     }
     // 0650 Archmage Book: every 10 s it spends current mana and bursts for
     // max mana × (1400 % + 2 % per 3 mana spent).

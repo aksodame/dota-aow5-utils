@@ -175,7 +175,7 @@ function ItemBody({ item, embedded = false }: { item: ItemSummary; embedded?: bo
    */
   const extraLocale =
     useWikiData<[ItemsExtraLocale]>(patch !== undefined ? ['locale.{lang}.items-extra.json'] : []).data?.[0] ?? null;
-  const seasonalText = extraLocale?.seasonalDescriptions?.[item.id]?.[`s${shownSeason}` as 's1' | 's2' | 's3'];
+  const seasonalText = extraLocale?.seasonalDescriptions?.[item.id]?.[`s${shownSeason}` as 's1' | 's2' | 's3' | 's4'];
   const shownText: LocaleDetail | undefined =
     seasonalText === undefined ? text : { ...text, desc: seasonalText.desc, descPlain: seasonalText.descPlain };
   const quality = full?.quality ?? item.quality;

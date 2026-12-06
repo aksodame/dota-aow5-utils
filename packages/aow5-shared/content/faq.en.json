@@ -2628,7 +2628,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "Some items do not work the way their tooltip says. Below are the mismatches found by comparing the item code with the tooltips. Numbers are for the current season s3; in s1 and s2 some values were different. This is a code review, not tested in combat. Where the tooltip is plainly wrong, the item card already shows corrected text; where the mechanic is simply not described, it is marked \"Per code\". The wiki does not change the in-game tooltip."
+       "text": "Some items do not work the way their tooltip says. Below are the mismatches found by comparing the item code with the tooltips. Numbers are for the current season s4; in s1–s3 some values were different. This is a code review, not tested in combat. Where the tooltip is plainly wrong, the item card already shows corrected text; where the mechanic is simply not described, it is marked \"Per code\". The wiki does not change the in-game tooltip."
       },
       {
        "type": "text",
@@ -3508,17 +3508,17 @@
    ]
   },
   {
-   "key": "s3",
-   "title": "Season s3: what's new",
+   "key": "s4",
+   "title": "Season s4: what's new",
    "blocks": [],
    "subs": [
     {
-     "key": "s3",
-     "title": "What changed in s3",
+     "key": "s4",
+     "title": "What changed in s4",
      "blocks": [
       {
        "type": "text",
-       "text": "**Season s3** is the current season (build of 26 Oct 2026): the game and the wiki now read the **s3** rules, not s2. Below is what the season brought and what is now s3-only."
+       "text": "**Season s4** is the game's current season (build v1.534, 06.12.2026): the game and the wiki now read the **s4** rules, not s3. The `s4-1` map is registered in the launcher, but the game still starts on `s2-2` by default. Below is what the season brought and what is now available only in it."
       },
       {
        "type": "table",
@@ -3529,54 +3529,58 @@
        "rows": [
         [
          "Locations",
-         "M025 \"Molten Abyss Fortress\": 8 new monsters (the boss Rathalos included) and magma mushroom gathering points; M026 is the room the dragon teleports you to."
+         "Hidden M028 “Timbersaw Arena”: a gear-card mode, three minigames and three difficulties; bosses 14001–14003 and three summoned units."
         ],
         [
          "Heroes",
-         "Dragon Knight is the seventh playable profession; Shadow Assassin and Lina gained new Q abilities and runes for them."
+         "Muerta returns in S4 reworked: Q/W scale on attack damage, E is stronger, ultimate 007 is replaced by Requiem Cannon 010, and passive Soul Debt 009 is added."
         ],
         [
-         "Equipment",
-         "24 new items (0659–0682), 12 Ancestral versions, recipes and materials."
+         "Gear",
+         "15 new items 0683–0697, 7 ancestors 0900–0906 and 7 stones s_0689/s_0691/s_0693–s_0697; levels 3–9, quality 4–6."
         ],
         [
          "Items",
-         "8 new potions P058–P065, Triumphant Vintage and rune bags P329–P331."
+         "No new potions or consumables; S4 stones were added to the endless pools."
         ],
         [
          "Runes",
-         "Every Dragon Knight rune gained a tier IV; the new rune G619 \"Dragon Quake\" arrived. Runes G603 and G607 were removed."
+         "7 new families G643–G649, 4 tiers each (28 runes) for Muerta; G620–G642 got retuned levels, quality, cost and some effects."
         ],
         [
-         "Talents",
-         "12 new \"Molten Abyss\" nodes T1500–T1512 in the common tree."
+         "Wearables",
+         "61 new wearables S701–S761 (sets 23–26); S672–S700 lowered in quality and added to S4 treasures; 20 fragment-shop entries W098–W117."
         ],
         [
-         "Battle pass",
-         "100 levels instead of 80, eight weekly tasks, new rewards."
+         "Endless",
+         "S4 stones added to boss pools 24/29/40 and merchant pools 24/29."
         ],
         [
-         "Season systems",
-         "Season shop, contribution, world levels and settlement are unchanged (see \"Experience and season\")."
+         "S1–S3 data",
+         "S1–S3 items, monsters and rooms are unchanged; all changes are S4-only."
+        ],
+        [
+         "Patches v1.533/v1.534",
+         "Fixed the Timbersaw Arena terrain covering neighbouring dungeons; added official RU/EN text for S4 (Muerta, items 0683–0687, M028, runes); added tier IV runes to the S4 pools."
         ]
        ]
       },
       {
        "type": "text",
-       "text": "**Season rules in this build.** Some items are allowed only in certain rules; such an item carries a badge on its card."
+       "text": "**Season rules in this build.** Some items are allowed only under certain rulesets — their card carries a badge."
       },
       {
        "type": "list",
        "items": [
-        "**s3 only** — 182 items: gear 0659–0682, Ancestral 0888–0899, fate stones s_0659–s_0670, materials M341–M346 and M556–M559, potions P058–P065 and P329–P331, every rune (G115/G116, G216–G219, G317–G320, G601–G619) and Triumphant Vintage P274.",
-        "**Now in s3 too** — what used to be s2-only: souls H0001–H0030, Ancestral 0881–0887, Magic Tower items 0654–0656, 0658 and MT001–MT006 with their stones, and rune essence M012.",
-        "**s2 only** — 10 items: 0652 \"Spirit Snatch Fang\", 0657 \"Corrosion Oath\", 0880 \"Ancestral: Bow of Concentration\", G410_4/G410_5, G413_4/G413_5, P272, P273 and fate stone s_0323.",
-        "**Removed from the game** — runes G603 \"Fire Swamp\" and G607 \"Frostflame\" with all their tiers."
+        "**S4 only** — new gear 0683–0697, ancestors 0900–0906, stones s_0689/s_0691/s_0693–s_0697, runes G643–G649 and Muerta's runes G620–G642; wearables S701–S761.",
+        "**Removed from S4** — the old stones MT002/MT004/MT006 and 0654/0655/0656/0658: their S4 versions are items 0689/0691/0693/0694–0697.",
+        "**S3 only** — season items 0659–0682, ancestors 0888–0899, stones s_0659–s_0670 and runes G601–G619; they remain on s3 maps.",
+        "**S2 only** — 10 items: 0652, 0657, 0880, G410_4/G410_5, G413_4/G413_5, P272, P273 and stone s_0323."
        ]
       },
       {
        "type": "note",
-       "text": "The battle pass has its own sub-tab; the season numbers (experience, contribution, world levels, shop) are in \"Experience and season\"."
+       "text": "Season-system numbers (experience, contribution, world levels, shop) are in “Experience and season”."
       }
      ]
     },
@@ -3586,7 +3590,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "**M025 \"Molten Abyss Fortress\"** is the season room with a new bestiary: eight monsters, the boss Rathalos included. Gathering points on the floor yield [[item:item_M556|Magma Mushroom]]."
+       "text": "**M028 “Timbersaw Arena”** is a hidden S4 room (level 8, not shown in the room list). Entry uses the gear-card mode: five cards on a table, flip/discard, and five cards are brought back to the base; cards are earned in three minigames, and there are three difficulties."
       },
       {
        "type": "table",
@@ -3594,66 +3598,54 @@
         "Monster",
         "Type",
         "Health",
-        "Armor / magic res."
+        "Armor / magic resistance"
        ],
        "rows": [
         [
-         "Red Sand Warrior",
-         "Elite",
-         "306000",
-         "300 / 92"
-        ],
-        [
-         "Redthorn Beetle",
-         "Elite",
-         "306000",
-         "300 / 92"
-        ],
-        [
-         "Imperial Wingguard",
-         "Elite",
-         "672000",
-         "300 / 92"
-        ],
-        [
-         "Foxshade Assassin",
-         "Normal",
-         "48000",
-         "264 / 92"
-        ],
-        [
-         "Obsidian Armored Beast",
-         "Elite",
-         "384000",
-         "300 / 92"
-        ],
-        [
-         "Searwing Warden",
-         "Mini-boss",
-         "850000",
-         "264 / 96"
-        ],
-        [
-         "Pyrebone Archer",
-         "Normal",
-         "48000",
-         "264 / 92"
-        ],
-        [
-         "Rathalos",
+         "14001 Timbersaw",
          "Boss",
-         "3000000",
-         "306 / 96"
+         "3,000,000",
+         "306 / 96%"
+        ],
+        [
+         "14002 Runaway Locomotive",
+         "Boss",
+         "5,400,000",
+         "306 / 96%"
+        ],
+        [
+         "14003 Chief Engineer",
+         "Boss",
+         "3,000,000",
+         "306 / 96%"
+        ],
+        [
+         "14004 Repair Robot",
+         "Summon",
+         "300",
+         "0 / 0%"
+        ],
+        [
+         "14005 Armor Plate",
+         "Summon",
+         "300",
+         "0 / 0%"
+        ],
+        [
+         "14006 Cooling Drone",
+         "Summon",
+         "300",
+         "0 / 0%"
         ]
        ]
       },
       {
        "type": "text",
-       "text": "**M026 is the Dragon Lair.** Clicking the dragon takes you here (see \"Pets\" → \"Cat and dragon\"). The map itself is unchanged, but the room now has a lobby: while a run is in progress the game says the lair is occupied; its boss is the fire dragon."
+       "text": "**14001** is now melee: 75 gold, 3–4 items. **14002** has no attack of its own — five abilities built on the arena cannons and steam pipes; 5.4M HP. **14003** has 6 abilities (lasers, missiles, quadrants, bee web, magnetic storm, hive) and 3M HP; its own 3,600 damage is almost never used in combat. 14004–14006 are its summons."
       },
       {
        "type": "note",
-       "text": "**New bosses outside rooms.** The reference gained 12 DLC bosses (12030–12041): liches, Sylvanas, Viper and others, plus the ice and poison dragons. None of them is tied to a room yet."
+       "text": "Names for 14002–14006 arrived in Russian and English in v1.534. Boss stun resistance is 97%, gold 75/125/200, drops 3–4 / 4–5 / 5–6 items."
       }
      ]
     },
@@ -3663,551 +3655,163 @@
      "blocks": [
       {
        "type": "text",
-       "text": "**Dragon Knight is playable.** The profession was unavailable in s2; it is now the game's seventh: five tiers, the 88-node `tree14` and 11 abilities. The breakdown is on the \"Dragon Knight\" sub-tab."
+       "text": "**Muerta** is the S4 season hero (unavailable in other seasons). v1.532 reworked Q/W/E, removed ultimate 007 and added passive 009 and ultimate 010."
       },
       {
        "type": "text",
-       "text": "**New Q abilities.** Shadow Assassin and Lina gained \"Boomerang\" (`pa_013`) and \"Burning Thunder\" (`lina_014`) — both in the Q slot with two charges; each has four runes (tiers I–IV, s3 only)."
-      },
-      {
-       "type": "table",
-       "head": [
-        "New ability (Q slot, 2 charges)",
-        "Per code"
-       ],
-       "rows": [
-        [
-         "\"Boomerang\" (`pa_013`), Phantom Assassin",
-         "Throws a dart to the target point (up to 900): it flies there and comes back, dealing 400% of attack damage as physical damage to enemies in its path on each leg; each enemy takes damage once per leg. It does not pass through walls: on the way out it stops in front of a wall, on the way back it disappears. Charge restore 6 s."
-        ],
-        [
-         "\"Scorching Thunder\" (`lina_014`), Lina",
-         "Hits the target with magic for 700% of intelligence (range 800), then jumps to the nearest enemy not yet hit (radius 450, up to 4 jumps; each enemy takes damage once). Every 100 intelligence adds 10% damage, up to +300%. Charge restore 5 s."
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "**Runes for the new abilities** — four per profession, like the Dragon Knight's: each empowers one skill, tiers differ in numbers."
-      },
-      {
-       "type": "table",
-       "head": [
-        "Rune (I–IV)",
-        "What it does"
-       ],
-       "rows": [
-        [
-         "[[item:item_G216|Whirl]] (G216)",
-         "On reaching the end of its range the dart does not come back: it spins for 4 s in a 225 radius, dealing **30 / 50 / 75 / 100%** of the dart's damage (1 to 3 times per second depending on attack speed). Up to 4 darts can spin at once."
-        ],
-        [
-         "[[item:item_G217|Sharpness]] (G217)",
-         "Per 100 agility: dart damage **+2 / 3 / 4 / 5%**, and the hit radius by the same amount; caps: +50 / 80 / 110 / 140% damage and +30 / 50 / 75 / 100% radius."
-        ],
-        [
-         "[[item:item_G218|Soul Chase]] (G218)",
-         "A hit leaves a mark on the enemy for 6 s; a second hit detonates it: an extra attack goes off immediately for **40 / 60 / 90 / 120%** of that hit's damage (with all attack effects)."
-        ],
-        [
-         "[[item:item_G219|Burst]] (G219)",
-         "Every \"Stifling Dagger\" hit explodes: all enemies within 250 / 275 / 300 / 350 (including the target) take **30 / 50 / 75 / 100%** of attack damage as physical damage."
-        ],
-        [
-         "[[item:item_G317|Lingering Thunder]] (G317)",
-         "When a flame zone deals damage, a \"Scorching Thunder\" discharge bounces into the enemy for **30 / 50 / 75 / 100%** of its damage, no more than once per second per enemy (cooldown reduction speeds it up to 3 times per second). The bounced thunder leaves no flame zones."
-        ],
-        [
-         "[[item:item_G318|Five Thunders]] (G318)",
-         "Every \"Scorching Thunder\" hit gives a stack (6 s); at 5 stacks lightning strikes for **200 / 300 / 450 / 700%** of its damage and the stacks reset. The lightning has its own 1 s cooldown per enemy (sped up by cooldown reduction)."
-        ],
-        [
-         "[[item:item_G319|Spirit Thunder]] (G319)",
-         "When \"Scorching Thunder\" is cast or bounces, it has a **15 / 30 / 55 / 80%** chance to fire once more."
-        ],
-        [
-         "[[item:item_G320|Thunder Embers]] (G320)",
-         "A flame zone (radius 150) stays under an enemy that was hit for 2 s: every second it deals magic damage equal to **100 / 150 / 200 / 250%** of intelligence."
-        ]
-       ]
-      },
-      {
-       "type": "note",
-       "text": "**Marci** ships in the data with two abilities but has no profession row, so she is not playable this season. The PA rune G215 \"Blade Fusion\" was removed — \"Blast\" (G219) replaced it."
-      }
-     ]
-    },
-    {
-     "key": "dk",
-     "title": "Dragon Knight",
-     "blocks": [
-      {
-       "type": "text",
-       "text": "**Dragon Knight** is the game's seventh profession and the only one set up exclusively in the **s3** rules (map `s3-1`). A melee strength hero: five profession tiers, his own talent tree `tree14` and special abilities unlocked by its nodes. The profession and the tree appeared in v1.488, v1.491 completed the set (three dragon elements, 11 abilities and 14 runes), and v1.500 added two more runes (G617, G618) and reworked \"Sweeping Strike\" and \"Dragon Charge\". In v1.502 ability 002 got its name \"Dragon Tail\" back, and all 14 runes G603–G616 received official Russian text (before that it was Chinese and the wiki kept its own translation). In v1.503 runes G601 and G602 were renamed (\"Multicast\" and \"Multibreath\"), and the G602 text describes a rework that has not shipped yet (see the table). In S3, runes G603 and G607 were removed, G619 \"Dragon Quake\" arrived, every rune gained tier IV, and G602, G609, G610, G615 and G618 were reworked."
-      },
-      {
-       "type": "table",
-       "head": [
-        "Profession tier",
-        "Hero level",
-        "Unlock",
-        "Stat growth"
-       ],
-       "rows": [
-        [
-         "Apprentice Dragon Knight (1)",
-         "5",
-         "[[item:item_2004|Warrior Notes (Tier 1)]] ×1",
-         "strength +0"
-        ],
-        [
-         "Elite Dragon Knight (2)",
-         "10",
-         "[[item:item_2011|Warrior Notes (Tier 2)]] ×3",
-         "strength +0.8, agility +0.2, intelligence +0.3"
-        ],
-        [
-         "Royal Dragon Knight (3)",
-         "15",
-         "[[item:item_2021|Warrior Notes (Tier 3)]] ×3",
-         "strength +1.3, agility +0.35, intelligence +0.25"
-        ],
-        [
-         "Templar Dragon Knight (4)",
-         "20",
-         "[[item:item_2031|Warrior Notes (Tier 4)]] ×3",
-         "strength +2, agility +0.5, intelligence +0.4"
-        ],
-        [
-         "Legendary Dragon Knight (5)",
-         "25",
-         "[[item:item_2041|Warrior Notes (Tier 5)]] ×3",
-         "strength +2.8, agility +0.7, intelligence +0.5"
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "Abilities are not granted by tiers: they are unlocked by nodes of the `tree14` tree (see \"Progression\" → \"Hero professions\" → Dragon Knight; each node has its own cost in gold and materials). The hero starts with three abilities: Q \"Breathe Fire\", W \"Enchanted Blade\" and D \"Dragon Charge\"; the rest (\"Dragon Form\" [R], alternatives for Q/W/E and the elemental passives) are unlocked in the tree."
+       "text": "**Q Ricochet** and **W Wandering Spirit** now scale on attack damage (650% and 350% instead of intelligence). With no other targets, Q rebounds to the same enemy for 50% damage without a basic attack and breaks destructibles. **E The Calling** — 150 → 225% intelligence."
       },
       {
        "type": "table",
        "head": [
         "Slot",
         "Ability",
-        "Type",
-        "CD · mana",
-        "What it does"
+        "What changed"
        ],
        "rows": [
         [
-         "Q",
-         "Breathe Fire (`dragon_knight_001`)",
-         "active · area",
-         "CD 13 s · mana 25",
-         "Breathes fire at the target point (range 950): 650% of attack damage as physical damage along the path (the same 650% in Dragon Form), triggers attack effects, knocks back and stuns for 0.3 s, slows by 25% for 4 s."
+         "Ultimate",
+         "010 Requiem Cannon",
+         "A tombstone railgun for 8 s: 1.2 s charge, 3 s beam, 450% intelligence every 0.25 s, 120 s cooldown. Replaces 007 Parting Shot."
         ],
         [
-         "Q",
-         "Dragon Tail (`dragon_knight_002`)",
-         "active · area · charges",
-         "CD 0.5 s · mana 25",
-         "Dragon Tail (called \"Sweeping Strike\" in v1.500, renamed back in v1.502) at the target point (radius 350, 90° cone): 800% of attack damage to enemies in the area. In Dragon Form: radius 550, 120° cone, the same 800% damage. Two charges, charge restore 6 s. Unlocked in place of \"Breathe Fire\"."
+         "Passive",
+         "009 Soul Debt",
+         "30% of magic damage dealt is stored as debt (up to 300% of attack damage); the next basic attack spends it for bonus magic damage."
         ],
         [
-         "W",
-         "Enchanted Blade (`dragon_knight_003`)",
-         "active · self",
-         "CD 25 s",
-         "For 7 s each attack costs 0.5% of current health and deals an extra 45% of attack damage as physical damage; each attack on the same target raises the bonus by 1% (switching targets resets it)."
-        ],
-        [
-         "W",
-         "Dragon's Majesty (`dragon_knight_004`)",
-         "active · self",
-         "CD 25 s · mana 30",
-         "7 s: movement speed −60%, armor and health regen doubled; each hit taken gives +5 armor and +20 health regen until the effect ends. Unlocked in place of \"Enchanted Blade\"."
-        ],
-        [
-         "E",
-         "Dragon's Roar (`dragon_knight_005`)",
-         "passive",
-         "—",
-         "Gives a base shield capacity of 10% of max health (the shield is filled when the ability is acquired). Each time you take damage, the shield is restored by 30% of the actual health lost; the shield never goes above its capacity."
-        ],
-        [
-         "E",
-         "Dragon's Wrath (`dragon_knight_006`)",
-         "passive",
-         "—",
-         "+5% attack and movement speed per 10% of health lost. Unlocked in place of \"Dragon's Roar\"."
-        ],
-        [
-         "R",
-         "Dragon Form (`dragon_knight_007`)",
-         "ultimate",
-         "CD 180 s · mana 50",
-         "Turns into a dragon of your element for 20 s: attack range +180, restores 35% health and refreshes Q/W/E/D/F. The element is set by the innate passive."
-        ],
-        [
-         "D",
-         "Dragon Charge (`dragon_knight_008`)",
-         "active · dash",
-         "CD 4 s · mana 10",
-         "Dashes to the target point up to 500 away (0.4 s) and restores 5% of max health; in Dragon Form the range is 600."
-        ],
-        [
-         "P",
-         "Red Dragon's Might (`dragon_knight_009`)",
-         "passive · fire element",
-         "—",
-         "Basic attacks (and every \"Breathe Fire\" hit) deal an extra 4% of max health as magic damage. Sets the hero's element to **fire**."
-        ],
-        [
-         "P",
-         "Frost Dragon's Breath (`dragon_knight_010`)",
-         "passive · ice element",
-         "—",
-         "For every 1 point of movement speed the target has lost to slows, you deal 1% more damage to it. Sets the hero's element to **ice**."
-        ],
-        [
-         "P",
-         "Poison Dragon's Fang (`dragon_knight_011`)",
-         "passive · poison element",
-         "—",
-         "The number of poison stacks you apply is doubled, and each stack deals an extra 5% of attack damage as magic damage per second (shared decay). Sets the hero's element to **poison**."
+         "Talents",
+         "T1608 / T1651 / T1681",
+         "Reworked: T1608/T1651 grant 009/008, T1681 grants 010."
         ]
        ]
+      },
+      {
+       "type": "text",
+       "text": "**Muerta's runes.** G643–G649 are seven new four-tier families; G620–G642 received proper icons and were retuned (see “Runes”)."
       },
       {
        "type": "note",
-       "text": "**Lethal damage.** While Dragon Form is active, a lethal hit does not kill: the form ends and the hero is left at 50% of max health. After such a save, \"Dormant Dragon Soul\" is applied for 60 seconds — while it lasts, Dragon Form no longer blocks lethal damage."
-      },
-      {
-       "type": "text",
-       "text": "Six abilities have **three versions: fire, ice and poison**. The element is set by one of three mutually exclusive innate passives (\"Red Dragon's Might\" / \"Frost Dragon's Breath\" / \"Poison Dragon's Fang\"): it also decides which dragon \"Dragon Form\" turns into (each element has its own model, color, icons and effects). Read the variants as additions to the base text:"
-      },
-      {
-       "type": "table",
-       "head": [
-        "Ability",
-        "Fire",
-        "Ice",
-        "Poison"
-       ],
-       "rows": [
-        [
-         "001 · Breathe Fire",
-         "Adds damage equal to 18% of max health and applies burn to targets.",
-         "Slow raised to 40%.",
-         "Applies 5 poison stacks on hit."
-        ],
-        [
-         "002 · Dragon Tail",
-         "Adds damage equal to 18% of max health and applies burn to enemies hit.",
-         "Freezes enemies hit for 1 s.",
-         "Applies 1 poison stack to enemies hit."
-        ],
-        [
-         "003 · Enchanted Blade",
-         "Extra damage per stack grows by another 5%, but the stacks reset if you do not attack for 4 s.",
-         "The target gets a chill effect equal to the current number of combo stacks. Each stack reduces movement and attack speed by 1%.",
-         "Each attack applies 1 poison stack."
-        ],
-        [
-         "004 · Dragon's Majesty",
-         "Every second deals physical damage equal to 3% of max health to enemies within 300.",
-         "For every 10% of max health lost, deals physical damage equal to 10% of max health to enemies within 400, applying freeze and vulnerability.",
-         "When taking damage from enemies, applies 1 poison stack to the attacker."
-        ],
-        [
-         "006 · Dragon's Wrath",
-         "For every 5% of max health lost, gives an extra 1% attack damage.",
-         "For every 5% of max health lost, gives an extra 1% total damage.",
-         "For every 5% of max health lost, gives an extra 1% lifesteal."
-        ],
-        [
-         "007 · Dragon Form",
-         "Health +30%, armor +10%, max barrier +10%; attacks deal 45% physical cleave damage.",
-         "Attack damage +30%, attack speed +10%, movement speed +10%; attacks apply a 1% movement and attack speed slow (up to 20 stacks). Duration: 5 s.",
-         "Universal crit chance +7.5%, crit damage +50%, extra damage +20%; attacks apply 1 poison stack and deal 10% more damage to poisoned targets."
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "**Runes** are profession items (type `gem`, s3 only); before v1.515 the game called them seals. There are seventeen families: G601, G602, G604–G616, G617, G618 and G619; each has four tiers — I/II/III/IV (600 / 1600 / 4000 / 9600 gold). S3 removed G603 \"Fire Swamp\" and G607 \"Frostflame\"; G602 became \"Summon Whelp\" and G618 \"Dragon's Might\"."
-      },
-      {
-       "type": "table",
-       "head": [
-        "Rune (tiers)",
-        "What it does"
-       ],
-       "rows": [
-        [
-         "[[item:item_G601|Rune: Multicast I]] ([[item:item_G601_2|II]], [[item:item_G601_3|III]], [[item:item_G601_4|IV]])",
-         "Each cast of \"Breathe Fire\" has a **30 / 40 / 50%** chance to breathe fire again at no resource cost."
-        ],
-        [
-         "[[item:item_G602|Rune: Summon Whelp I]] ([[item:item_G602_2|II]], [[item:item_G602_3|III]], [[item:item_G602_4|IV]])",
-         "Breathe Fire instead places a whelp at the target point: it breathes once at the nearest enemy within 700 for **50 / 100 / 120 / 150%** of Breathe Fire damage, then disappears; at most one whelp at a time."
-        ],
-        [
-         "[[item:item_G604|Rune: Frost Dragon's Breath I]] ([[item:item_G604_2|II]], [[item:item_G604_3|III]], [[item:item_G604_4|IV]])",
-         "On hit, Breathe Fire applies 1 / 2 / 3 Freeze stack(s). While frozen, each stack increases all damage taken by 15%. Freeze has a shared limit of 10 stacks."
-        ],
-        [
-         "[[item:item_G605|Rune: Absolute Zero I]] ([[item:item_G605_2|II]], [[item:item_G605_3|III]], [[item:item_G605_4|IV]])",
-         "If after Dragon Tail's damage the target's health drops below 4% / 6% / 8% of max, the target dies instantly."
-        ],
-        [
-         "[[item:item_G606|Rune: Giant Strength I]] ([[item:item_G606_2|II]], [[item:item_G606_3|III]], [[item:item_G606_4|IV]])",
-         "When Breathe Fire hits, its damage increases by 1% / 2% / 3% for every 1% of the target's missing max health."
-        ],
-        [
-         "[[item:item_G608|Rune: Ice Storm I]] ([[item:item_G608_2|II]], [[item:item_G608_3|III]], [[item:item_G608_4|IV]])",
-         "Before Dragon Tail hits, each Freeze stack on the target increases the ability's damage by 10% / 20% / 30% (up to 100%). / 150%). / 200%)."
-        ],
-        [
-         "[[item:item_G609|Rune: Paralyzing Potion I]] ([[item:item_G609_2|II]], [[item:item_G609_3|III]], [[item:item_G609_4|IV]])",
-         "Poison stacks on the target raise Dragon Tail damage by **3 / 4.5 / 6 / 7.5%** per stack (up to +120 / 180 / 240 / 300%). It does not affect freeze."
-        ],
-        [
-         "[[item:item_G610|Rune: Grievous Wounds I]] ([[item:item_G610_2|II]], [[item:item_G610_3|III]], [[item:item_G610_4|IV]])",
-         "An Enchanted Blade attack hit applies Grievous Wounds based on the current number of negative effect stacks on the target: each stack increases all damage taken by **1.2 / 1.8 / 2.5 / 3.3%** for 2 s (up to 40 stacks). Repeated hits recount the stacks and refresh the duration. Grievous Wounds itself is not counted in the total stacks."
-        ],
-        [
-         "[[item:item_G611|Rune: Indomitable I]] ([[item:item_G611_2|II]], [[item:item_G611_3|III]], [[item:item_G611_4|IV]])",
-         "When Enchanted Blade is cast, its duration increases by 1 / 2 / 3 s for every 10% of missing max health."
-        ],
-        [
-         "[[item:item_G612|Rune: Dragon Blood Reflux I]] ([[item:item_G612_2|II]], [[item:item_G612_3|III]], [[item:item_G612_4|IV]])",
-         "When Enchanted Blade's extra damage deals damage, restores 2% / 3% / 4% of max health and grants a barrier of 2% / 3% / 4% of max barrier. Does not raise the max barrier itself."
-        ],
-        [
-         "[[item:item_G613|Rune: Dragon's Roar I]] ([[item:item_G613_2|II]], [[item:item_G613_3|III]], [[item:item_G613_4|IV]])",
-         "Dragon's Roar base max barrier increases to 15% / 20% / 25% of max health. Taking damage still only restores the barrier without raising its max."
-        ],
-        [
-         "[[item:item_G614|Rune: Ancient Black Dragon I]] ([[item:item_G614_2|II]], [[item:item_G614_3|III]], [[item:item_G614_4|IV]])",
-         "Stats gained in Dragon Form increase by 50%, / 100%, / 150%, including the extra stats from Twin. Does not boost the abilities' extra effects."
-        ],
-        [
-         "[[item:item_G615|Rune: Eternity I]] ([[item:item_G615_2|II]], [[item:item_G615_3|III]], [[item:item_G615_4|IV]])",
-         "Dragon Form duration increases by **25 / 40 / 55 / 75%** (an extra 5 / 8 / 11 / 15 s on the base 20 s)."
-        ],
-        [
-         "[[item:item_G616|Rune: Twin I]] ([[item:item_G616_2|II]], [[item:item_G616_3|III]], [[item:item_G616_4|IV]])",
-         "Each time you turn into a dragon, you randomly get 30% / 60% / 90% of the stats of another dragon form until the transformation ends. The other form's model, attacks and ability effects are not carried over."
-        ],
-        [
-         "[[item:item_G617|Rune: Long Breath I]] ([[item:item_G617_2|II]], [[item:item_G617_3|III]], [[item:item_G617_4|IV]])",
-         "\"Breathe Fire\" becomes a 4 s channel: the hero does not move or attack, the breath no longer knocks back or stuns, and only \"Dragon Charge\" can interrupt it. Breaths: **I**: one every 2 s; **II**: one per second (one more per 500 strength, up to two per second); **III**: one per second, one more per 500 strength (up to three); **IV**: one more per 500 strength (up to four per second)."
-        ],
-        [
-         "[[item:item_G618|Rune: Dragon's Might I]] ([[item:item_G618_2|II]], [[item:item_G618_3|III]], [[item:item_G618_4|IV]])",
-         "\"Dragon Tail\" deals **×1.2 / 1.4 / 1.6 / 1.8** damage and gains +**3 / 6 / 10 / 12%** damage per 300 strength (cap +30 / 60 / 100 / 120%). The old stacking shield-bash mechanic is gone."
-        ],
-        [
-         "[[item:item_G619|Rune: Dragon Quake I]] ([[item:item_G619_2|II]], [[item:item_G619_3|III]], [[item:item_G619_4|IV]])",
-         "In dragon form, Dragon Tail triggers a quake around the hero: 6 pulses every 0.4 s, radius growing 350→500. The first pulse deals **31 / 33 / 35 / 37%** of Dragon Tail's damage (about 496 / 528 / 560 / 592% of attack damage in dragon form) as physical, each later pulse +10%. At most 2 quakes at once."
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "`tree14` nodes that unlock abilities (the other 80 nodes are pure stats):"
-      },
-      {
-       "type": "table",
-       "head": [
-        "Node",
-        "Unlocks",
-        "Cost"
-       ],
-       "rows": [
-        [
-         "[[talent:tree14/T1405|Red Dragon's Might [P]]]",
-         "Red Dragon's Might (`dragon_knight_009`)",
-         "[[item:item_2004|Warrior Notes (Tier 1)]] ×3 + [[item:item_M213|Cheese Block]] ×1 + 5000 gold"
-        ],
-        [
-         "[[talent:tree14/T1410|Dragon's Majesty [W]]]",
-         "Dragon's Majesty (`dragon_knight_004`)",
-         "[[item:item_2011|Warrior Notes (Tier 2)]] ×5 + [[item:item_M427|Shadowvine Ginseng]] ×3 + 10000 gold"
-        ],
-        [
-         "[[talent:tree14/T1416|Dragon's Roar [E]]]",
-         "Dragon's Roar (`dragon_knight_005`)",
-         "[[item:item_2021|Warrior Notes (Tier 3)]] ×5 + [[item:item_M400|Ethereal Substance]] ×1 + 50000 gold"
-        ],
-        [
-         "[[talent:tree14/T1418|Dragon Tail [Q]]]",
-         "Dragon Tail (`dragon_knight_002`)",
-         "[[item:item_2004|Warrior Notes (Tier 1)]] ×5 + [[item:item_M325|Wildbison Horn]] ×1 + 3000 gold"
-        ],
-        [
-         "[[talent:tree14/T1422|Dragon Form [R]]]",
-         "Dragon Form (`dragon_knight_007`)",
-         "[[item:item_2021|Warrior Notes (Tier 3)]] ×5 + [[item:item_M509|Primordial Crystal]] ×1 + 150000 gold"
-        ],
-        [
-         "[[talent:tree14/T1433|Dragon's Wrath [E]]]",
-         "Dragon's Wrath (`dragon_knight_006`)",
-         "[[item:item_2041|Warrior Notes (Tier 5)]] ×5 + [[item:item_M517|Source Crystal]] ×10 + 200000 gold"
-        ],
-        [
-         "[[talent:tree14/T1434|Poison Dragon's Fang [P]]]",
-         "Poison Dragon's Fang (`dragon_knight_011`)",
-         "[[item:item_2021|Warrior Notes (Tier 3)]] ×5 + [[item:item_M518|Frozen Core]] ×1 + 50000 gold"
-        ],
-        [
-         "[[talent:tree14/T1436|Frost Dragon's Breath [P]]]",
-         "Frost Dragon's Breath (`dragon_knight_010`)",
-         "[[item:item_2021|Warrior Notes (Tier 3)]] ×3 + [[item:item_M405|Destruction Shard]] ×1 + 50000 gold"
-        ]
-       ]
-      },
-      {
-       "type": "note",
-       "text": "`tree14` has 88 nodes in total; the full tree is under \"Progression\" → \"Hero professions\" → Dragon Knight. The profession's starting gear is cosmetic: \"Dragon Knight's Starting Weapon/Helmet/Armor/Shield/Skirt\" (`item_S487`–`item_S491`). The hero's base stats: strength 4 (+2 per level), agility 2 (+1.5), intelligence 2 (+1), 100 health, 100 mana, 4 damage, 1 armor, 250 movement speed, attack range 200."
+       "text": "Official Russian/English text for all of Muerta's abilities and runes arrived in v1.534."
       }
      ]
     },
     {
      "key": "equipment",
-     "title": "Equipment",
+     "title": "Gear",
      "blocks": [
       {
        "type": "text",
-       "text": "**Two new gear sets.** The \"dragon\" set — 12 items 0659–0670 (level 8, quality 5; \"Dragon Fang\" 0670 is quality 6) with Ancestral versions 0888–0899. The \"lava\" set — 12 items 0671–0682 (quality 2–4)."
+       "text": "**15 new items 0683–0697** (levels 3–9, quality 4–6), **7 ancestors 0900–0906** and **7 stones** s_0689/s_0691/s_0693–s_0697. Everything is S4-only; the new items have no drop or recipe entries in the pak."
       },
       {
        "type": "table",
        "head": [
-        "Dragon set",
-        "Effect"
+        "ID",
+        "Item",
+        "Lvl",
+        "What it does"
        ],
        "rows": [
         [
-         "[[item:item_0659|Scorchscale Pack]]",
-         "Attacks apply Burn and Scorch Mark; damage grows against burning targets."
+         "0683",
+         "Echoing Flywheel",
+         "3",
+         "35% on attack: a wheel flies 700 and returns; 250% intelligence as magic per pass, 3 s cooldown."
         ],
         [
-         "[[item:item_0660|Frostcrystal Satchel]]",
-         "Healing restores extra health from max mana; spell damage grants a shield and heal."
+         "0684",
+         "Lava Plow",
+         "3",
+         "A charge per 1200 distance (up to 2); an attack spends it: an 800 line for 300% AD physical."
         ],
         [
-         "[[item:item_0661|Venomdrinker's Pack]]",
-         "The wearer is permanently poisoned; self-poison adds damage, the active empowers poisons."
+         "0685",
+         "Oilburst Gauntlets",
+         "6",
+         "30% on attack: 2 poison stacks; burning a poisoned target triggers an oil burst, 300 area, 300% of all stats as magic, at most once per second."
         ],
         [
-         "[[item:item_0662|Spirit Dragon Cuirass]]",
-         "Below 35% health, attacks heal for 4% of max health."
+         "0686",
+         "Magnetic Storm Coil",
+         "8",
+         "Every 8 s pulls non-bosses within 600; after 0.5 s lightning falls for 600% of all stats, +10% per pulled enemy (up to +100%)."
         ],
         [
-         "[[item:item_0663|Bloodforged Flask]]",
-         "Each potion effect on you: +5% final damage and regeneration; the active drinks potions."
+         "0687",
+         "Hive Armor Plates",
+         "8",
+         "6 plates, +1 every 3 s; a hit above 3% max HP breaks a plate: block up to 15% max HP and reflect 50% max HP physical."
         ],
         [
-         "[[item:item_0664|Earth Dragon Plate]]",
-         "Active spends health for a shield; the bigger the shield, the stronger the forging."
+         "0688",
+         "Mine Bulwark",
+         "6",
+         "+300 energy shield, +12 armor, +200 HP."
         ],
         [
-         "[[item:item_0665|Wind Dragon Talons]]",
-         "Attacks deal extra damage from the target's max health; a chance for a heavy strike."
+         "0689",
+         "Crag Echo",
+         "5",
+         "A shield absorbed damage — a counter for 60% of the absorbed amount (cap 100% AD) to up to 4 targets, 4 s cooldown."
         ],
         [
-         "[[item:item_0666|Dice of Fate]]",
-         "Evasion grows every second (up to +50%) and halves on each dodge."
+         "0690",
+         "Forest Dew",
+         "6",
+         "+300 HP, +1% regen, +10% base magic resistance."
         ],
         [
-         "[[item:item_0667|Flame Dragon Longblade]]",
-         "Repeated hits on one target stack +8% damage against it (up to 50)."
+         "0691",
+         "Duskroot Siphon",
+         "5",
+         "After its own DOT heals 10% of the damage dealt (cap 2% max HP), 2 s cooldown."
         ],
         [
-         "[[item:item_0668|Beastmaw Ring]]",
-         "Active: spends 90% current health for +150% attack damage for 10 s."
+         "0692",
+         "Shadow Step Mark",
+         "6",
+         "+8% MS, +25 agility, +25 AS."
         ],
         [
-         "[[item:item_0669|Overload Capacitor]]",
-         "Above 60% health: +30% magic damage; below: crit chance ×2."
+         "0693",
+         "Gleam Edge",
+         "3",
+         "After a non-item ability, the next attack within 4 s deals +200% AD as magic, 5 s cooldown."
         ],
         [
-         "[[item:item_0670|Dragon Fang]]",
-         "After an active ability: +10% final damage, 25% chance for another +10% (up to 60%)."
-        ]
-       ]
-      },
-      {
-       "type": "table",
-       "head": [
-        "Lava set",
-        "Effect"
-       ],
-       "rows": [
-        [
-         "[[item:item_0671|Scorchmark Talisman]]",
-         "—"
+         "0694",
+         "Hunter's Chain",
+         "3",
+         "Kill: +3% max mana and the next charge-based ability spends no charge, 5 s cooldown."
         ],
         [
-         "[[item:item_0672|Blazeheart Ring]]",
-         "—"
+         "0695",
+         "Blade of Essence",
+         "5",
+         "+60% of agility as attack damage."
         ],
         [
-         "[[item:item_0673|Obsidian Heartstone]]",
-         "—"
+         "0696",
+         "Hourglass of Lingering Time",
+         "7",
+         "While a long ability is active: +5% spell amp/s (cap 35%, reset after 6 s); +10% duration."
         ],
         [
-         "[[item:item_0674|Moltenfire Orb]]",
-         "—"
-        ],
-        [
-         "[[item:item_0675|Obsidian Dagger]]",
-         "Basic-attack crits apply Burn for 1 s (10 s cooldown)."
-        ],
-        [
-         "[[item:item_0676|Searmark Ring]]",
-         "15% chance: 20% slow and Burn if the target is not burning (10 s cooldown)."
-        ],
-        [
-         "[[item:item_0677|Lava Plate]]",
-         "Every second: pure damage in a 350 radius, 2.5% of the owner's max health."
-        ],
-        [
-         "[[item:item_0678|Flameforged Band]]",
-         "—"
-        ],
-        [
-         "[[item:item_0679|Meltcorrode Blade]]",
-         "Attacks reduce physical armor by 1 (up to 10, 5 s)."
-        ],
-        [
-         "[[item:item_0680|Scorchscale Gauntlets]]",
-         "+10% damage to burning enemies (Burn itself excluded)."
-        ],
-        [
-         "[[item:item_0681|Crystal of the Molten Abyss]]",
-         "—"
-        ],
-        [
-         "[[item:item_0682|Dragon Lair Pack]]",
-         "Storage: 3000 gold."
+         "0697",
+         "Crystal of Essence",
+         "7",
+         "Per 300 agility: 10% of physical crit becomes magic crit, cap 100%."
         ]
        ]
       },
       {
        "type": "text",
-       "text": "**Recipes and materials.** The new items come from recipes 1659–1669 (dragon set) and 1674, 1678–1681 (lava set); material recipes are 1M345 and 1M346. Crafting materials: [[item:item_M341|Molten Obsidian]], [[item:item_M342|Scorchscale]], [[item:item_M343|Molten Core]], [[item:item_M344|Soul of the Molten Abyss]], [[item:item_M345|Molten Ingot]], [[item:item_M346|Scorchscale Leather]]."
+       "text": "**Ancestors 0900–0906** are upgraded versions of 0694–0697 and 0689/0691/0693 (level 9, quality 5–6): bigger numbers, same mechanics. Stones s_0689/s_0691/s_0693–s_0697 go into an item and provide its socket effect; the calculator's stone editor already understands the `upgradesFrom`/`produces` links."
       },
       {
-       "type": "text",
-       "text": "**Mushrooms and scales.** [[item:item_M556|Magma Mushroom]], [[item:item_M557|Dragon's Reverse Scale]], [[item:item_M558|Venom Mushroom]] and [[item:item_M559|Ice Mushroom]] are season materials (the magma mushroom is gathered in M025). Each dragon item has its own fate stone s_0659–s_0670."
-      },
-      {
-       "type": "text",
-       "text": "**Loadout presets.** Since v1.522 the second and third preset pages can be bought from the preset page itself: 480 C Tickets, at most two purchases. The page entitlement is shared by every profession of the S3 character, while each profession keeps its own presets. In the shop the purchase is item #37 (“职业预设槽位”)."
+       "type": "note",
+       "text": "The new items are not in the old drop pools; check their source in game. Numbers on the item cards come from the roll, not fixed."
       }
      ]
     },
@@ -4217,538 +3821,56 @@
      "blocks": [
       {
        "type": "text",
-       "text": "The S3 patch changes **95 existing items and runes**. The new dragon and lava sets (0659–0682) are new records, not overrides, so they are not in this list. Below are all S3 overrides in the data, by category; Ancestral items are separate rows, and an item whose value and level/recipe both changed appears in two tables."
+       "text": "**The S4 patch changes 92 rune records, G620–G642**: icons, 68 gem tags, levels (48), quality/cost for G633 and the effects of seven families. S1–S3 gear is unchanged."
       },
       {
        "type": "text",
-       "text": "**Values and passives**"
+       "text": "**What exactly changed in the effects:**"
       },
       {
        "type": "table",
        "head": [
-        "Item",
+        "Rune",
         "What changed"
        ],
        "rows": [
         [
-         "[[item:item_0232|★Blade of Fleeting Shadow]]",
-         "chain cannot crit: — → 1"
+         "G621",
+         "100/150/200/300% → 50/90/130/200%."
         ],
         [
-         "[[item:item_0700|Afterimage Sash]]",
-         "evasion threshold, %: 70 → 35; level: 7 → 6; recipe: [[item:item_0452|Mystic Crest]] ×1, [[item:item_0450|Mystic Blade]] ×1, [[item:item_M428|Abyssal Leather]] ×5, [[item:item_M322|Mystic Essence]] ×3 → [[item:item_0436|Eye of the Void]] ×1, [[item:item_0434|Void Blade]] ×1, [[item:item_M426|Fel Leather]] ×5, [[item:item_M335|Starry Solvent]] ×3"
+         "G622",
+         "8/12/16/20% → 4/6/8/10%."
         ],
         [
-         "[[item:item_0866|Ancestral: Ashen Codex]]",
-         "debuff duration, %: 208 → 33"
+         "G627",
+         "6/9/12/15% → 12/18/24/30%."
         ],
         [
-         "[[item:item_0882|Ancestral: Blade of Essence]]",
-         "agility to damage, %: 130 → 65"
+         "G629",
+         "angle → offset 200; damage 55–100%."
         ],
         [
-         "[[item:item_0770|Ancestral: Blazing Fury Axe]]",
-         "max damage bonus, %: 50 → 40"
+         "G633",
+         "Levels 3/4/5 → 2/3/4; costs 600/1600/4000 → 200/600/1600."
         ],
         [
-         "[[item:item_0884|Ancestral: Crystal of Essence]]",
-         "crit conversion cap, %: 100 → 120"
+         "G637",
+         "2–5% → 5–8%."
         ],
         [
-         "[[item:item_0710|Ancestral: Dandelion Amulet]]",
-         "poison damage reduction, %: 99 → 58"
+         "G638",
+         "150–400% → 300–800%."
         ],
         [
-         "[[item:item_0874|Ancestral: Demon Sword]]",
-         "chain cannot crit: — → 1"
-        ],
-        [
-         "[[item:item_0774|Ancestral: Divine Rapier]]",
-         "chain cannot crit: — → 1"
-        ],
-        [
-         "[[item:item_0869|Ancestral: Eye of Judgment]]",
-         "damage per debuff, %: 8 → 6; count debuff kinds: — → 1"
-        ],
-        [
-         "[[item:item_0883|Ancestral: Hourglass of Lingering Time]]",
-         "extended whitelist: — → 1"
-        ],
-        [
-         "[[item:item_0766|Ancestral: Lionheart Crown]]",
-         "armor bonus cap: 50 → —"
-        ],
-        [
-         "[[item:item_0853|Ancestral: Monkey King Bar]]",
-         "max armor stacks: 30 → 20"
-        ],
-        [
-         "[[item:item_0797|Ancestral: Shadow Dancer's Sash]]",
-         "evasion threshold, %: 50 → 35"
-        ],
-        [
-         "[[item:item_0849|Ancestral: Staff of Helheim]]",
-         "stacks per crit: — → 2"
-        ],
-        [
-         "[[item:item_0840|Ancestral: Stygian Spike]]",
-         "agility damage, %: 260 → 175"
-        ],
-        [
-         "[[item:item_0764|Ancestral: Swift Shadow Gloves]]",
-         "agility damage, %: 1000 → 1800; distance per stack: 800 → 400"
-        ],
-        [
-         "[[item:item_0842|Ancestral: Thor's Wrath]]",
-         "storm max hits: 10 → —"
-        ],
-        [
-         "[[item:item_0831|Ancestral: Witch Blade]]",
-         "magic resistance reduction, %: 12 → 6"
-        ],
-        [
-         "[[item:item_0655|Blade of Essence]]",
-         "agility to damage, %: 100 → 50"
-        ],
-        [
-         "[[item:item_0550|Blazing Fury Axe]]",
-         "max damage bonus, %: 50 → 40"
-        ],
-        [
-         "[[item:item_0658|Crystal of Essence]]",
-         "crit conversion cap, %: 100 → 120"
-        ],
-        [
-         "[[item:item_0282|Dandelion Amulet]]",
-         "poison damage reduction, %: 99 → 45"
-        ],
-        [
-         "[[item:item_0648|Demon Sword]]",
-         "chain cannot crit: — → 1"
-        ],
-        [
-         "[[item:item_0218|Divine Rapier]]",
-         "chain cannot crit: — → 1"
-        ],
-        [
-         "[[item:item_0581|Eye of Judgment]]",
-         "damage per debuff, %: 8 → 6; count debuff kinds: — → 1"
-        ],
-        [
-         "[[item:item_0323|Focus Bow]]",
-         "extra targets: 2 → 1.22"
-        ],
-        [
-         "[[item:item_0656|Hourglass of Lingering Time]]",
-         "extended whitelist: — → 1"
-        ],
-        [
-         "[[item:item_0345|Lightning Scepter]]",
-         "intelligence damage, %: 120 → 170; trigger chance, %: 30 → 60"
-        ],
-        [
-         "[[item:item_0527|Lionheart Crown]]",
-         "armor bonus cap: 50 → —"
-        ],
-        [
-         "[[item:item_M541|Mana Coin]]",
-         "coin exchange: 1 → 10"
-        ],
-        [
-         "[[item:item_0217|Monkey King Bar]]",
-         "max armor stacks: 30 → 20"
-        ],
-        [
-         "[[item:item_0599|Shadow Dancer's Sash]]",
-         "evasion threshold, %: 50 → 35; level: 7 → 6; recipe: [[item:item_0700|Afterimage Sash]] ×1, [[item:item_0452|Mystic Crest]] ×1, [[item:item_M428|Abyssal Leather]] ×10, [[item:item_M536|Abyssal Crystal]] ×3 → [[item:item_0700|Afterimage Sash]] ×1, [[item:item_0454|Iridescent Blade]] ×1, [[item:item_M426|Fel Leather]] ×10, [[item:item_M529|Demon Heart]] ×1"
-        ],
-        [
-         "[[item:item_0505|Staff of Helheim]]",
-         "stacks per crit: — → 2"
-        ],
-        [
-         "[[item:item_0453|Stygian Spike]]",
-         "agility damage, %: 180 → 120"
-        ],
-        [
-         "[[item:item_0523|Swift Shadow Gloves]]",
-         "agility damage, %: 1000 → 1800; distance per stack: 800 → 400"
-        ],
-        [
-         "[[item:item_0468|Thor's Wrath]]",
-         "storm max hits: 10 → —"
-        ],
-        [
-         "[[item:item_0209|Witch Blade]]",
-         "magic resistance reduction, %: 8 → 4"
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "**Cooldowns**"
-      },
-      {
-       "type": "table",
-       "head": [
-        "Item",
-        "What changed"
-       ],
-       "rows": [
-        [
-         "[[item:item_H0017|Anchor Slam]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0018|Anchor Slam]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0013|Astral Path]]",
-         "CD: 500 → 525"
-        ],
-        [
-         "[[item:item_H0003|Boulder Finale]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0004|Boulder Finale]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0011|Leaping Cleave]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0012|Leaping Cleave]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0009|Leaping Slam]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0010|Leaping Slam]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0025|Multi-Staff Strike]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0026|Multi-Staff Strike]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0021|Predator's Blade]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0022|Predator's Blade]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0015|Radiant Strike]]",
-         "CD: 500 → 525"
-        ],
-        [
-         "[[item:item_H0007|Roar]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0008|Roar]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0027|Shadow Hunt]]",
-         "CD: 500 → 325"
-        ],
-        [
-         "[[item:item_H0028|Shadow Hunt]]",
-         "CD: 500 → 300"
-        ],
-        [
-         "[[item:item_H0029|Sonic Wave of Agony]]",
-         "CD: 500 → 525"
-        ],
-        [
-         "[[item:item_H0019|Storm Blink]]",
-         "CD: 500 → 325"
-        ],
-        [
-         "[[item:item_H0020|Storm Blink]]",
-         "CD: 500 → 300"
-        ],
-        [
-         "[[item:item_H0005|Tidal Wave]]",
-         "CD: 500 → 525"
-        ],
-        [
-         "[[item:item_H0023|Void Domain]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0024|Void Domain]]",
-         "CD: 500 → 400"
-        ],
-        [
-         "[[item:item_H0001|Waterfowl Dance]]",
-         "CD: 500 → 425"
-        ],
-        [
-         "[[item:item_H0002|Waterfowl Dance]]",
-         "CD: 500 → 400"
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "**Runes**"
-      },
-      {
-       "type": "table",
-       "head": [
-        "Item",
-        "What changed"
-       ],
-       "rows": [
-        [
-         "[[item:item_G518|Rune: Ancestral Astral Step I]]",
-         "effect void_spirit_004_flurry_multiplier=1.5; effect void_spirit_004_flurry_side_cap_pct=100"
-        ],
-        [
-         "[[item:item_G518_2|Rune: Ancestral Astral Step II]]",
-         "effect void_spirit_004_flurry_multiplier=2.25; effect void_spirit_004_flurry_side_cap_pct=100"
-        ],
-        [
-         "[[item:item_G518_3|Rune: Ancestral Astral Step III]]",
-         "effect void_spirit_004_flurry_multiplier=3; effect void_spirit_004_flurry_side_cap_pct=100"
-        ],
-        [
-         "[[item:item_G413|Rune: Downpour I]]",
-         "change tag_gem_cooldown: -6 → -8; change tag_gem_damage: 10 → 20; change tag_gem_mana_cost: 50 → 75; effect drow_010_bonus_waves=4; effect drow_010_rain_rate_bonus_pct=75; level: 3 → 4; quality: 3 → 4; price: 600 → 1600"
-        ],
-        [
-         "[[item:item_G413_2|Rune: Downpour II]]",
-         "change tag_gem_cooldown: -8 → -9; change tag_gem_damage: 20 → 30; change tag_gem_mana_cost: 75 → 90; effect drow_010_bonus_waves=6; effect drow_010_rain_extra_hits_per_wave=1; effect drow_010_rain_rate_bonus_pct=100; level: 4 → 5; quality: 4 → 5; price: 1600 → 4000"
-        ],
-        [
-         "[[item:item_G413_3|Rune: Downpour III]]",
-         "effect drow_010_bonus_waves=8; effect drow_010_rain_extra_hits_per_wave=2; effect drow_010_rain_rate_bonus_pct=150; level: 5 → 6; quality: 5 → 6; price: 4000 → 9600"
-        ],
-        [
-         "[[item:item_G507|Rune: Dual Realm Shift I]]",
-         "change tag_gem_charge_count: 1 → —; change tag_gem_charge_restore_time: -10 → —; change tag_gem_cooldown: — → -5; effect void_spirit_001_dual_shift_damage_pct=300; effect void_spirit_001_dual_shift_damage_tagged=1"
-        ],
-        [
-         "[[item:item_G507_2|Rune: Dual Realm Shift II]]",
-         "change tag_gem_charge_count: 1 → —; change tag_gem_charge_restore_time: -20 → —; change tag_gem_cooldown: — → -8; effect void_spirit_001_dual_shift_damage_pct=500; effect void_spirit_001_dual_shift_damage_tagged=1"
-        ],
-        [
-         "[[item:item_G507_3|Rune: Dual Realm Shift III]]",
-         "change tag_gem_charge_count: 1 → —; change tag_gem_charge_restore_time: -30 → —; change tag_gem_cooldown: — → -12; effect void_spirit_001_dual_shift_damage_pct=700; effect void_spirit_001_dual_shift_damage_tagged=1"
-        ],
-        [
-         "[[item:item_G407|Rune: Frost Plume I]]",
-         "effect drow_005_feather_damage_pct=20"
-        ],
-        [
-         "[[item:item_G407_2|Rune: Frost Plume II]]",
-         "effect drow_005_feather_damage_pct=30"
-        ],
-        [
-         "[[item:item_G407_3|Rune: Frost Plume III]]",
-         "effect drow_005_feather_damage_pct=40"
-        ],
-        [
-         "[[item:item_G500|Rune: Shadow Puppet I]]",
-         "effect void_spirit_001_puppet_damage_pct=10; effect void_spirit_001_puppet_duration=6; effect void_spirit_001_shadow_puppet=1"
-        ],
-        [
-         "[[item:item_G500_2|Rune: Shadow Puppet II]]",
-         "effect void_spirit_001_puppet_damage_pct=20; effect void_spirit_001_puppet_duration=8; effect void_spirit_001_shadow_puppet=1"
-        ],
-        [
-         "[[item:item_G500_3|Rune: Shadow Puppet III]]",
-         "effect void_spirit_001_puppet_damage_pct=30; effect void_spirit_001_puppet_duration=10; effect void_spirit_001_shadow_puppet=1"
-        ],
-        [
-         "[[item:item_G508|Rune: Shadow Refraction I]]",
-         "effect void_spirit_001_chase_duration=6; effect void_spirit_001_chase_max_stacks=10; effect void_spirit_001_chase_multiplicative=1; effect void_spirit_001_chase_pct_per_stack=8"
-        ],
-        [
-         "[[item:item_G508_2|Rune: Shadow Refraction II]]",
-         "effect void_spirit_001_chase_duration=6; effect void_spirit_001_chase_max_stacks=10; effect void_spirit_001_chase_multiplicative=1; effect void_spirit_001_chase_pct_per_stack=10"
-        ],
-        [
-         "[[item:item_G508_3|Rune: Shadow Refraction III]]",
-         "effect void_spirit_001_chase_duration=6; effect void_spirit_001_chase_max_stacks=10; effect void_spirit_001_chase_multiplicative=1; effect void_spirit_001_chase_pct_per_stack=12"
-        ],
-        [
-         "[[item:item_G501|Rune: Split Shadows I]]",
-         "change tag_gem_charge_restore_time: 25 → —"
-        ],
-        [
-         "[[item:item_G501_2|Rune: Split Shadows II]]",
-         "change tag_gem_charge_restore_time: 20 → —"
-        ],
-        [
-         "[[item:item_G406|Rune: Swift String I]]",
-         "effect drow_005_swift_agi_amp_cap_pct=150; effect drow_005_swift_agi_amp_pct=5; effect drow_005_swift_max_bonus_waves=2"
-        ],
-        [
-         "[[item:item_G406_2|Rune: Swift String II]]",
-         "effect drow_005_swift_agi_amp_cap_pct=180; effect drow_005_swift_agi_amp_pct=6; effect drow_005_swift_max_bonus_waves=4"
-        ],
-        [
-         "[[item:item_G406_3|Rune: Swift String III]]",
-         "effect drow_005_swift_agi_amp_cap_pct=210; effect drow_005_swift_agi_amp_pct=7; effect drow_005_swift_max_bonus_waves=6"
-        ],
-        [
-         "[[item:item_G410|Rune: Unified Volley I]]",
-         "change tag_gem_cooldown: -6 → -8; change tag_gem_damage: 10 → 20; change tag_gem_mana_cost: 20 → 30; effect drow_005_volley_arrow_merge_reduction=1; effect drow_005_volley_damage_pct=240; effect drow_005_volley_merge_floor=1; effect drow_005_volley_wave_merge_reduction=1; level: 3 → 4; quality: 3 → 4; price: 600 → 1600"
-        ],
-        [
-         "[[item:item_G410_2|Rune: Unified Volley II]]",
-         "change tag_gem_cooldown: -8 → -9; change tag_gem_damage: 20 → 30; change tag_gem_mana_cost: 30 → 35; effect drow_005_volley_arrow_merge_reduction=2; effect drow_005_volley_damage_pct=270; effect drow_005_volley_merge_floor=1; effect drow_005_volley_wave_merge_reduction=1; level: 4 → 5; quality: 4 → 5; price: 1600 → 4000"
-        ],
-        [
-         "[[item:item_G410_3|Rune: Unified Volley III]]",
-         "effect drow_005_volley_arrow_merge_reduction=2; effect drow_005_volley_damage_pct=300; effect drow_005_volley_merge_floor=1; effect drow_005_volley_wave_merge_reduction=2; level: 5 → 6; quality: 5 → 6; price: 4000 → 9600"
-        ],
-        [
-         "[[item:item_G514|Rune: Void Depletion I]]",
-         "change tag_gem_damage: — → 10; change tag_gem_mana_cost: — → 80; effect void_spirit_009_cast_burst_int_damage_pct=500; effect void_spirit_009_cast_burst_max_count=12; effect void_spirit_009_cast_burst_trigger_count=12"
-        ],
-        [
-         "[[item:item_G514_2|Rune: Void Depletion II]]",
-         "change tag_gem_damage: — → 20; change tag_gem_mana_cost: — → 110; effect void_spirit_009_cast_burst_int_damage_pct=750; effect void_spirit_009_cast_burst_max_count=10; effect void_spirit_009_cast_burst_trigger_count=10"
-        ],
-        [
-         "[[item:item_G514_3|Rune: Void Depletion III]]",
-         "change tag_gem_damage: — → 40; change tag_gem_mana_cost: — → 150; effect void_spirit_009_cast_burst_int_damage_pct=1000; effect void_spirit_009_cast_burst_max_count=8; effect void_spirit_009_cast_burst_trigger_count=8"
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "**Level, quality, price, recipe**"
-      },
-      {
-       "type": "table",
-       "head": [
-        "Item",
-        "What changed"
-       ],
-       "rows": [
-        [
-         "[[item:item_0700|Afterimage Sash]]",
-         "evasion threshold, %: 70 → 35; level: 7 → 6; recipe: [[item:item_0452|Mystic Crest]] ×1, [[item:item_0450|Mystic Blade]] ×1, [[item:item_M428|Abyssal Leather]] ×5, [[item:item_M322|Mystic Essence]] ×3 → [[item:item_0436|Eye of the Void]] ×1, [[item:item_0434|Void Blade]] ×1, [[item:item_M426|Fel Leather]] ×5, [[item:item_M335|Starry Solvent]] ×3"
-        ],
-        [
-         "[[item:item_1700|Recipe: Afterimage Sash]]",
-         "level: 7 → 6"
-        ],
-        [
-         "[[item:item_1599|Recipe: Shadow Dancer's Sash]]",
-         "level: 7 → 6"
-        ],
-        [
-         "[[item:item_G413|Rune: Downpour I]]",
-         "change tag_gem_cooldown: -6 → -8; change tag_gem_damage: 10 → 20; change tag_gem_mana_cost: 50 → 75; effect drow_010_bonus_waves=4; effect drow_010_rain_rate_bonus_pct=75; level: 3 → 4; quality: 3 → 4; price: 600 → 1600"
-        ],
-        [
-         "[[item:item_G413_2|Rune: Downpour II]]",
-         "change tag_gem_cooldown: -8 → -9; change tag_gem_damage: 20 → 30; change tag_gem_mana_cost: 75 → 90; effect drow_010_bonus_waves=6; effect drow_010_rain_extra_hits_per_wave=1; effect drow_010_rain_rate_bonus_pct=100; level: 4 → 5; quality: 4 → 5; price: 1600 → 4000"
-        ],
-        [
-         "[[item:item_G413_3|Rune: Downpour III]]",
-         "effect drow_010_bonus_waves=8; effect drow_010_rain_extra_hits_per_wave=2; effect drow_010_rain_rate_bonus_pct=150; level: 5 → 6; quality: 5 → 6; price: 4000 → 9600"
-        ],
-        [
-         "[[item:item_G410|Rune: Unified Volley I]]",
-         "change tag_gem_cooldown: -6 → -8; change tag_gem_damage: 10 → 20; change tag_gem_mana_cost: 20 → 30; effect drow_005_volley_arrow_merge_reduction=1; effect drow_005_volley_damage_pct=240; effect drow_005_volley_merge_floor=1; effect drow_005_volley_wave_merge_reduction=1; level: 3 → 4; quality: 3 → 4; price: 600 → 1600"
-        ],
-        [
-         "[[item:item_G410_2|Rune: Unified Volley II]]",
-         "change tag_gem_cooldown: -8 → -9; change tag_gem_damage: 20 → 30; change tag_gem_mana_cost: 30 → 35; effect drow_005_volley_arrow_merge_reduction=2; effect drow_005_volley_damage_pct=270; effect drow_005_volley_merge_floor=1; effect drow_005_volley_wave_merge_reduction=1; level: 4 → 5; quality: 4 → 5; price: 1600 → 4000"
-        ],
-        [
-         "[[item:item_G410_3|Rune: Unified Volley III]]",
-         "effect drow_005_volley_arrow_merge_reduction=2; effect drow_005_volley_damage_pct=300; effect drow_005_volley_merge_floor=1; effect drow_005_volley_wave_merge_reduction=2; level: 5 → 6; quality: 5 → 6; price: 4000 → 9600"
-        ],
-        [
-         "[[item:item_0599|Shadow Dancer's Sash]]",
-         "evasion threshold, %: 50 → 35; level: 7 → 6; recipe: [[item:item_0700|Afterimage Sash]] ×1, [[item:item_0452|Mystic Crest]] ×1, [[item:item_M428|Abyssal Leather]] ×10, [[item:item_M536|Abyssal Crystal]] ×3 → [[item:item_0700|Afterimage Sash]] ×1, [[item:item_0454|Iridescent Blade]] ×1, [[item:item_M426|Fel Leather]] ×10, [[item:item_M529|Demon Heart]] ×1"
+         "G620–G642 (the rest)",
+         "New `rune_muerta_*` icons, retuned levels/quality/cost, 68 gem tags; official RU/EN text."
         ]
        ]
       },
       {
        "type": "note",
-       "text": "Stat keys are left as they are in the game data — that is what `items-extra.json` is keyed by. The new dragon and lava items are not here: they have no override, they were simply added in S3."
-      },
-      {
-       "type": "text",
-       "text": "**[[item:item_0670|Dragon Fang]] (0670) in v1.522.** Every D-slot ability — the professions’ dashes and mobility skills (`axe_004`, `cm_005`, `void_spirit_004`, `drow_004`, `lina_004`, `pa_004`, `marci_004`, `dragon_knight_008`) — is now excluded from its stacking, not just `ak_hero_dash`. The item’s text (“except Dash”) did not change; the game simply started matching it."
-      }
-     ]
-    },
-    {
-     "key": "items",
-     "title": "Items",
-     "blocks": [
-      {
-       "type": "text",
-       "text": "**Eight new potions** P058–P065:"
-      },
-      {
-       "type": "table",
-       "head": [
-        "Potion",
-        "What it does"
-       ],
-       "rows": [
-        [
-         "[[item:item_P058|Wrath Potion]]",
-         "30 s: lose 5% max health per second, +35% physical and magic damage (doubled below 50% health)."
-        ],
-        [
-         "[[item:item_P059|Venom Potion]]",
-         "Poison fog (r300): 1 poison stack per second to everyone including you, 60 s."
-        ],
-        [
-         "[[item:item_P060|Dragonblood Potion]]",
-         "Per 1% missing health: +0.5% healing received, 180 s."
-        ],
-        [
-         "[[item:item_P061|Cooling Potion]]",
-         "1% health per second, removes Burn and grants Burn immunity for 180 s."
-        ],
-        [
-         "[[item:item_P062|Elder Dragon's Blood]]",
-         "+15% all attributes for 180 s."
-        ],
-        [
-         "[[item:item_P063|Poison Dragon's Blood]]",
-         "Doubles the poison stacks you apply, 180 s."
-        ],
-        [
-         "[[item:item_P064|Fire Dragon's Blood]]",
-         "+10% omni crit chance and +55% crit damage for 180 s."
-        ],
-        [
-         "[[item:item_P065|Flame Potion]]",
-         "35 s: each Burn tick grants Kindle (up to 10 stacks, 7 s)."
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "**[[item:item_P274|Triumphant Vintage]]** — a cocktail: permanently +1 to all attributes and +10% movement speed for 10 minutes; s3 only."
-      },
-      {
-       "type": "text",
-       "text": "**Rune bags** [[item:item_P329|P329]], [[item:item_P330|P330]] and [[item:item_P331|P331]] — one random profession rune (Shadow Assassin, Lina, Dragon Knight) or a universal rune."
+       "text": "Full per-tier numbers are on the item page and in the v1.532 patch note. Rune effects are not modelled in the calculator yet — the rune slot is only saved."
       }
      ]
     },
@@ -4758,675 +3880,48 @@
      "blocks": [
       {
        "type": "text",
-       "text": "**Runes are profession items**, allowed only in s3: 27 families — 17 for the Dragon Knight (G601–G619 without the removed G603/G607), 2 for Axe (G115/G116), 4 for Shadow Assassin (G216–G219) and 4 for Lina (G317–G320)."
+       "text": "**G643–G649** are seven new Muerta rune families, four tiers each (I–IV). Levels 4–8, quality 3–6; all S4-only."
       },
       {
        "type": "table",
        "head": [
-        "What changed",
-        "Details"
+        "Family",
+        "What it does"
        ],
        "rows": [
         [
-         "Every Dragon Knight rune gained tier IV",
-         "Cost 9600 gold (I–III are 600 / 1600 / 4000)."
+         "G643 Overload",
+         "Requiem Cannon: every 0.5 s the shot gains a stack, +20% damage per stack, up to 6; reset at the end of the beam."
         ],
         [
-         "New rune G619 \"Dragon Quake\"",
-         "I–IV: first pulse deals 31 / 33 / 35 / 37% of Dragon Tail's damage (about 496 / 528 / 560 / 592% of attack damage), 6 pulses every 0.4 s, radius 350→500, each later pulse +10%; up to 2 quakes."
+         "G644 Twin Cannons",
+         "Casting 010 adds a copy on each side; each picks its own target and deals 30% damage."
         ],
         [
-         "G603 \"Fire Swamp\" and G607 \"Frostflame\" removed",
-         "With all their tiers."
+         "G645 Single Shot",
+         "A coil tower fires once per second: after 0.8 s the shell lands under the target and deals 400% of one 010 tick to enemies in a 450 area."
         ],
         [
-         "G602 renamed to \"Summon Whelp\"",
-         "The whelp breathes fire once: 50 / 100 / 120 / 150% of Breathe Fire damage."
+         "G646 Nether Law",
+         "Per 300 intelligence, 010 damage +4%; at most 3,000 intelligence counts."
         ],
         [
-         "G618 reworked: \"Dragon Might\"",
-         "Dragon Tail: ×1.2 / 1.4 / 1.6 / 1.8 damage, +3 / 6 / 10 / 12% per 300 strength (cap +30 / 60 / 100 / 120%)."
+         "G647 Fierce Spirit",
+         "Every 3rd Wandering Spirit deals 300% of its normal damage."
         ],
         [
-         "G609 \"Paralyzing Potion\" reworked",
-         "Poison stacks on the target raise tail damage by 3 / 4.5 / 6 / 7.5% per stack (cap 120 / 180 / 240 / 300%)."
+         "G648 Soul Mark",
+         "W leaves a soul mark; after 2 s it explodes for 75% of the spirit's damage."
         ],
         [
-         "G610 \"Grievous Wounds\" and G615 \"Eternity\" rebalanced",
-         "G610: 1.2 / 1.8 / 2.5 / 3.3% per stack, up to 40 stacks; G615: 25 / 40 / 55 / 75% form duration."
-        ],
-        [
-         "G216 \"Whirling Boomerang\"",
-         "Spin radius reduced from 300 to 225."
+         "G649 Swift Ring",
+         "The Calling's damage interval is 20% shorter (every 0.8 s); Unquiet Soul stacks build faster."
         ]
        ]
       },
       {
        "type": "note",
-       "text": "The other runes only gained tier IV with bigger numbers; details are on the item cards."
-      }
-     ]
-    },
-    {
-     "key": "pass",
-     "title": "Battle pass",
-     "blocks": [
-      {
-       "type": "text",
-       "text": "The s3 season pass has **100 levels** of **1000 experience**. Starting experience is 1000, the weekly limit is 6000 (released by 2000 per day) and catch-up lasts 2 weeks."
-      },
-      {
-       "type": "text",
-       "text": "Experience comes from tasks and extraction: a successful extraction gives 200, at most 4000 per week."
-      },
-      {
-       "type": "table",
-       "head": [
-        "Task",
-        "What to do",
-        "Target (by week)",
-        "Experience"
-       ],
-       "rows": [
-        [
-         "weekly_kill",
-         "kills",
-         "240 / 300 / 360",
-         "1500"
-        ],
-        [
-         "weekly_boss",
-         "bosses",
-         "4 / 5 / 6",
-         "1500"
-        ],
-        [
-         "weekly_extract",
-         "extraction",
-         "4 / 5 / 6",
-         "1500"
-        ],
-        [
-         "weekly_craft",
-         "crafting",
-         "4 / 5 / 6",
-         "1500"
-        ],
-        [
-         "weekly_elite",
-         "elite monsters",
-         "8 / 10 / 12",
-         "1500"
-        ],
-        [
-         "weekly_boss_types",
-         "boss types",
-         "2 / 3 / 4",
-         "1500"
-        ],
-        [
-         "weekly_regions",
-         "regions",
-         "2 / 3 / 4",
-         "1500"
-        ],
-        [
-         "weekly_hunting",
-         "hunting",
-         "2400 / 3000 / 3600",
-         "1500"
-        ],
-        [
-         "season_login_10",
-         "login days",
-         "10",
-         "7000"
-        ],
-        [
-         "season_login_20",
-         "login days",
-         "20",
-         "7000"
-        ],
-        [
-         "season_kill",
-         "kills",
-         "3000",
-         "7000"
-        ],
-        [
-         "season_boss",
-         "bosses",
-         "50",
-         "7000"
-        ],
-        [
-         "season_extract",
-         "extraction",
-         "30",
-         "7000"
-        ],
-        [
-         "season_craft",
-         "crafting",
-         "30",
-         "7000"
-        ]
-       ]
-      },
-      {
-       "type": "text",
-       "text": "Rewards come in two branches on every level: free and premium. Levels 1, 10, 25, 40, 55 and 70 give both branches a tax-free exchange stock (gold and contracts); level 15 (premium only) and level 100 grant an Eternal Recovery Card (it goes to account assets after the save is confirmed), and level 100 also grants items."
-      },
-      {
-       "type": "table",
-       "head": [
-        "Level",
-        "Free",
-        "Premium"
-       ],
-       "rows": [
-        [
-         "1",
-         "tax-free: 100000 gold and 2 contracts",
-         "tax-free: 1000000 gold and 5 contracts"
-        ],
-        [
-         "2",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "3",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "4",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "5",
-         "[[item:item_M408|Guild Charter]] ×5, [[item:item_M315|Legendary Equipment Essence]] ×1, [[item:item_M318|Mysterious Key]] ×1, [[item:item_P274|Triumphant Vintage]] ×1",
-         "[[item:item_M408|Guild Charter]] ×10, [[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_M318|Mysterious Key]] ×1, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "6",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "7",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "8",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "9",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "10",
-         "tax-free: 100000 gold and 2 contracts",
-         "tax-free: 1000000 gold and 5 contracts"
-        ],
-        [
-         "11",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "12",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "13",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "14",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "15",
-         "[[item:item_M318|Mysterious Key]] ×1",
-         "[[item:item_M318|Mysterious Key]] ×1, Eternal Recovery Card ×1"
-        ],
-        [
-         "16",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "17",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "18",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "19",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "20",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_M318|Mysterious Key]] ×1, [[item:item_P274|Triumphant Vintage]] ×1, [[item:item_M412|Legendary Reforge Stone]] ×1"
-        ],
-        [
-         "21",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "22",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "23",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "24",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "25",
-         "tax-free: 150000 gold and 3 contracts",
-         "tax-free: 1500000 gold and 8 contracts"
-        ],
-        [
-         "26",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "27",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "28",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "29",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "30",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1, [[item:item_M318|Mysterious Key]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_M318|Mysterious Key]] ×1, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "31",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "32",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "33",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "34",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "35",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "36",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "37",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "38",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "39",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "40",
-         "tax-free: 200000 gold and 4 contracts",
-         "tax-free: 2000000 gold and 10 contracts"
-        ],
-        [
-         "41",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "42",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "43",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "44",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "45",
-         "[[item:item_M318|Mysterious Key]] ×1",
-         "[[item:item_M318|Mysterious Key]] ×1, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "46",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "47",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "48",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "49",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "50",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1, [[item:item_P274|Triumphant Vintage]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_M318|Mysterious Key]] ×2, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "51",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "52",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "53",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "54",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "55",
-         "tax-free: 200000 gold and 4 contracts",
-         "tax-free: 2000000 gold and 10 contracts"
-        ],
-        [
-         "56",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "57",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "58",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "59",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "60",
-         "[[item:item_M507|Mythic Gear Essence]] ×1",
-         "[[item:item_M318|Mysterious Key]] ×1, [[item:item_M507|Mythic Gear Essence]] ×3, [[item:item_M412|Legendary Reforge Stone]] ×1"
-        ],
-        [
-         "61",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "62",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "63",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "64",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "65",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "66",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "67",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "68",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "69",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "70",
-         "tax-free: 250000 gold and 5 contracts",
-         "tax-free: 2500000 gold and 12 contracts"
-        ],
-        [
-         "71",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "72",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "73",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "74",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "75",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2, [[item:item_M318|Mysterious Key]] ×1, [[item:item_P274|Triumphant Vintage]] ×1"
-        ],
-        [
-         "76",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "77",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "78",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "79",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "80",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2",
-         "[[item:item_M508|Mythic Reforge Stone]] ×1"
-        ],
-        [
-         "81",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "82",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "83",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "84",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "85",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1, [[item:item_M318|Mysterious Key]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×3, [[item:item_M318|Mysterious Key]] ×1"
-        ],
-        [
-         "86",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "87",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "88",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "89",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "90",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M508|Mythic Reforge Stone]] ×1"
-        ],
-        [
-         "91",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "92",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "93",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "94",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "95",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1, [[item:item_M318|Mysterious Key]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×3, [[item:item_M318|Mysterious Key]] ×1"
-        ],
-        [
-         "96",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "97",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1",
-         "[[item:item_M315|Legendary Equipment Essence]] ×2"
-        ],
-        [
-         "98",
-         "[[item:item_M408|Guild Charter]] ×3",
-         "[[item:item_M408|Guild Charter]] ×6"
-        ],
-        [
-         "99",
-         "[[item:item_M408|Guild Charter]] ×4",
-         "[[item:item_M408|Guild Charter]] ×7"
-        ],
-        [
-         "100",
-         "[[item:item_M315|Legendary Equipment Essence]] ×1, [[item:item_M507|Mythic Gear Essence]] ×1, [[item:item_M412|Legendary Reforge Stone]] ×1, Eternal Recovery Card ×1",
-         "[[item:item_M318|Mysterious Key]] ×1, [[item:item_M507|Mythic Gear Essence]] ×3, [[item:item_M508|Mythic Reforge Stone]] ×1, Eternal Recovery Card ×1"
-        ]
-       ]
+       "text": "The table lists tier I. Tier IV upgrades them: G643 to +50% per stack, G644 to 60%, G645 to 700%, G646 to 10%, G647 to 600%, G648 to 150%, G649 to 50% (0.5 s)."
       }
      ]
     }

@@ -17,7 +17,7 @@ const pool: Pool = {
     ['b', 1],
     ['a', 1],
   ],
-  bySeason: { s3: { level: 2, entries: [['c', 2.5]] } },
+  bySeason: { s3: { level: 2, entries: [['c', 2.5]] }, s4: { level: 2, entries: [['c', 2.5]] } },
 };
 
 test('shares are weight over total, and a duplicated row counts twice', () => {

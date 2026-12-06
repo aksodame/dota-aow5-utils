@@ -121,7 +121,12 @@ export type DpsRole =
   | 'critHaste'
   | 'thunderMinor'
   | 'thunderMajor'
-  | 'curseCrown';
+  | 'curseCrown'
+  // S4 (v1.532)
+  | 'echoWheel'
+  | 'lavaPlow'
+  | 'oilBurst'
+  | 'stormCoil';
 
 export interface DpsFamily {
   kind: 'dps';
@@ -277,6 +282,13 @@ export const DPS_FAMILIES: readonly DpsFamily[] = [
   { kind: 'dps', role: 'thunderMinor', base: 'item_0469', ancestor: 'item_0843', sources: [] },
   { kind: 'dps', role: 'thunderMajor', base: 'item_0473', ancestor: 'item_0844', sources: [] },
   { kind: 'dps', role: 'curseCrown', base: 'item_0576', ancestor: 'item_0872', sources: [] },
+  // S4 (v1.532): the new arena gear. The gleamEdge mechanic already exists for
+  // MT006/0887; the S4 item is the same after-cast strike with its own numbers.
+  { kind: 'dps', role: 'echoWheel', base: 'item_0683', sources: ['echoWheel'] },
+  { kind: 'dps', role: 'lavaPlow', base: 'item_0684', sources: ['lavaPlow'] },
+  { kind: 'dps', role: 'oilBurst', base: 'item_0685', sources: ['oilBurst'] },
+  { kind: 'dps', role: 'stormCoil', base: 'item_0686', sources: ['stormCoil'] },
+  { kind: 'dps', role: 'gleamEdge', base: 'item_0693', ancestor: 'item_0906', sources: ['gleamEdge'] },
 ];
 
 /**
@@ -332,6 +344,9 @@ export const PANEL_FAMILIES: readonly PanelFamily[] = [
   { kind: 'panel', key: 'dragonFang', base: 'item_0670', ancestor: 'item_0899' },
   { kind: 'panel', key: 'beastRing', base: 'item_0668', ancestor: 'item_0897' },
   { kind: 'panel', key: 'sniperFocus', base: 'item_0374' },
+  // S4 (v1.532): the two conversion passives the new ancestors carry.
+  { kind: 'panel', key: 'primalBlade', base: 'item_0695', ancestor: 'item_0901' },
+  { kind: 'panel', key: 'primalCrystal', base: 'item_0697', ancestor: 'item_0903' },
 ];
 
 const ids = (f: MechanicFamily): string[] => (f.ancestor === undefined ? [f.base] : [f.base, f.ancestor]);

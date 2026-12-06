@@ -64,7 +64,7 @@ step('08c · wiki: sky, vendors, sources');
 
 const OUT = path.join(DIRS.publicData, 'wiki');
 const DATA = 'panorama/layout/custom_game/vendor/data';
-const RULESETS: RulesetId[] = ['s1', 's2', 's3'];
+const RULESETS: RulesetId[] = ['s1', 's2', 's3', 's4'];
 const PRIMARY: RulesetId = 's2';
 /*
  * The same stamp step 07 writes — the pak's own mtime — not the clock: a

@@ -1055,15 +1055,19 @@ test('0255 active shield feeds 0331', () => {
 });
 
 test('the mechanics registry counts and resolves both sides of every pair', () => {
-  assert.equal(DPS_FAMILY_COUNT, 125);
-  assert.equal(DPS_ITEM_COUNT, 197);
-  assert.equal(PANEL_FAMILY_COUNT, 45);
-  assert.equal(PANEL_ITEM_COUNT, 78);
-  assert.equal(MODELED_ITEM_COUNT, 275);
+  assert.equal(DPS_FAMILY_COUNT, 130);
+  assert.equal(DPS_ITEM_COUNT, 203);
+  assert.equal(PANEL_FAMILY_COUNT, 47);
+  assert.equal(PANEL_ITEM_COUNT, 82);
+  assert.equal(MODELED_ITEM_COUNT, 285);
   assert.equal(mechanicFamilyOf('item_0209')?.base, 'item_0209');
   assert.equal(mechanicFamilyOf('item_0831')?.base, 'item_0209');
   assert.equal(mechanicFamilyOf('item_0836')?.base, 'item_0402');
   assert.equal(mechanicFamilyOf('item_0780')?.base, 'item_0382');
+  assert.equal(mechanicFamilyOf('item_0683')?.base, 'item_0683');
+  assert.equal(mechanicFamilyOf('item_0906')?.base, 'item_0693');
+  assert.equal(mechanicFamilyOf('item_0901')?.base, 'item_0695');
+  assert.equal(mechanicFamilyOf('item_0903')?.base, 'item_0697');
   const epicChaos = mechanicFamilyOf('item_0636');
   assert.equal(epicChaos?.kind, 'dps');
   assert.equal(epicChaos?.kind === 'dps' ? epicChaos.role : undefined, 'chaosPoison');
@@ -2157,4 +2161,83 @@ test('0576 Crown of Cursed Fire adds outgoing damage per self-debuff', () => {
     { duration: 10, mode: 'dummy' },
   );
   near(source(cursed, 'auto'), source(plain, 'auto') * 1.3);
+});
+
+// --- S4 (v1.532) arena gear -------------------------------------------------
+
+test('0683 Echo Wheel: 35 % on attack, two passes of 250 % intelligence', () => {
+  const wheel = item('item_0683', {
+    ability_trigger_chance_pct: 35,
+    ability_value_int_damage_pct: 250,
+  }, 3);
+  const r = simulateDps(
+    build({ attackSpeed: 100, totalIntelligence: 1000, items: [wheel] }),
+    enemy(),
+    { duration: 30, mode: 'dummy' },
+  );
+  // aps 2, the 3 s cooldown caps the proc at 1/6 per attack; 10 procs × 2 × 2500.
+  near(source(r, 'echoWheel'), 50_000);
+});
+
+test('0684 Lava Plow: movement charges 300 % AD line hits', () => {
+  const plow = item('item_0684', {
+    ability_value_c_distance_per_charge: 1200,
+    ability_value_attack_damage_pct: 300,
+  });
+  const r = simulateDps(
+    build({
+      attackDamage: 1000,
+      attackSpeed: 0,
+      baseAttackTime: 1,
+      baseMoveSpeed: 1200,
+      averageMoveSpeed: 1200,
+      noCrit: true,
+      items: [plow],
+    }),
+    enemy(),
+    { duration: 10, mode: 'dummy' },
+  );
+  // 1200 units/s is one charge per second, one attack per second: every attack spends one.
+  near(source(r, 'lavaPlow'), 30_000);
+});
+
+test('0685 Oil Gauntlet: attacks add poison stacks', () => {
+  const pipe = item('item_0685', {
+    ability_trigger_chance_pct: 30,
+    ability_poison_stack: 2,
+    ability_value_all_stats_damage_pct: 300,
+  }, 0.5);
+  const r = simulateDps(
+    build({ attackSpeed: 100, totalAttributes: 1000, items: [pipe] }),
+    enemy(),
+    { duration: 10, mode: 'dummy' },
+  );
+  assert.ok(source(r, 'poison') > 0, 'the stacks feed the poison tick');
+});
+
+test('0686 Storm Coil: an 8 s all-stat magic strike, +10 % on a normal target', () => {
+  const coil = item('item_0686', {
+    ability_value_all_stats_damage_pct: 600,
+    ability_bonus_pct_per_enemy: 10,
+    ability_bonus_max_pct: 100,
+  }, 8);
+  const r = simulateDps(
+    build({ totalAttributes: 1000, items: [coil] }),
+    enemy({ kind: 'normal' }),
+    { duration: 24, mode: 'dummy' },
+  );
+  // First at 0.5 s, then every 8 s: 3 strikes × 600 % × 1.1.
+  near(source(r, 'stormCoil'), 19_800);
+});
+
+test('0693 Gleam Edge: a cast arms the next attack for 200 % AD magic', () => {
+  const edge = item('item_0693', { ability_value_attack_damage_pct: 200 }, 5);
+  const r = simulateDps(
+    build({ attackDamage: 1000, attackSpeed: 100, castsPerSecond: 1, items: [edge] }),
+    enemy(),
+    { duration: 30, mode: 'dummy' },
+  );
+  // One cast per second, the 5 s item cooldown caps it at 0.2/s; aps 2 means
+  // the expected share of attacks is 0.1, each worth 2 × AD.
+  near(source(r, 'gleamEdge'), 12_000);
 });
