@@ -601,9 +601,11 @@ export const EFFECT_ITEMS: Readonly<Record<string, EffectId>> = {
   item_0335: 'arcaneCloak',
   item_0442: 'sageCloak',
   item_0655: 'primalBlade',
+  item_0695: 'primalBlade',
   item_0882: 'primalBlade',
   item_0208: 'nullifier',
   item_0658: 'primalCrystal',
+  item_0697: 'primalCrystal',
   item_0610: 'overcrit',
   item_0368: 'infinity',
   item_0615: 'usurerCodex',
@@ -651,6 +653,8 @@ export const EFFECT_ALIASES: Readonly<Record<string, string>> = {
   item_0822: 'item_0644',
   item_0890: 'item_0661',
   item_0898: 'item_0669',
+  item_0901: 'item_0695',
+  item_0903: 'item_0697',
 };
 
 /**

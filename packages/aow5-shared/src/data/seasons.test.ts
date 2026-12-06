@@ -41,8 +41,18 @@ test('the pools are the ones the seasons were announced with', () => {
   assert.deepEqual(short(1), ['lina', 'phantom_assassin', 'axe']);
   assert.deepEqual(short(2), ['void_spirit', 'drow_ranger', 'axe']);
   assert.deepEqual(short(3), ['dragon_knight', 'void_spirit', 'drow_ranger', 'lina', 'phantom_assassin', 'axe']);
-  assert.deepEqual(seasonsOfHero('npc_dota_hero_axe'), [1, 2, 3], 'Axe is in every season');
-  assert.deepEqual(seasonsOfHero('npc_dota_hero_dragon_knight'), [3]);
+  assert.deepEqual(short(4), [
+    'muerta',
+    'dragon_knight',
+    'void_spirit',
+    'drow_ranger',
+    'lina',
+    'phantom_assassin',
+    'axe',
+  ]);
+  assert.deepEqual(seasonsOfHero('npc_dota_hero_axe'), [1, 2, 3, 4], 'Axe is in every season');
+  assert.deepEqual(seasonsOfHero('npc_dota_hero_dragon_knight'), [3, 4]);
+  assert.deepEqual(seasonsOfHero('npc_dota_hero_muerta'), [4]);
   assert.equal(isHeroInSeason('npc_dota_hero_drow_ranger', 1), false);
   assert.equal(isHeroInSeason('npc_dota_hero_lina', 2), false);
   assert.deepEqual(seasonsOfHero('npc_dota_hero_crystal_maiden'), []);
@@ -59,7 +69,8 @@ test('a season parses from what a query string or a form sends, and nothing else
   assert.equal(parseSeason('s2'), 2);
   assert.equal(parseSeason('S1'), 1);
   assert.equal(parseSeason('s3'), 3);
-  for (const bad of ['4', '0', '', 'two', '1.0', null, undefined, 4, 1.5]) {
+  assert.equal(parseSeason('s4'), 4);
+  for (const bad of ['5', '0', '', 'two', '1.0', null, undefined, 5, 1.5]) {
     assert.equal(parseSeason(bad), null, JSON.stringify(bad));
   }
 });

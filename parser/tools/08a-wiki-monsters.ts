@@ -79,7 +79,7 @@ const OVERVIEW_DIR = path.join(DIRS.publicIcons, 'maps', 'overview');
 const WIKI_MAPS = path.join(DIRS.root, 'assets', 'wiki-maps');
 const MAP_CACHE = path.join(DIRS.cache, 'maps');
 const DATA = 'panorama/layout/custom_game/vendor/data';
-const RULESETS: RulesetId[] = ['s1', 's2', 's3'];
+const RULESETS: RulesetId[] = ['s1', 's2', 's3', 's4'];
 const PRIMARY: RulesetId = 's2';
 
 const vpk = Vpk.open(cfg.vpkPath);

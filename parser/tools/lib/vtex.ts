@@ -87,6 +87,15 @@ export const FORMAT_DXT5 = 2;
  */
 export const FORMAT_BGRA8888 = 28;
 
+/**
+ * Uncompressed RGBA, straight channel order.
+ *
+ * Seen from v1.532 on the ability icons the addon re-exports (dragon_knight_roar
+ * first): four bytes a pixel, genuine alpha, no YCoCg packing. Unlike DXT5 it
+ * needs no decoding at all — only the same tail-of-file check as BGRA8888.
+ */
+export const FORMAT_RGBA8888 = 4;
+
 export interface VtexInfo {
   width: number;
   height: number;
@@ -289,30 +298,34 @@ export function decodeVtex(
 ): { ok: true; image: Decoded } | { ok: false; reason: string } {
   const info = readVtexInfo(buf);
   if (info === null) return { ok: false, reason: 'not a readable vtex resource' };
-  if (info.format !== FORMAT_DXT5 && info.format !== FORMAT_BGRA8888) {
+  if (info.format !== FORMAT_DXT5 && info.format !== FORMAT_BGRA8888 && info.format !== FORMAT_RGBA8888) {
     return { ok: false, reason: `format ${info.formatName} is not supported here` };
   }
   if (info.depth !== 1) return { ok: false, reason: `depth ${info.depth} is not a 2D texture` };
   if (info.width === 0 || info.height === 0) return { ok: false, reason: 'zero-sized texture' };
 
   /*
-   * BGRA8888 is four bytes a pixel in the other channel order, and nothing
-   * else: no blocks, no YCoCg, and a genuine alpha channel. Same "image is the
-   * tail of the file" rule as below, and the same length check for the same
-   * reason.
+   * BGRA8888 and RGBA8888 are four bytes a pixel, and nothing else: no blocks,
+   * no YCoCg, and a genuine alpha channel. They differ only in channel order
+   * (BGRA swaps red and blue). Same "image is the tail of the file" rule as
+   * below, and the same length check for the same reason.
    */
-  if (info.format === FORMAT_BGRA8888) {
+  if (info.format === FORMAT_BGRA8888 || info.format === FORMAT_RGBA8888) {
     const size = info.width * info.height * 4;
     if (buf.length - info.dataOffset < size) {
       return { ok: false, reason: `image data is ${buf.length - info.dataOffset} bytes, short of ${size}` };
     }
     const src = buf.subarray(buf.length - size);
     const rgba = Buffer.alloc(size);
-    for (let i = 0; i < size; i += 4) {
-      rgba[i] = src[i + 2]!;
-      rgba[i + 1] = src[i + 1]!;
-      rgba[i + 2] = src[i]!;
-      rgba[i + 3] = src[i + 3]!;
+    if (info.format === FORMAT_BGRA8888) {
+      for (let i = 0; i < size; i += 4) {
+        rgba[i] = src[i + 2]!;
+        rgba[i + 1] = src[i + 1]!;
+        rgba[i + 2] = src[i]!;
+        rgba[i + 3] = src[i + 3]!;
+      }
+    } else {
+      src.copy(rgba);
     }
     return { ok: true, image: { width: info.width, height: info.height, rgba } };
   }

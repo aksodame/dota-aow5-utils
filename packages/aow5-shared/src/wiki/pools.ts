@@ -21,10 +21,10 @@
  */
 
 /** The rulesets the pak ships, by their own ids. */
-export type RulesetId = 's1' | 's2' | 's3';
+export type RulesetId = 's1' | 's2' | 's3' | 's4';
 
 /** The season the wiki describes: every default below reads its copy of a row. */
-export const CURRENT_RULESET: RulesetId = 's3';
+export const CURRENT_RULESET: RulesetId = 's4';
 
 /**
  * The season the files' own (base) rows describe.

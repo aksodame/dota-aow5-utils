@@ -98,10 +98,10 @@ test('every hero ability icon the file names exists', () => {
     for (const a of h.abilities) if (a.icon) assert.ok(existsSync(join(PUBLIC, 'icons', a.icon)), a.icon);
 });
 
-test('a hero who skips the primary season is described in his own', () => {
+test('the primary season wins when the hero plays it', () => {
   const dk = heroes.heroes.find((h) => h.short === 'dragon_knight');
   assert.ok(dk);
-  assert.equal(heroPrimarySeason(dk, heroes), dk.seasons[0]);
+  assert.equal(heroPrimarySeason(dk, heroes), heroes.season);
   const axe = heroes.heroes.find((h) => h.short === 'axe')!;
   assert.equal(heroPrimarySeason(axe, heroes), heroes.season);
 });

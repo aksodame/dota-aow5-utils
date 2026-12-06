@@ -311,6 +311,19 @@ test('0655 / 0882 Primal Blade adds agility-scaled attack damage', () => {
   assert.equal(effectOf('item_0882'), 'primalBlade');
 });
 
+test('S4 0695/0901 and 0697/0903 reuse the essence passives', () => {
+  assert.equal(effectOf('item_0695'), 'primalBlade');
+  assert.equal(effectOf('item_0901'), 'primalBlade');
+  assert.equal(effectOf('item_0697'), 'primalCrystal');
+  assert.equal(effectOf('item_0903'), 'primalCrystal');
+  const blade = applyEffects(
+    [{ id: 'item_0695', stats: { ability_value_agility_to_damage_pct: 60, bonus_agility: 100 } }],
+    derive,
+  );
+  // 90 + 100 = 190 agility → 114 attack damage.
+  assert.ok(Math.abs(blade.extra.bonus_attack_damage! - 114) < 1e-9);
+});
+
 test('level-7 conversions read their own rolls and the panel totals', () => {
   const crit = applyEffects(
     [

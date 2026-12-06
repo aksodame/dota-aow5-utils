@@ -61,7 +61,7 @@ step('08d · wiki: items-extra, pools, craft');
 
 const OUT = path.join(DIRS.publicData, 'wiki');
 const DATA = 'panorama/layout/custom_game/vendor/data';
-const RULESETS: RulesetId[] = ['s1', 's2', 's3'];
+const RULESETS: RulesetId[] = ['s1', 's2', 's3', 's4'];
 const PRIMARY: RulesetId = 's2';
 
 const vpk = Vpk.open(cfg.vpkPath);
@@ -226,7 +226,7 @@ for (const [table, kind] of [
   }
 }
 const poolCount = Object.keys(pools).length;
-checkSoft(poolCount, 76, 'pools (65 drop + 11 treasure)');
+checkSoft(poolCount, 91, 'pools (65 drop + 11 treasure + s4 rows)');
 info(`pools differing from s2: ${Object.entries(seasonalPoolCount).map(([r, n]) => `${r} ${n}`).join(', ') || 'none'}`);
 
 // === the item tables =========================================================
@@ -627,10 +627,12 @@ const wearables: Record<string, Wearable> = {};
     if (num(row['is_in_treasure_pool'] ?? 0, `${id} is_in_treasure_pool`) === 1) w.inTreasurePool = true;
     wearables[id] = w;
   }
-  // 634 through v1.530; the 2026-11-29 hotfix adds Muerta's 29 (S672–S700:
-  // four defaults plus five sets). They are a lookup only — no pool or tier
-  // references them yet — so they are carried like Marci's non-roster cosmetics.
-  checkSoft(Object.keys(wearables).length, 663, 'wearables');
+  // 634 through v1.530; the 2026-11-29 hotfix added Muerta's 29 (S672–S700:
+  // four defaults plus five sets), and v1.532 adds 61 more (S701–S761: her four
+  // sets 23–26 plus the remaining wardrobe pieces). They are a lookup only — no
+  // pool or tier references the newest ones yet — so they are carried like
+  // Marci's non-roster cosmetics.
+  checkSoft(Object.keys(wearables).length, 724, 'wearables');
 }
 
 // --- every pooled item resolves ------------------------------------------------

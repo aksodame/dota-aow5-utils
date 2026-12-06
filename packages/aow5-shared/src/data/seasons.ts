@@ -21,15 +21,15 @@
  */
 
 /** A season. Numbers, because every one of them is a number. */
-export type SeasonKey = 1 | 2 | 3;
+export type SeasonKey = 1 | 2 | 3 | 4;
 
 /**
  * Every season that exists, in the order they are offered.
  *
- * The database's CHECK constraint is this list too; a third season is a
+ * The database's CHECK constraint is this list too; a fourth season is a
  * migration that widens it plus an entry here.
  */
-export const SEASON_KEYS: readonly SeasonKey[] = [1, 2, 3];
+export const SEASON_KEYS: readonly SeasonKey[] = [1, 2, 3, 4];
 
 /**
  * The season every guide written before seasons existed belongs to.
@@ -40,19 +40,28 @@ export const SEASON_KEYS: readonly SeasonKey[] = [1, 2, 3];
 export const DEFAULT_SEASON: SeasonKey = 1;
 
 /** The newest season, which is what the editor starts a new build on. */
-export const LATEST_SEASON: SeasonKey = 3;
+export const LATEST_SEASON: SeasonKey = 4;
 
 /**
  * The heroes each season can be played with, as `npc_dota_hero_*` ids.
  *
- * Order is the order they are offered in. Axe is in every season, and S3
- * (maps `s3`, `s3-1`) offers every hero the game has finished, Dragon Knight
- * — new with it — first.
+ * Order is the order they are offered in. Axe is in every season, and S4
+ * (maps `s4`, `s4-1`) offers every hero the game has finished, Muerta — new
+ * with it — first.
  */
 const SEASON_HEROES: Readonly<Record<SeasonKey, readonly string[]>> = {
   1: ['npc_dota_hero_lina', 'npc_dota_hero_phantom_assassin', 'npc_dota_hero_axe'],
   2: ['npc_dota_hero_void_spirit', 'npc_dota_hero_drow_ranger', 'npc_dota_hero_axe'],
   3: [
+    'npc_dota_hero_dragon_knight',
+    'npc_dota_hero_void_spirit',
+    'npc_dota_hero_drow_ranger',
+    'npc_dota_hero_lina',
+    'npc_dota_hero_phantom_assassin',
+    'npc_dota_hero_axe',
+  ],
+  4: [
+    'npc_dota_hero_muerta',
     'npc_dota_hero_dragon_knight',
     'npc_dota_hero_void_spirit',
     'npc_dota_hero_drow_ranger',
@@ -69,7 +78,7 @@ export function isSeasonKey(value: unknown): value is SeasonKey {
 /**
  * A season out of a query string or a form field: `'2'`, `2` or `'s2'`.
  *
- * Null for anything else, never a guess — `?season=4` asked for a season that
+ * Null for anything else, never a guess — `?season=5` asked for a season that
  * does not exist, and answering with S1 would be answering a different question.
  */
 export function parseSeason(value: unknown): SeasonKey | null {

@@ -69,6 +69,21 @@ const asNumber = (v: unknown): number | undefined => {
 const asString = (v: unknown): string | undefined =>
   typeof v === 'string' && v.trim() !== '' ? v.trim() : undefined;
 
+/**
+ * Hand-written ability text for the abilities the pack/CSV leave untranslated
+ * (Muerta's kit and its reworked tokens). The same file step 08b applies to the
+ * wiki page; the builder needs it too because the professional.csv lags behind
+ * an ability whose values were renamed (`muerta_003`'s int_damage_pct) or that
+ * only the s4 ruleset defines (009/010).
+ */
+type AbilityTextOverride = { name?: string; desc?: string; values?: Record<string, string> };
+const abilityTextOverrides: Record<string, Record<string, AbilityTextOverride>> = (() => {
+  const p = path.join(DIRS.data, 'ability-text-overrides.json');
+  if (!fs.existsSync(p)) return {};
+  return (JSON.parse(fs.readFileSync(p, 'utf8')) as { abilities?: Record<string, Record<string, AbilityTextOverride>> })
+    .abilities ?? {};
+})();
+
 // --- ability keys from the season rulesets ----------------------------------
 /*
  * A few abilities get their key from a season's ruleset rather than from the
@@ -339,8 +354,9 @@ for (const [id, src] of Object.entries(rawAbilities)) {
   }
 
   const rawSlot = asString(src['AbilitySlot']);
-  const name = enTokens[`${TOKEN_PREFIX}${id.toLowerCase()}`]?.trim() ?? '';
-  const desc = enTokens[`${TOKEN_PREFIX}${id.toLowerCase()}_description`]?.trim() ?? '';
+  const overrideEn = abilityTextOverrides[id]?.en;
+  const name = overrideEn?.name ?? enTokens[`${TOKEN_PREFIX}${id.toLowerCase()}`]?.trim() ?? '';
+  const desc = overrideEn?.desc ?? enTokens[`${TOKEN_PREFIX}${id.toLowerCase()}_description`]?.trim() ?? '';
 
   let reason = '';
   if (!rawSlot || !isAbilitySlot(rawSlot)) reason = rawSlot ? `unknown slot "${rawSlot}"` : 'no slot';
@@ -493,14 +509,15 @@ for (const lang of cfg.languages) {
     const base = `${TOKEN_PREFIX}${ability.id.toLowerCase()}`;
     const src = { values: ability.values, top: rawAbilities[ability.id] ?? {} };
 
+    const override = abilityTextOverrides[ability.id]?.[lang];
     const rawName = map[base];
-    if (rawName === undefined) missingNames[lang].push(ability.id);
+    if (rawName === undefined && override?.name === undefined) missingNames[lang].push(ability.id);
     const entry: AbilityLocale = {
       // Fall back to the id so a card never renders a blank spell.
-      name: rawName !== undefined ? substitute(rawName, src).text : ability.id,
+      name: override?.name ?? (rawName !== undefined ? substitute(rawName, src).text : ability.id),
     };
 
-    const rawDesc = map[`${base}_description`];
+    const rawDesc = override?.desc ?? map[`${base}_description`];
     if (rawDesc !== undefined) {
       const sub = substitute(rawDesc, src);
       if (sub.unresolved.length > 0) unresolvedTokens[lang][ability.id] = sub.unresolved;
@@ -522,6 +539,7 @@ for (const lang of cfg.languages) {
       const label = map[`${base}_${key.toLowerCase()}`];
       if (label !== undefined) valueLabels[key] = substitute(label, src).text;
     }
+    if (override?.values !== undefined) Object.assign(valueLabels, override.values);
     if (Object.keys(valueLabels).length > 0) entry.values = valueLabels;
 
     localized[lang][ability.id] = entry;

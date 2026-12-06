@@ -33,8 +33,8 @@ const craft = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/wiki/craft
 const items = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/items.full.json'), 'utf8')) as Record<string, ItemFull>;
 
 test('unlock per season and the free-craft test', () => {
-  const entry: CraftEntry = { recipes: ['item_1M106'], bySeason: { s3: {} } };
-  // The wiki describes S3, so the default reads its copy; S2 reads the base one.
+  const entry: CraftEntry = { recipes: ['item_1M106'], bySeason: { s3: {}, s4: {} } };
+  // The wiki describes S4, so the default reads its copy; S2 reads the base one.
   assert.equal(isFreeCraft(entry), true);
   assert.deepEqual(craftInSeason(entry, 's2').recipes, ['item_1M106']);
   assert.equal(isFreeCraft(entry, 's2'), false);
