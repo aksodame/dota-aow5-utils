@@ -1,7 +1,7 @@
 {
-"generatedAt":"2026-12-06T16:42:23.528Z",
-"idTableHash":"2b11adad80811349988b6ee2ac5540cdd683b63663f616fead2aeecdc7ddc812",
-"idTableLength":2415,
+"generatedAt":"2026-12-10T16:17:17.691Z",
+"idTableHash":"22828127766bedf7bd064700f5b0622ae57a9776afa06ede490506b2fef64770",
+"idTableLength":2421,
 "schema":1,
 "rows":[
 [0,"item_0099","equip",5,2,640,"occult_bracelet.png",50],
@@ -2275,6 +2275,12 @@
 [2411,"item_s_0694","stone",5,9,20003,"icon_m50_03.png",32],
 [2412,"item_s_0695","stone",5,9,20005,"icon_m50_03.png",32],
 [2413,"item_s_0696","stone",6,9,20007,"icon_m50_03.png",32],
-[2414,"item_s_0697","stone",6,9,20007,"icon_m50_03.png",32]
+[2414,"item_s_0697","stone",6,9,20007,"icon_m50_03.png",32],
+[2415,"item_H0031","equip",5,6,1800,"soul_boss_loco_5.png",96],
+[2416,"item_H0032","equip",6,7,3600,"soul_boss_loco_5.png",96],
+[2417,"item_H0033","equip",5,6,1800,"soul_boss_tinker_1.png",96],
+[2418,"item_H0034","equip",6,7,3600,"soul_boss_tinker_1.png",96],
+[2419,"item_H0035","equip",5,6,1800,"soul_boss_shredder_1.png",96],
+[2420,"item_H0036","equip",6,7,3600,"soul_boss_shredder_1.png",96]
 ]
 }

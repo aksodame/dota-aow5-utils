@@ -606,7 +606,7 @@ const soulSkills: Record<string, SoulSkill> = {};
       exitDuration: num(boss['ExitDuration'], `${soul.source} ExitDuration`),
     };
   }
-  checkSoft(Object.values(extras).filter((e) => e.soul).length, 30, 'life souls');
+  checkSoft(Object.values(extras).filter((e) => e.soul).length, 36, 'life souls');
   info(`${Object.keys(soulSkills).length} soul skills`);
 }
 

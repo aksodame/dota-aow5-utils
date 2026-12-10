@@ -1,6 +1,23 @@
 {
  "notes": [
   {
+   "version": "v1.535",
+   "date": "10.12.2026",
+   "game": [
+    "M028 Arena: each of the three bosses now has its own Life Soul (命魂) — \"Burst Pipes\" from the Runaway Locomotive, \"Charged Laser Barrage\" from the Chief Engineer and \"Cable Trap\" from Timbersaw; two tiers each — level 6 / quality 5 for 1,800 and level 7 / quality 6 for 3,600.",
+    "Life Soul skill: pure damage equal to the sum of all attributes × 6% (quality 5) / 8% (quality 6), plus healing for 50% of missing health over 6 seconds; cooldown 425–525 s, up to 9 upgrade levels at −10% each.",
+    "M028 arena drops: rates for the exclusive equipment and souls are unified into three quality tiers; every item rolls separately and no longer shares the chance with the rest of the drop; some items got a higher rate.",
+    "Muerta: \"Ghost Step\" gained the \"charge\" tag — the no-charge-spend chance and max-charge bonus of the \"Energy Return\" rune (G026) now apply to it.",
+    "Other data unchanged: s1–s3, monsters, rooms, pools, battle pass; the new soul texts are official RU/EN/ZH."
+   ],
+   "wiki": [
+    "Catalogue: +6 Life Souls H0031–H0036 with official names, stats, lore and a \"Life Soul skill\" panel; 2,412 items and 36 souls in total.",
+    "Life Soul skills: +3 entries — \"Burst Pipes\", \"Charged Laser Barrage\" and \"Cable Trap\", bound to the M028 bosses.",
+    "FAQ \"Season s4\": the M028 tab now covers the new souls and the arena drop rule (three quality tiers, a separate roll per item; exact percentages are in closed code).",
+    "Muerta: \"Ghost Step\" now carries the \"charge\" tag in the data."
+   ]
+  },
+  {
    "version": "v1.534",
    "date": "06.12.2026",
    "game": [

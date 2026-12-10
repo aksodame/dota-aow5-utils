@@ -3518,7 +3518,7 @@
      "blocks": [
       {
        "type": "text",
-       "text": "**Season s4** is the game's current season (build v1.534, 06.12.2026): the game and the wiki now read the **s4** rules, not s3. The `s4-1` map is registered in the launcher, but the game still starts on `s2-2` by default. Below is what the season brought and what is now available only in it."
+       "text": "**Season s4** is the game's current season (build v1.535, 10.12.2026): the game and the wiki now read the **s4** rules, not s3. The `s4-1` map is registered in the launcher, but the game still starts on `s2-2` by default. Below is what the season brought and what is now available only in it."
       },
       {
        "type": "table",
@@ -3646,6 +3646,14 @@
       {
        "type": "note",
        "text": "Names for 14002–14006 arrived in Russian and English in v1.534. Boss stun resistance is 97%, gold 75/125/200, drops 3–4 / 4–5 / 5–6 items."
+      },
+      {
+       "type": "text",
+       "text": "**Arena souls.** The M028 bosses now drop six Life Souls (命魂): **\"Burst Pipes\"** (Runaway Locomotive, H0031/H0032), **\"Charged Laser Barrage\"** (Chief Engineer, H0033/H0034) and **\"Cable Trap\"** (Timbersaw, H0035/H0036). Each has two tiers: level 6 / quality 5 for 1,800 gold and level 7 / quality 6 for 3,600. A Life Soul skill deals pure damage equal to the sum of all attributes × 6% (quality 5) / 8% (quality 6) and heals 50% of missing health over 6 seconds. Cooldowns are 425/400 s (Locomotive), 525/500 s (Engineer) and 425/400 s (Timbersaw), up to 9 upgrade levels at −10% each; only the generic \"Cooldown reduction %\" stat affects them. Bonuses: Burst Pipes — armor/damage/move speed, Barrage — damage/intelligence/outgoing damage, Cable Trap — damage/magic damage/attack speed."
+      },
+      {
+       "type": "note",
+       "text": "**Arena drops.** Drop rates for M028-exclusive equipment and souls are now three quality tiers: each item rolls separately and no longer shares the chance with the rest of the drop, and some items got a higher rate. Exact percentages are not in client data — that is closed server code."
       }
      ]
     },
